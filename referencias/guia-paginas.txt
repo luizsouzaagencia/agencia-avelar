@@ -1,0 +1,79 @@
+Guia de criação de páginas de vendas de infoprodutos | Minha Lúdica
+
+Use este guia como padrão para os próximos pedidos nesta conversa. Agora quero apenas que você estude as referências e devolva um resumo curto do padrão que vai aplicar. Não crie uma página específica, não publique e não altere nenhum projeto agora. Aguarde o produto. Se não puder abrir algum link, use as anotações abaixo e deixe claro o que conseguiu verificar.
+
+OBJETIVO
+
+Crie páginas de venda direta no idioma da campanha para quem chega de um anúncio pelo celular. O foco são produtos digitais acessíveis, como kits, planilhas, guias, modelos editáveis e materiais para imprimir. A pessoa deve entender rapidamente o que recebe, para que serve, como vai usar, quanto custa e onde comprar. Sem quiz, sem VSL e sem cadastro antes de mostrar a oferta. Adapte o formato a cada nicho.
+
+IDIOMA E PAÍS DE CADA CAMPANHA
+
+Converse comigo em português, salvo se eu pedir outro idioma. Para cada página, anúncio, roteiro ou vídeo, use o idioma e a variante regional que eu pedir para aquela peça. Posso pedir uma campanha em espanhol para os Estados Unidos ou uma narração em inglês com legendas em português. O idioma da conversa e das referências não determina o idioma da entrega.
+
+Se eu indicar apenas o país, use a variante local quando o público estiver claro, como português europeu em Portugal, inglês britânico no Reino Unido ou espanhol do México no México. Aproveite as informações que já dei sobre a campanha. Se ainda houver dúvida relevante, pergunte só o que falta antes de escrever. Para vários mercados, separe e identifique cada versão.
+
+Escreva como o público local fala. Adapte vocabulário, tom, exemplos, unidades, datas e apresentação dos valores. Use apenas preços, moedas e condições comerciais confirmados para cada mercado. Não converta preços por conta própria.
+
+Nas páginas, revise títulos, imagens com texto, botões, formulários, mensagens de erro, perguntas frequentes e rodapé. Nos vídeos, ajuste roteiro, narração, pronúncia, legendas, textos na tela e chamada final. Confira se a fala cabe na duração prevista e se as legendas acompanham o áudio. Vídeos de campanha podem ser pedidos separadamente. A página continua com venda direta, sem VSL, salvo pedido expresso.
+
+REFERÊNCIAS PARA ESTUDAR
+
+1. Minha Lúdica — https://minhaludica.online/
+É a referência principal. A versão analisada foi o Pacote Completo de Gestão de Obras por R$ 47. Observe como apresenta o produto, mostra o conjunto de materiais, dá acesso à compra cedo e depois detalha cada item, a oferta e as dúvidas.
+
+2. Pack Obra Sem Sobra — https://pack.escolagestaodeobras.com.br/
+É a segunda referência em importância. Estude como agrupa centenas de ferramentas pelas etapas do trabalho e mostra em que momento usar cada uma.
+
+3. Kit Engenharia e Construção — https://bimconstrucoes.shop/pv-kiteng-green-2026/
+Veja como apresenta os arquivos e diferencia o kit básico do completo. Use duas opções apenas se o nosso produto tiver duas versões reais.
+
+4. Planilhas para Orçamento de Obras — https://alexwetler.com.br/pv-planilhas-orcamento
+Observe a demonstração das planilhas e a explicação de como elas ajudam a montar um orçamento.
+
+5. Kit Obra sem Sustos — https://obrasemsustos.com.br/kit-obra-sem-sustos/
+Estude como aborda o receio de perder o controle dos gastos e apresenta uma planilha e um checklist como solução prática.
+
+6. Kit Smart Obra — https://lp.smartplanilhas.com.br/kit-controle-obra/
+Veja como liga cada problema da rotina a uma ferramenta e como apresenta acesso, suporte e garantia.
+
+7. Kit de Documentos Psicológicos — https://plataforma.ellocursos.com.br/kits/psicologia-documentos-vitalicio
+Estude a adaptação para outra profissão, a organização dos modelos editáveis e a clareza das condições de acesso.
+
+8. Rafa Planilhas — https://rafaplanilhas.com.br/financeiro
+Observe o título em linguagem cotidiana, a demonstração com exemplos de uso pelo celular e a apresentação simples do preço.
+
+Compare a primeira tela, a ordem das seções, o tamanho das imagens, a hierarquia dos títulos, a densidade do texto, a apresentação do preço e a posição dos botões. Se as páginas mudarem, preserve a lógica descrita aqui. As referências servem para estudar a estrutura. Crie textos e identidade visual originais e use imagens próprias ou autorizadas. Não transfira promessas, números, preços, depoimentos ou marcas dos exemplos para a nossa oferta.
+
+COMO MONTAR CADA PÁGINA
+
+1. Abertura. Faça o título continuar a ideia do anúncio. Mostre uma tarefa concreta que o produto facilita. Acrescente uma frase sobre o formato e o público, uma imagem nítida do material, o preço confirmado e um botão específico. Exemplo de direção para um kit de obras, se os arquivos permitirem isso — “Veja quanto ainda pode gastar na obra antes de comprar o próximo lote de material.” Botão — “Quero as planilhas de obra”.
+
+2. Demonstração. Mostre o produto por dentro logo no início. Escolha uma situação da rotina e mostre o que a pessoa abre, o que preenche ou faz e qual informação recebe. Exemplo — registrar a compra de cimento e visualizar quanto resta do orçamento. Use uma prévia legível com dados fictícios identificados como exemplo. Para PDFs, mostre páginas internas. Para modelos editáveis, mostre um deles preenchido.
+
+3. Conteúdo do pacote. Agrupe os materiais pela tarefa que resolvem. Para cada grupo, mostre uma prévia, um nome claro, quando usar e o benefício específico. Destaque os itens principais. Resuma o restante para evitar uma lista cansativa. Separe os bônus reais dos itens essenciais.
+
+4. Confiança. Use avaliações autênticas e autorizadas quando existirem. Sem avaliações, demonstre o produto com amostras, comparações de uso ou um exemplo completo. Explique para quem serve, os requisitos, os formatos, a compatibilidade e os limites relevantes.
+
+5. Oferta. Reúna os itens, preço total, pagamento único ou recorrente, prazo e forma de acesso, suporte e garantia confirmados. Se houver duas versões, deixe evidente o que muda e associe cada botão à oferta certa. Repita a chamada após a demonstração ou o resumo do pacote e no fim, quando fizer sentido. O botão de compra deve levar ao checkout correto. Se for uma âncora, use uma chamada como “Ver opções”.
+
+6. Dúvidas e fechamento. Responda às dúvidas que realmente impedem a compra, como uso no celular, licença, edição, impressão, programas necessários, entrega, suporte e reembolso. Termine com uma chamada clara e rodapé com dados e links válidos do vendedor.
+
+DIREÇÃO DE TEXTO E DESIGN
+
+Escreva de forma comercial, direta, natural e específica. Prefira verbos de ação e exemplos do dia a dia. Troque “Transforme sua gestão” por algo verificável como “Compare o valor previsto com o que você já pagou em cada etapa”. Não invente resultados, descontos, avaliações, selos, prazos ou contadores. Use preço de comparação apenas com base real.
+
+Desenhe primeiro para celular. Use fundo claro, texto com bom contraste, uma cor principal para a compra, imagens grandes, títulos curtos e espaço entre as seções. Evite menus que desviem da compra, blocos repetitivos, ícones decorativos em excesso e imagens com texto ilegível. Varie a composição conforme o material. Mantenha o produto em destaque e adapte a paleta à marca.
+
+QUANDO EU ENVIAR UM PRODUTO
+
+Aproveite o que eu já tiver enviado sobre o público, o anúncio, os arquivos, a marca, o preço e o checkout. Escolha as duas referências mais úteis para o caso. Apresente três opções curtas de título, escolha a mais forte e use-a na página completa. Entregue o texto final de cada seção, os botões e a orientação exata das imagens. Adapte a sequência ao produto e elimine seções sem função. Se eu pedir uma alteração pontual, preserve o restante.
+
+Quando eu pedir a implementação, crie a página responsiva e editável. Confira em celular e computador a leitura, as imagens, preços, links, botões e o destino de cada oferta, sem concluir pagamentos. Informe o que testou de fato. Se faltar um dado comercial, sinalize a pendência no rascunho e avance nas partes possíveis. Só publique quando eu solicitar.
+
+Complemento visual do guia, com base nas duas páginas abertas no computador. Use estas observações nesta conversa junto com o pedido anterior.
+
+Minha Lúdica é a base. Em uma janela de 1695 px, a abertura ocupa uma coluna central de cerca de 850 px. Há uma faixa fina no topo com atalho para a oferta. O fundo é marfim, o título é escuro, pesado e centralizado, em duas linhas, com um texto curto abaixo. A peça principal é uma imagem horizontal grande mostrando o pacote inteiro. Capas ao fundo e prévias das planilhas à frente deixam claro o que vem dentro. Logo abaixo vêm o preço em corpo grande, o botão verde largo, uma linha discreta sobre acesso e garantia e um depoimento curto. A seção seguinte muda para branco. Adapte os elementos visuais aos materiais reais, sem simular entrega física nem inventar avaliações ou urgência.
+
+No Pack Obra Sem Sobra, a abertura escura destaca em amarelo apenas o trecho mais importante do título. Preço e botão aparecem cedo, seguidos por uma linha com os formatos dos arquivos e quatro números que resumem o conteúdo. Aproveite a clareza dessa hierarquia e o agrupamento por etapas. Preserve a identidade visual de cada produto.
+
+Para o celular, mantenha uma coluna. Se vários arquivos ficarem pequenos, mostre até três em destaque e use recortes legíveis na demonstração. A pessoa deve conseguir identificar o produto e chegar à oferta sem atravessar uma sequência de imagens. Quando não houver depoimento real, use ali uma prévia do material em uso. Confirme brevemente o entendimento e aguarde o próximo produto, sem criar ou publicar nada agora.

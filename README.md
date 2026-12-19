@@ -25,3 +25,22 @@ Abra Orbita.ipynb no Colab e envie o ZIP do código quando solicitado. Ele compi
 ## Web
 
 work/agencia-piloto reúne a interface, o Mestre, os especialistas, a revisão e as ferramentas locais. work/orbita-vercel reúne API, persistência e testes. Na raiz, crie outputs e execute python3 work/orbita-vercel/prepare-site.py com Pillow instalado. Em work/orbita-vercel rode npx --yes pnpm@10.28.0 install --frozen-lockfile --ignore-scripts e node --test test/*.test.mjs. Para o teste de banco use ORBITA_TEST_DATABASE_URL com PostgreSQL descartável. Para uma implantação separada, use somente a pasta web preparada, inclusive public/index.html gerado, e PostgreSQL próprio em DATABASE_URL. Configure segredos no ambiente do provedor. Não conecte à produção original. Nenhuma conta, sessão, campanha privada ou base de clientes acompanha o código.
+
+## Downloads e integrações
+
+Com acesso ao repositório, abra a [versão para download](https://github.com/roi20xpicadura-cmyk/orbita-estudio/releases/latest). Escolha Orbita-Estudio-Mac.zip para usar no Mac ou Source code (zip) para o notebook. Guarde o arquivo do notebook separado do ZIP.
+
+1. Para começar em ambiente próprio, abra o aplicativo local com Abrir Orbita.command. Faça login no Codex com sua conta. No chat escolha Automático e peça “Crie um roteiro de 30 segundos para uma horta na janela, sem publicar”. Confira os agentes acionados e a resposta.
+2. Para vincular o site original ao seu Mac, siga [Conexão e reconexão](work/agencia-piloto/LEIA-ME.txt). O acesso ao GitHub não cria uma conta no painel.
+3. Para voz, configure a chave da sua conta ElevenLabs no painel e teste uma fala curta. Para edição, consulte [CapCut](work/agencia-piloto/GUIA_CAPCUT.md) e use um projeto de teste. Habilite apenas as permissões necessárias.
+4. Para o Minerador, abra o Chrome e confira as permissões do Mac no painel. Para dados de vendas e canais sociais use Integrações com sua loja Shopify e seus próprios perfis Meta. Valide a loja e a página antes de executar qualquer ação externa.
+
+## Agentes e referências
+
+As especialidades são definidas por instruções, catálogos e fluxos de execução. O pacote não contém pesos de modelos, histórico privado nem credenciais. Os documentos de pesquisa são material de consulta e incluem propostas futuras.
+
+- [Especialistas e pedidos de teste](work/agencia-piloto/Especialistas.txt) e [orquestração](work/agencia-piloto/mestre.cjs)
+- [Copy, checklists e fluxos](work/agencia-piloto/squad-copy/) e [perfis AIOX](work/agencia-piloto/aiox-roles.json)
+- [Quizzes, referências e modelos](work/agencia-piloto/QUIZ-MASTER/) e [instruções de execução](work/agencia-piloto/quiz-master.cjs)
+- [Guia de páginas](referencias/guia-paginas.txt), [galeria](work/agencia-piloto/galeria-editorial.cjs), [revisão visual](work/agencia-piloto/revisao-visual.cjs) e [catálogo de design](work/agencia-piloto/pro-max-catalogo.json)
+- [Direção de vídeo](work/agencia-piloto/capcut-direction.cjs) e [pesquisa de integrações](referencias/pesquisa-agentes.md)
