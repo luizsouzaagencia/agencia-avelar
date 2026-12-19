@@ -13,7 +13,7 @@ function setup(t,web=false){
   const dir=path.join(voiceDirectory||directory,'Voz');
   fs.mkdirSync(dir,{recursive:true});
   const key=randomUUID();
-  fs.writeFileSync(path.join(dir,'.env'),'ELEVENLABS_API_KEY='+key+'\n',{mode:0o600});
+  fs.writeFileSync(path.join(dir,'.env'),require('./windows-local.cjs').protect('ELEVENLABS_API_KEY='+key+'\n'),{mode:0o600});
   const status={autoVideo:true,grant:!web,calls:[],prompts:[],mux:0};
   const prefs=()=>fs.writeFileSync(path.join(dir,'preferencias.json'),JSON.stringify({voiceId:'approved',auto:true,autoVideo:status.autoVideo}),{mode:0o600});
   prefs();

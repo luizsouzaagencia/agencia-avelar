@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
 let chromium;
-try { ({chromium} = require('playwright')); } catch {
+try { ({chromium} = (process.platform==='win32'?require('./check-windows-browser.cjs'):require('playwright'))); } catch {
   ({chromium} = require(path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')));
 }
 
@@ -29,7 +29,7 @@ const fixture = read('page.html').replace('__PHOTO__','data:,')
   .replace(/\/\* (\w+) \*\//g, (match,name) => replacements[name] ? read(replacements[name]) : match);
 
 async function check() {
-  const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  const chrome = process.platform==='win32'?require('./check-windows-browser.cjs').chrome:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const browser = await chromium.launch(fs.existsSync(chrome) ? {executablePath:chrome} : {});
   try {
     const page = await browser.newPage({viewport:{width:1440,height:950},reducedMotion:'no-preference'});
@@ -37,23 +37,36 @@ async function check() {
     page.on('pageerror', err=>{errors.push(err.message);console.error(err.message)});
     await page.route('**/*',route => route.request().url() === 'https://orbita.test/' ?
       route.fulfill({contentType:'text/html; charset=utf-8', body:fixture}) : route.abort());
-    page.setDefaultTimeout(3500);
+    page.setDefaultTimeout(process.platform==='win32'?25000:3500);
     await page.goto('https://orbita.test/');
     await page.click('nav [data-view="office"]');
+    const capture=file=>{
+      if(process.platform!=='win32')return file;
+      const dir=path.resolve(__dirname,'../../.local/testes');fs.mkdirSync(dir,{recursive:true});return path.join(dir,file);
+    };
     const walker=page.locator('.oseat .person').first();
     const x=(await walker.boundingBox()).x;
-    await page.waitForTimeout(1500);
-    assert(Math.abs((await walker.boundingBox()).x-x)>2);
-    await page.screenshot({path:'office.png'});
+    if(process.platform==='win32'){
+      // Keep the measured frame. A second round trip may land back at the starting point.
+      const frame=await page.waitForFunction(start=>{
+        const current=document.querySelector('.oseat .person').getBoundingClientRect().x;
+        return Math.abs(current-start)>2?{current}:false;
+      },x);
+      assert(Math.abs((await frame.jsonValue()).current-x)>2);
+    }else{
+      await page.waitForTimeout(1500);
+      assert(Math.abs((await walker.boundingBox()).x-x)>2);
+    }
+    await page.screenshot({path:capture('office.png')});
     await page.click('[data-name="Design"]');
     await page.waitForTimeout(400);
-    await page.screenshot({path:'office-focus.png'});
+    await page.screenshot({path:capture('office-focus.png')});
     assert.equal(await page.locator('.oseat').count(),25);
     await page.click('[data-o="folder"]');
     await page.click('[data-o="meet"]');
     await page.setViewportSize({width:390,height:844});
     await page.waitForTimeout(800);
-    await page.screenshot({path:'office-mobile.png'});
+    await page.screenshot({path:capture('office-mobile.png')});
     await page.click('[data-o="collapse"]');
     await page.click('[data-o="all"]');
     await page.click('[data-o="plus"]');

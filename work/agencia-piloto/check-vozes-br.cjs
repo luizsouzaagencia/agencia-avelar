@@ -24,7 +24,7 @@ function fixture(t,list=catalog){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'orbita-ptbr-'));
   const calls=[];
   fs.mkdirSync(path.join(directory,'Voz'),{mode:0o700});
-  fs.writeFileSync(path.join(directory,'Voz','.env'),'ELEVENLABS_API_KEY=teste-sem-rede\n',{mode:0o600});
+  fs.writeFileSync(path.join(directory,'Voz','.env'),require('./windows-local.cjs').protect('ELEVENLABS_API_KEY=teste-sem-rede\n'),{mode:0o600});
   const client=()=>({
     async voices(){return list.slice()},
     async synthesize(input){calls.push(input);return {audio:Buffer.from('ID3-teste')}}
@@ -183,7 +183,7 @@ test('Reunião • trocar uma voz ocupada permuta apenas o par, persiste por con
   let db,studio;
   t.after(()=>{db?.close();fs.rmSync(directory,{recursive:true,force:true})});
   fs.mkdirSync(path.join(directory,'Voz'),{mode:0o700});
-  fs.writeFileSync(path.join(directory,'Voz','.env'),'ELEVENLABS_API_KEY=teste-sem-rede\n',{mode:0o600});
+  fs.writeFileSync(path.join(directory,'Voz','.env'),require('./windows-local.cjs').protect('ELEVENLABS_API_KEY=teste-sem-rede\n'),{mode:0o600});
   const client=()=>({
     async meetingVoices(){return entries.map(v=>({...v})).reverse()},
     async synthesize(){assert.fail('A troca de voz não deve chamar a síntese')}

@@ -1,4 +1,5 @@
 'use strict';
+const marcaWindows=process.platform==='win32'?require('../../windows/marca.cjs'):null;
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -16,8 +17,9 @@ const MAX_BYTES = 256 * 1024;
 const TIMEOUT = 160000;
 const indexPath = path.join(__dirname, 'index.html');
 const defaultCodex = '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex';
-const cli = fs.existsSync(defaultCodex) ? defaultCodex : 'codex';
-const childEnv = Object.fromEntries(['HOME', 'USER', 'LOGNAME', 'LANG', 'PATH', 'TMPDIR', 'CODEX_HOME', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'SSL_CERT_FILE'].filter(k => process.env[k]).map(k => [k, process.env[k]]));
+const windows=require('./windows-local.cjs');
+const cli=windows.cli(defaultCodex);
+const childEnv = Object.fromEntries([...windows.keys, 'HOME', 'USER', 'LOGNAME', 'LANG', 'PATH', 'TMPDIR', 'CODEX_HOME', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'SSL_CERT_FILE'].filter(k => process.env[k]).map(k => [k, process.env[k]]));
 
 function problem(status, message) {
   return Object.assign(new Error(message), { status });
@@ -87,7 +89,7 @@ let health = null;
 let healthAt = 0;
 function status() {
   if (health && Date.now() - healthAt < 15000) return health;
-  const run = args => spawnSync(cli, args, {env:childEnv, cwd:os.tmpdir(), encoding:'utf8', timeout:6500, maxBuffer:10 * 1024 * 1024});
+  const run = args => spawnSync(cli, args, {windowsHide:true,env:childEnv, cwd:os.tmpdir(), encoding:'utf8', timeout:6500, maxBuffer:10 * 1024 * 1024});
   const auth = run(['login', 'status']);
   let reason = '';
   if (auth.error?.code === 'ENOENT') reason = 'Instale ou abra o Codex neste Mac para usar o Astra.';
@@ -309,12 +311,13 @@ async function runAstra(task, data, signal, verifySession) {
       ...(task.web ? ['--enable','standalone_web_search'] : []),...blocked.flatMap(flag => ['--disable',flag]),'-'];
     await new Promise((resolve,reject) => {
       verifySession();
-      const child = spawn(cli,args,{cwd:work, env:childEnv, detached:true, stdio:['pipe','pipe','pipe']});
+      const child = spawn(cli,args,{cwd:work, env:childEnv, windowsHide:true, detached:!windows.win, stdio:['pipe','pipe','pipe']});
       let cause, failedTurn=false, detail='', pending='';
       function stop(error) {
         if (cause) return;
         cause = error;
-        if (child.pid) { try { process.kill(-child.pid,'SIGKILL'); } catch { child.kill('SIGKILL'); } }
+        if (child.pid && windows.win) child.kill();
+        else if (child.pid) { try { process.kill(-child.pid,'SIGKILL'); } catch { child.kill('SIGKILL'); } }
       }
       function onAbort() { stop(problem(499,'Pedido cancelado.')); }
       const timer = setTimeout(() => stop(problem(504, 'O Astra ultrapassou o tempo de resposta. Tente novamente.')), TIMEOUT);
@@ -384,7 +387,7 @@ async function readJSON(req, maxBytes=MAX_BYTES) {
   catch { throw problem(400,'O JSON enviado é inválido.'); }
 }
 
-const accounts = openAccountStore(process.env.ORBITA_DATA_DIR || undefined);
+const accounts = openAccountStore(windows.win ? windows.data : process.env.ORBITA_DATA_DIR || undefined);
 const device=require('./device.cjs');
 let desk;
 function workspace(){
@@ -421,7 +424,8 @@ const server = http.createServer({requestTimeout:15000, headersTimeout:10000}, a
   function json(code,value) {
     if (res.destroyed || res.writableEnded) return;
     res.writeHead(code,{'Content-Type':'application/json; charset=utf-8'});
-    res.end(JSON.stringify(value));
+    if(marcaWindows&&code>=400&&typeof value?.error==='string')value={...value,error:marcaWindows.apresentar(value.error)};
+      res.end(JSON.stringify(value));
   }
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -567,15 +571,23 @@ const server = http.createServer({requestTimeout:15000, headersTimeout:10000}, a
   }
 });
 server.on('error', err => {
-  process.stderr.write(err.code === 'EADDRINUSE' ? 'A porta 43817 já está em uso.\n' : 'Não foi possível abrir o painel local.\n');
+  process.stderr.write(err.code === 'EADDRINUSE' ? 'A porta '+PORT+' já está em uso.\n' : 'Não foi possível abrir o painel local.\n');
   process.exitCode=1;
 });
 server.listen(PORT,HOST,() => {
   if(fs.existsSync(path.join(device.directory,'conversas','mesa.sqlite3')))workspace();
-  process.stdout.write('Órbita · ' + ORIGIN + '\n');
+  process.stdout.write((marcaWindows?.nome||'Órbita')+' · ' + ORIGIN + '\n');
 });
 
+if(windows.win && process.send){
+  process.on('message', msg => { if(msg==='shutdown') shutdown() });
+  process.once('disconnect',shutdown);
+}
+let closing=false;
 function shutdown() {
+  if(closing)return;
+  closing=true;
+  if(windows.win && process.connected)process.disconnect();
   activeController?.abort();
   videoExport?.controller.abort();
   desk?.close().catch(()=>{});

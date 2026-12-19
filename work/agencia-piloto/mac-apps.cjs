@@ -176,7 +176,7 @@ const config=()=>({shell:false,cwd:'/',env:{PATH:'/usr/bin:/bin:/usr/sbin:/sbin'
 function createApps({resolve,signal,platform=process.platform,run=runFile,launch=spawn,timer=localTimer,verify}={}){
   function describe(action){return prepare(action)[0]}
   function ready(){
-    check(platform==='darwin','Esta ação está disponível apenas no Mac.');
+    check(platform==='darwin'||platform==='win32','Esta ação está disponível apenas no Mac.');
     check(!signal?.aborted,'Ação cancelada.');
     verify?.();
   }
@@ -233,6 +233,8 @@ function createApps({resolve,signal,platform=process.platform,run=runFile,launch
   async function execute(a){
     const [,file,planned,format]=prepare(a);
     ready();
+    if(platform==='win32'&&!['system','web','app','openFile','reveal'].includes(a.type))
+      denied('Esta automação requer um adaptador específico para Windows.');
     try{
       if(a.type==='shortcutList'){
         const {entries}=await catalog();
@@ -293,6 +295,7 @@ function createApps({resolve,signal,platform=process.platform,run=runFile,launch
           argv=[...planned,absolute];
         }else argv=['-R',absolute];
       }
+      if(platform==='win32')return await require('../../windows/aplicativos.cjs').execute(a,argv,denied);
       const {stdout}=await run(file,argv,{...config(),signal,encoding:'utf8',maxBuffer:16384});
       return format(String(stdout||'').trim());
     }catch(e){

@@ -6,16 +6,26 @@ const {createHash}=require('node:crypto');
 const {spawn}=require('node:child_process');
 const {bad}=require('./capcut-timeline.cjs');
 const bin=path.join(os.homedir(),'Library','Application Support','Orbita','Motion','bin');
+function executable(probe){
+  const name=probe?'ffprobe':'ffmpeg';
+  if(process.platform!=='win32')return path.join(bin,name);
+  for(const folder of process.env.PATH.split(';')){
+    if(!path.isAbsolute(folder))continue;
+    const candidate=path.join(folder,name+'.exe');
+    if(require('node:fs').existsSync(candidate))return candidate;
+  }
+  throw bad('Instale FFmpeg e FFprobe no PATH do Windows.');
+}
 const maxBytes=512*1024*1024;
 const video=['h264','hevc','vp8','vp9'],audio=['aac','opus','vorbis','mp3','mp3float','pcm_s16le','pcm_s24le','pcm_f32le'];
 const image=['png','mjpeg'];
 function run({dir,signal},args,{probe=false,timeout=420000,binary=false,max=2097152}={}){
   signal?.throwIfAborted();
   const init=probe?['-v','error']:['-nostdin','-nostats','-hide_banner','-xerror','-n',
-    '-filter_threads','2','-filter_complex_threads','2','-timelimit','720'];
+    '-filter_threads','2','-filter_complex_threads','2',...(process.platform==='win32'?[]:['-timelimit','720'])];
   return new Promise((resolve,reject)=>{
-    const child=spawn(path.join(bin,probe?'ffprobe':'ffmpeg'),[...init,'-max_alloc','134217728',...args],
-      {cwd:dir,shell:false,env:{TMPDIR:dir},stdio:['ignore','pipe','pipe']});
+    const child=spawn(executable(probe),[...init,'-max_alloc','134217728',...args],
+      {cwd:dir,shell:false,windowsHide:true,env:{TMPDIR:dir,SystemRoot:process.env.SystemRoot},stdio:['ignore','pipe','pipe']});
     let error,log='',size=0;
     const chunks=[];
     const stop=e=>{error ||= e;child.kill('SIGKILL')};
@@ -127,4 +137,4 @@ async function context(root,signal){
   const dir=await fs.mkdtemp(path.join(real,'.orbita-edicao-'));
   return {dir,root:real,assets:new Map(),bytes:0,signal};
 }
-module.exports={run,input,probe,stage,context,maxBytes};
+module.exports={executable,run,input,probe,stage,context,maxBytes};

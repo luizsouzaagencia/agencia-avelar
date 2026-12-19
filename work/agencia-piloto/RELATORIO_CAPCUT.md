@@ -1,10 +1,14 @@
-# Órbita Estúdio • CapCut | relatório técnico e de entrega
+Agência Avelar · referência da edição para macOS
 
-15 de dezembro de 2026 · Mac do titular · [Órbita em produção](https://orbita-estudio.vercel.app) · [Guia de uso](GUIA_CAPCUT.md) · [Validação por operação](VALIDACAO.md) · [Inventário](ARQUIVOS.txt)
+No Windows, use o atalho da Área de Trabalho. Consulte INSTALACAO_WINDOWS.md e CONFIGURACAO_INTEGRACOES.md na raiz. Não conecte o site de origem.
+
+# Agência Avelar • CapCut | relatório técnico e de entrega
+
+15 de dezembro de 2026 · Mac do titular · [Agência Avelar em produção](https://orbita-estudio.vercel.app) · [Guia de uso](GUIA_CAPCUT.md) · [Validação por operação](VALIDACAO.md) · [Inventário](ARQUIVOS.txt)
 
 **Resultado atual • montagem assistida validada no Mac.** Em 15/12, o pedido enviado pela API local no Automático passou pelo Mestre e acionou somente o CapCut. Em um projeto reservado, o controlador enviou seis clipes limpos, dois WAV e um SRT. A conferência visual mostrou seis cortes em sequência, voz e música independentes e uma faixa de texto com quatro falas e um título, sem sobreposição de intervalos. Os movimentos e o tratamento de imagem preparados antes da montagem estão incorporados nos clipes.
 
-**Para revisar agora**, abra **Orbita-21577BC6** no CapCut Desktop deste Mac. A pasta `Órbita/04 Entregas/CAPCUT/Filme-de-marca-21577BC6/` contém o filme nativo reempacotado sem recodificação, a versão gerada pelo Órbita, as faixas, os créditos e as instruções. As fontes de terceiros foram selecionadas e preparadas com supervisão, para ensaio privado. Não houve publicação da peça.
+**Para revisar agora**, abra **Orbita-21577BC6** no CapCut Desktop deste Mac. A pasta `Agência Avelar/04 Entregas/CAPCUT/Filme-de-marca-21577BC6/` contém o filme nativo reempacotado sem recodificação, a versão gerada pela Agência Avelar, as faixas, os créditos e as instruções. As fontes de terceiros foram selecionadas e preparadas com supervisão, para ensaio privado. Não houve publicação da peça.
 
 **Prova e limites.** A importação retornou `delivered: true` e `observed: false`. A leitura automática da régua não identificou todos os nomes. A revisão visual, a reabertura pela biblioteca e a exportação pelo CapCut foram supervisionadas. O arquivo exportado tem 570 quadros em 19 s, H.264, 1920 × 1080, 30 fps e AAC estéreo. Na comparação do áudio mono a 12 kHz com os WAV, a correlação máxima ocorreu em 0 ms para a voz e a música. A bateria local de planejamento, memória, textos, faixas, fila e interface passou em 44 de 44 testes. O ZIP das faixas passou na verificação de integridade.
 
@@ -16,7 +20,7 @@ Os resultados e identificadores abaixo documentam a publicação anterior. A mon
 
 No Chrome pareado deste Mac, escolha **Chat da agência → Projetos CapCut → Cerâmica de ateliê → Assistir**. A versão 2 foi revisada no painel. O pedido foi feito no Automático em português. O Mestre indicou CapCut, o Codex sugeriu os cinco ganchos, o painel solicitou os materiais e registrei a aprovação para montar. Nenhum anúncio foi veiculado. Os resultados aguardam revisão. Em **Arquivos e revisão**, confira o plano, o MP4, a base limpa e os arquivos de trabalho. Para testar a transcrição sem JSON, abra **Cerâmica artesanal**.
 
-As cópias para conferência estão em `Órbita/04 Entregas/CAPCUT/`. A pasta `Produção-1512` reúne os nove MP4 feitos pelo site, cada um em uma pasta com as suas faixas. O arquivo `conferencia.json` registra SHA-256, ganchos, CTA, quadros e avisos. Os originais e registros ativos continuam no serviço do Mac. Preserve as pastas internas, inclusive após baixar um vídeo.
+As cópias para conferência estão em `Agência Avelar/04 Entregas/CAPCUT/`. A pasta `Produção-1512` reúne os nove MP4 feitos pelo site, cada um em uma pasta com as suas faixas. O arquivo `conferencia.json` registra SHA-256, ganchos, CTA, quadros e avisos. Os originais e registros ativos continuam no serviço do Mac. Preserve as pastas internas, inclusive após baixar um vídeo.
 
 ## Ensaios no site e no aplicativo
 
@@ -71,7 +75,7 @@ O material privado preexistente usa recortes animados de uma foto e voz Malu pre
 | 9 | Memória | Implementada e validada | Persistência SQLite e consulta por conta e escopo. Preferências explícitas. Sem treinamento do modelo. |
 | 10 | Referências | Implementada parcialmente | Medição de cenas, ritmo, cores, pausas e áudio. Não identifica intenção comercial de uma tomada só pelo corte. |
 | 11 | Qualidade | Implementada parcialmente | Testes reais de arquivo, geometria, duração, fala e sinal. Marca, promessa, enquadramento e editabilidade precisam de revisão. |
-| 12 | Produção em lote | Implementada e validada | 5 × 20 s no painel e lote com 2 ganchos × 2 formatos no serviço isolado. O lote do painel agrupa cinco exportações em um projeto do Órbita. |
+| 12 | Produção em lote | Implementada e validada | 5 × 20 s no painel e lote com 2 ganchos × 2 formatos no serviço isolado. O lote do painel agrupa cinco exportações em um projeto da Agência Avelar. |
 | 13 | Fila | Implementada e validada | Fila serial por serviço, pausa, prioridade, cancelamento, autorização, retomada, parada por conta, testes de integridade e recuperação. |
 | 14 | Painel | Implementada e validada | Aplicativo local e site pareado. Chat, arquivos, player, projetos, histórico, variações e revisão. |
 | 15 | Testes automatizados | Implementada e validada | Baterias e ensaios de mídia descritos acima. O teste de PostgreSQL omitido está no log web. |
@@ -97,7 +101,7 @@ O material privado preexistente usa recortes animados de uma foto e voz Malu pre
 
 ### Desktop, permissões e alternativas
 
-**Permissões atuais.** O controlador testado é `~/Applications/Órbita CapCut.app`. Acessibilidade e captura ficaram disponíveis para esse aplicativo no ensaio com CapCut Desktop 10.0.0. Se o macOS solicitar nova autorização, confira a identidade desse app nas duas categorias de Privacidade e Segurança. O pareamento do navegador é separado. Consulte o guia local para as etapas.
+**Permissões atuais.** O controlador testado é `~/Applications/Agência Avelar CapCut.app`. Acessibilidade e captura ficaram disponíveis para esse aplicativo no ensaio com CapCut Desktop 10.0.0. Se o macOS solicitar nova autorização, confira a identidade desse app nas duas categorias de Privacidade e Segurança. O pareamento do navegador é separado. Consulte o guia local para as etapas.
 
 **Escopo.** Uma revisão aprovada, primeira versão, janela exclusiva de projeto vazio com nome reservado. O controlador verifica a janela, o foco e a timeline antes da inserção. Se o envio foi registrado, não repita. Se foi inconclusivo e nada entrou, o painel exige confirmação de que a timeline está vazia antes de repetir. Confira qualquer montagem parcial à mão.
 

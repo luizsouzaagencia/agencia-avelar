@@ -36,8 +36,8 @@ function readCuts(header,allowEmpty=false){
 function run(executable,args,dir,signal,timeout){
   signal.throwIfAborted();
   return new Promise((resolve,reject)=>{
-    const child=spawn(path.join(bin,executable),args,{
-      cwd:dir,env:{TMPDIR:dir},stdio:['ignore','pipe','ignore'],shell:false
+    const child=spawn(process.platform==='win32'?require('./capcut-media-io.cjs').executable(executable==='ffprobe'):path.join(bin,executable),args,{
+      cwd:dir,windowsHide:true,env:{TMPDIR:dir,SystemRoot:process.env.SystemRoot},stdio:['ignore','pipe','ignore'],shell:false
     });
     let error,output='';
     function stop(reason){

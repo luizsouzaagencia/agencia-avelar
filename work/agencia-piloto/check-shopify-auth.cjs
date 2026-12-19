@@ -53,8 +53,9 @@ test('Shopify · valida domínio e credenciais, testa a loja e guarda apenas no 
     assert.match(check.body,/query VerifyShop/);
     assert.doesNotMatch(check.body,/private-/);
   }
-  assert.equal(fs.statSync(file).mode&0o777,0o600);
-  assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')).shopify,{...values,SHOPIFY_STORE_DOMAIN:domain});
+  if(process.platform==='win32')require('./windows-test-acl.cjs')(file);
+  else assert.equal(fs.statSync(file).mode&0o777,0o600);
+  assert.deepEqual(JSON.parse(require('./windows-local.cjs').protect(fs.readFileSync(file,'utf8'),true)).shopify,{...values,SHOPIFY_STORE_DOMAIN:domain});
   assert.equal(store.status().shopify,true);
   assert.equal((await verify('shopify')).warning,false);
   assert.equal((await store.shopifyQuery(query,{x:1})).shop.myshopifyDomain,domain);
@@ -69,7 +70,7 @@ test('Shopify · valida domínio e credenciais, testa a loja e guarda apenas no 
   const after=restart.handle('configure',{service:'shopify',remove:true});
   assert.deepEqual(after.shopify,{configured:false,external:false});
   assert.deepEqual(next,{});
-  assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),{});
+  assert.deepEqual(JSON.parse(require('./windows-local.cjs').protect(fs.readFileSync(file,'utf8'),true)),{});
   await assert.rejects(createStore({env:next,fetch}).shopifyQuery(query),safe(400));
   assert.equal(calls.length,4);
 });

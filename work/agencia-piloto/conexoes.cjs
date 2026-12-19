@@ -24,13 +24,15 @@ const storageError=()=>fail('Não consegui abrir ou atualizar as conexões priva
 const tokenOK=s=>typeof s==='string'&&/^[!-~]{1,8192}$/.test(s);
 
 function readFile(file,privateFile=false) {
+  if(process.platform==='win32'&&fs.lstatSync(file).isSymbolicLink())throw Error();
   const fd=fs.openSync(file,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
   try{
     const info=fs.fstatSync(fd);
     if(!info.isFile() || info.size>131072 ||
-        (privateFile && ((info.mode&0o777)!==0o600 || info.nlink!==1 ||
+        (privateFile && ((process.platform!=='win32'&&(info.mode&0o777)!==0o600) || info.nlink!==1 ||
           (process.getuid && info.uid!==process.getuid())))) throw Error('Arquivo indisponível.');
-    return JSON.parse(fs.readFileSync(fd,'utf8'));
+    const raw=fs.readFileSync(fd,'utf8');
+    return JSON.parse(privateFile&&process.platform==='win32'?require('./windows-local.cjs').protect(raw,true):raw);
   }finally{fs.closeSync(fd)}
 }
 
@@ -106,7 +108,8 @@ function save(file,data) {
     created=true;
     try {
       fs.fchmodSync(fd,0o600);
-      fs.writeFileSync(fd,JSON.stringify(data),'utf8');
+      const raw=JSON.stringify(data);
+      fs.writeFileSync(fd,process.platform==='win32'?require('./windows-local.cjs').protect(raw):raw,'utf8');
       fs.fsyncSync(fd);
     }finally{fs.closeSync(fd)}
     fs.renameSync(tmp,file);

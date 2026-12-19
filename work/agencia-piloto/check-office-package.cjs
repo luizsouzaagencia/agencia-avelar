@@ -2,11 +2,11 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const path=require('node:path'),fs=require('node:fs'),os=require('node:os');
-const {chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const {chromium}=process.platform==='win32'?require('./check-windows-browser.cjs'):require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
 const targets=process.env.ORBITA_TEST_HTML?[process.env.ORBITA_TEST_HTML]:['../orbita-vercel/public/index.html','../../../01 Aplicativo/Orbita-Mac/index.html'].map(p=>path.resolve(__dirname,p));
 for(const file of targets)test('Entrega do escritório pelo pacote · '+path.basename(path.dirname(file)),async t=>{
  const html=fs.readFileSync(file,'utf8');
- const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+ const browser=await chromium.launch({executablePath:process.platform==='win32'?require('./check-windows-browser.cjs').chrome:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
  t.after(()=>browser.close());
  const page=await browser.newPage();
  await page.route('**/*',route=>route.request().isNavigationRequest()?route.fulfill({contentType:'text/html; charset=utf-8',body:'<div id="view-chat"><div id="chat-layout"></div></div><div id="view-catalog"><div class="view-head"></div></div><div id="view-instagram"><div class="view-head"></div></div><div id="view-minerador"></div>'}):route.abort());

@@ -123,7 +123,7 @@ async function music(ctx,gain,spoken){
   const args=input('Trilha.wav','wav');
   const bed='[0:a]aformat=sample_fmts=dbl:channel_layouts=stereo,volume='+gain+':precision=double';
   if(spoken)args.push(...input('Voz.wav','wav'));
-  const graph=bed+(spoken?'[bed];[1:a]aformat=sample_fmts=dbl:channel_layouts=stereo[key];'+
+  const graph=bed+(spoken?'[bed];[1:a]aformat=sample_fmts=dbl:channel_layouts=stereo'+(process.platform==='win32'?',apad=pad_dur=2':'')+'[key];'+
     '[bed][key]sidechaincompress=threshold=0.02:ratio=6:attack=15:release=260':'')+'[out]';
   await run(ctx,[...args,'-filter_complex',graph,'-map','[out]','-ar','48000','-ac','2',
     '-c:a','pcm_s16le','Musica.wav'],{timeout:45000});

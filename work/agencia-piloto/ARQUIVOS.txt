@@ -1,5 +1,9 @@
-Órbita • CapCut • 15/12/2026
-A = novo, M = modificado. Projeto organizado em ~/Documents/Codex/Órbita.
+Agência Avelar · referência da edição para macOS
+
+No Windows, use o atalho da Área de Trabalho. Consulte INSTALACAO_WINDOWS.md e CONFIGURACAO_INTEGRACOES.md na raiz. Não conecte o site de origem.
+
+Agência Avelar • CapCut • 15/12/2026
+A = novo, M = modificado. Projeto organizado em ~/Documents/Codex/Agência Avelar.
 A fonte principal fica em 02 Projeto/work/agencia-piloto.
 Base c96f0bc → d57847e. Repositório privado de comparação em
 ~/Documents/Codex/2026-12-06/por-essas/work/capcut-auditoria/versoes.git
@@ -64,7 +68,7 @@ A   work/capcut-auditoria do projeto datado (auditoria local, cópias antes*, se
 M   ~/Library/Application Support/Orbita/ServicoWeb (ponte instalada a partir do pacote)
 A   ~/Library/Application Support/Orbita/Motion/bin/whisper-cli e Motion/models/ggml-small.bin
 A   ~/Library/Application Support/Orbita/CAPCUT/Controlador/OrbitaCapCut-2dd46589f499
-M   bancos de operação do Órbita no Mac, tabelas capcut_jobs, capcut_ops, capcut_notes, capcut_variants, capcut_results
+M   bancos de operação da Agência Avelar no Mac, tabelas capcut_jobs, capcut_ops, capcut_notes, capcut_variants, capcut_results
 A   projetos e exportações de ensaio no serviço Web/CAPCUT/PROJETOS do Mac
 A   Downloads dos testes pelo Chrome (edicao.mp4, orbita-9aa50110-v1-16x9-edicao.mp4 e orbita-9aa50110-v1-16x9-quality-report.json)
 A   projeto de ensaio na interface do Desktop, Orbita Ensaio 1512 (biblioteca, sem timeline confirmada)

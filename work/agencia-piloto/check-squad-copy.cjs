@@ -97,7 +97,7 @@ function fixture(t,{reviews=[approval],invalidDraft=false,sameDrafts=false}={}){
   const send=(text,extra={})=>api('send',{id:randomUUID(),chat,agent:'Automático',message:text,model:model.id,effort:'ultra',...extra});
   async function request(...args){
     const {id}=await send(...args);
-    const until=Date.now()+5000;
+    const until=Date.now()+(process.platform==='win32'?60000:5000);
     while(Date.now()<until){
       const r=await api('run',{id});
       if(r.state!=='running')return r;

@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {createHash,randomBytes}=require('node:crypto');
-const directory=process.env.ORBITA_DATA_DIR||path.join(os.homedir(),'Library','Application Support','Orbita');
+const directory=process.platform==='win32'?require('./windows-local.cjs').data:process.env.ORBITA_DATA_DIR||path.join(os.homedir(),'Library','Application Support','Orbita');
 const deviceFile=token=>path.join(directory,'.mac-'+createHash('sha256').update(token).digest('hex'));
 function ticket(){
   fs.mkdirSync(directory,{recursive:true,mode:0o700});

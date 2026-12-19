@@ -39,7 +39,7 @@ test('Mac · abertura por ID fixo, endereço visível e Finder resolve o item s�
   let resolved=0;
   const {calls,execute,describe}=fake({resolve:p=>{
     assert.equal(p,'Órbita/Nova coleção');resolved++;
-    return '/pasta de teste/Nova coleção';
+    return path.resolve('/pasta de teste/Nova coleção');
   }});
   const reveal={type:'reveal',path:'Órbita/Nova coleção'};
   assert.match(describe(reveal),/Nova coleção/);
@@ -54,7 +54,7 @@ test('Mac · abertura por ID fixo, endereço visível e Finder resolve o item s�
   await execute({type:'web',url});
   await execute(reveal);
   assert.equal(resolved,1);
-  assert.deepEqual(calls.map(c=>c.args),[['-b','com.google.Chrome'],['-u',url],['-R','/pasta de teste/Nova coleção']]);
+  assert.deepEqual(calls.map(c=>c.args),[['-b','com.google.Chrome'],['-u',url],['-R',path.resolve('/pasta de teste/Nova coleção')]]);
   for(const {file,options} of calls){
     assert.equal(file,'/usr/bin/open');assert.equal(options.shell,false);
     assert.deepEqual(Object.keys(options.env).sort(),['LC_ALL','PATH']);assert.ok(options.timeout>0&&options.timeout<=15000);
@@ -171,8 +171,15 @@ test('Mac · bloqueia pastas e arquivos incompatíveis, links ou nomes trocados 
   await assert.rejects(execute(action),blocked);
   fs.unlinkSync(file);
   fs.writeFileSync(file,'fixture-secret',{mode:0o700});
-  await assert.rejects(execute(action),blocked);
-  fs.chmodSync(file,0o600);
+  if(process.platform==='win32'){
+    // Windows does not expose the POSIX execute bit. Reject executable extensions and ADS.
+    for(const name of ['Texto.txt.exe','Texto.txt:run.cmd','Texto.txt.lnk','Texto.txt.bat']){
+      await assert.rejects(execute({...action,path:'Downloads/'+name}),blocked);
+    }
+  }else{
+    await assert.rejects(execute(action),blocked);
+    fs.chmodSync(file,0o600);
+  }
   await assert.rejects(execute({...action,app:'Terminal'}),blocked);
   await assert.rejects(execute({...action,args:['--args']}),blocked);
   const wrong=fake({resolve:()=>other});

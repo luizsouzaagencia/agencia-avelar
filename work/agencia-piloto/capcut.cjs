@@ -431,7 +431,11 @@ function create({directory,db,studio,spokenLines,renderer=media}){
           verify();active.throwIfAborted();
           p.preparedFolder=path.basename(prepared.directory);
           event(o,p,'Faixas da primeira versão verificadas · '+p.preparedFolder);
-          if(!mount){
+          if(process.platform==='win32'){
+            require('./windows-video.cjs').exchange(prepared);
+            event(o,p,'Faixas e timeline MLT preparadas para importação manual.');
+          }
+          if(!mount||process.platform==='win32'){
             await desktop.open(prepared.directory);
             verify();
             return {project:p};
@@ -490,7 +494,7 @@ function create({directory,db,studio,spokenLines,renderer=media}){
     return lock(o,p,async stopSignal=>{
       const active=AbortSignal.any([signal,stopSignal]);
       const guardAccess=()=>{active.throwIfAborted();verify();active.throwIfAborted()};
-      guardAccess();native.preflight();
+      guardAccess();if(process.platform!=='win32')native.preflight();
       const dir=dirOf(o,p),row=p.results[0];
       const outputDir=web?files.mkdir(root,'CAPCUT','PROJETOS',files.sha('web:'+o).slice(0,20),p.id,'r'+p.revision):dir;
       if(selection.narrate)guard(typeof narrate==='function','A narração do ElevenLabs não foi autorizada.',403);
@@ -503,6 +507,13 @@ function create({directory,db,studio,spokenLines,renderer=media}){
           guard(await files.digest(track.file)===track.digest,'Uma faixa mudou durante a preparação.');
         }
         ready();guardAccess();
+        if(process.platform==='win32'){
+          require('./windows-video.cjs').exchange(prepared);
+          p.preparedFolder=path.basename(prepared.directory);
+          event(o,p,'Intercâmbio editável · '+p.preparedFolder);
+          await desktop.open(prepared.directory).catch(()=>{});
+          return 'Pasta '+p.preparedFolder+' preparada. Importe as cenas, WAV e SRT disponíveis em um projeto novo no CapCut. A timeline MLT é para editores compatíveis. A montagem nativa no CapCut não foi executada.';
+        }
         p.lastDraft=native.create({prepared,name:selection.name,dir,row,verify:guardAccess});
       }catch(e){
         // A pasta é exclusiva desta tentativa e ainda não foi registrada.

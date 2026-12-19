@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+[ "$1" = origin ] && [ "$2" = https://github.com/luizsouzaagencia/agencia-avelar.git ] || { echo "Destino bloqueado"; exit 1; }
+while read localref oid remoteref old; do
+ [ "$localref" = refs/heads/windows-port ] && [ "$remoteref" = refs/heads/windows-port ] && [ "$oid" = "$(git rev-parse HEAD)" ] || exit 1
+ if [ "$old" = 0000000000000000000000000000000000000000 ]; then
+   [ "$(git config --local --get avelar.aprovado || true)" = "$oid" ] || { echo "Primeiro envio depende de aprovacao do proprietario"; exit 1; }
+ fi
+done
+gh=gh
+if ! command -v gh >/dev/null; then gh='/c/Program Files/GitHub CLI/gh.exe'; fi
+[ "$("$gh" api repos/luizsouzaagencia/agencia-avelar --jq '.private')" = true ] || { echo "Repositorio privado nao confirmado"; exit 1; }
+.venv/Scripts/python.exe windows/conferir.py

@@ -1,4 +1,5 @@
 'use strict';
+const win=process.platform==='win32';
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const os=require('node:os');
@@ -26,7 +27,8 @@ test('Mac · prévia não acessa as pastas nem mostra conteúdo e cria os nomes 
   assert.deepEqual(fs.readdirSync(path.join(home,'Documents')),[]);
   assert.match(run('write',logical,{text}),/salvo/);
   assert.equal(fs.readFileSync(resolve(logical),'utf8'),text);
-  assert.equal(fs.statSync(resolve(logical)).mode&0o777,0o600);
+  if(process.platform==='win32')require('./windows-test-acl.cjs')(resolve(logical));
+  else assert.equal(fs.statSync(resolve(logical)).mode&0o777,0o600);
   blocked(()=>run('write',logical,{text:'novo'}));
   assert.equal(fs.readFileSync(resolve(logical),'utf8'),text);
   blocked(()=>run('write','Órbita/Texto.txt',{text:'a'.repeat(131073)}));
@@ -76,14 +78,14 @@ test('Mac · caminhos, pastas de sistema, arquivos ocultos ou perigosos e links 
   blocked(()=>createFiles({home,folder:'/Applications'}));
   blocked(()=>createFiles({home,folder:path.join(home,'.ssh')}));
   const symlink=path.join(home,'Desktop','Atalho');
-  fs.symlinkSync(other,symlink,'dir');
+  fs.symlinkSync(other,symlink,win?'junction':'dir');
   const file=path.join(other,'privado.txt');
   fs.writeFileSync(file,'dado');
-  fs.symlinkSync(file,path.join(home,'Desktop','Ligação.txt'));
+  (win?fs.linkSync:fs.symlinkSync)(file,path.join(home,'Desktop','Ligação.txt'));
   fs.linkSync(file,path.join(home,'Desktop','Cópia.txt'));
-  fs.writeFileSync(path.join(home,'Desktop','Programa.txt'),'conteúdo',{mode:0o755});
+  fs.writeFileSync(path.join(home,'Desktop',win?'Programa.exe':'Programa.txt'),'conteúdo',{mode:0o755});
   blocked(()=>resolve('Mesa/Atalho/privado.txt'));
-  blocked(()=>resolve('Mesa/Programa.txt'));
+  blocked(()=>resolve(win?'Mesa/Programa.exe':'Mesa/Programa.txt'));
   blocked(()=>run('write','Mesa/Atalho/Novo.md',{text:'teste'}));
   blocked(()=>run('mkdir','Mesa/Atalho/Campanha'));
   blocked(()=>run('copy','Mesa/Ligação.txt',{to:'Documentos/novo.txt'}));
@@ -101,7 +103,7 @@ test('Mac · revalida pastas trocadas por atalhos após aprovação',t=>{
   const action={type:'write',path:'Orbita/Novo.md',text:'relato'};
   assert.ok(describe(action));
   fs.rmdirSync(p);
-  fs.symlinkSync(other,p);
+  fs.symlinkSync(other,p,win?'junction':'dir');
   blocked(()=>execute(action));
   assert.deepEqual(fs.readdirSync(other),[]);
 });
@@ -146,4 +148,9 @@ test('Mac · ZIP é transferido intacto e pode ser localizado no Finder, sem cri
   blocked(()=>run('write','Mesa/Outro.zip',{text:'novo'}));
   blocked(()=>run('move','Mesa/Campanha.zip',{to:'Pasta/Entrega.txt'}));
   blocked(()=>run('extract','Mesa/Campanha.zip'));
+});
+
+if(win)test('Windows · recusa dispositivos, nomes curtos, curingas e fluxos alternativos',t=>{
+  const {run}=fixture(t);
+  for(const name of ['CON.txt','COM1.md','LPT².txt','A?.txt','pasta~1/a.txt','A.txt:fonte.txt'])blocked(()=>run('write','Mesa/'+name,{text:'teste'}));
 });

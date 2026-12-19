@@ -15,7 +15,8 @@ async function info(dir,name,frames){
   assert(!audio);
   assert.deepEqual([v.width,v.height,v.codec_name,v.pix_fmt,v.avg_frame_rate,Number(v.nb_frames)],[1080,1920,'h264','yuv420p','30/1',frames]);
   assert(Math.abs(Number(v.duration)-frames/30)<.001);
-  assert.equal((await fs.stat(path.join(dir,name))).mode&0o777,0o600);
+  if(process.platform==='win32')require('./windows-test-acl.cjs')(path.join(dir,name));
+  else assert.equal((await fs.stat(path.join(dir,name))).mode&0o777,0o600);
 }
 async function sample(dir,name,at=0){
   return run({dir},['-ss',String(at),'-i',name,'-frames:v','1','-vf','scale=108:192','-pix_fmt','rgb24','-f','rawvideo','pipe:1'],{binary:true});

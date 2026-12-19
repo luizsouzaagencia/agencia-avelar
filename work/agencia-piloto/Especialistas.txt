@@ -1,6 +1,6 @@
-Órbita | Especialistas no Codex
+Agência Avelar | Especialistas no Codex
 
-No Chat da agência, deixe Automático ou escolha o agente no seletor. Clique no nome do agente na resposta para acompanhar as etapas. Os agentes usam a conexão do Órbita com o Codex e mantêm as permissões existentes. O painel local do Mac inclui os controles de vídeo.
+No Chat da agência, deixe Automático ou escolha o agente no seletor. Clique no nome do agente na resposta para acompanhar as etapas. Os agentes usam a conexão da Agência Avelar com o Codex e mantêm as permissões existentes. O painel local do Mac inclui os controles de vídeo.
 
 Remodelador de Ofertas
 No Automático, cada remodelação completa gera também dois criativos privados com aberturas diferentes, usando o produto novo. A locução segue a preferência do ElevenLabs. Com Meu Mac autorizado, a edição abre no CapCut. Peça “um criativo” para uma versão, “só a proposta” ou “sem vídeos” para pular a montagem. Para retomar, peça “Crie os criativos dessa oferta” na conversa da proposta.
@@ -48,4 +48,4 @@ Para gravar uma preferência, escreva, por exemplo, “Sempre comece os criativo
 Se a fonte já estiver no acervo privado, informe o link correspondente e “Pode usar o acervo. Sem baixar.” para trabalhar só com a cópia local. A revisão de marcas e cenas continua valendo.
 
 CapCut · edição e exportação no Mac
-No Automático, experimente “Edite este vídeo no CapCut em 9:16 com legendas dinâmicas, mantendo minha voz”. Abra o projeto, adicione materiais e confira o plano antes de montar. A prévia vem do motor de edição do Órbita. Para finalizar no CapCut Desktop, importe as faixas em separado. Consulte GUIA_CAPCUT.md para os passos e as limitações da automação.
+No Automático, experimente “Edite este vídeo no CapCut em 9:16 com legendas dinâmicas, mantendo minha voz”. Abra o projeto, adicione materiais e confira o plano antes de montar. A prévia vem do motor de edição da Agência Avelar. Para finalizar no CapCut Desktop, importe as faixas em separado. Consulte GUIA_CAPCUT.md para os passos e as limitações da automação.

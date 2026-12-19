@@ -9,6 +9,7 @@ let busy=false;
 function problem(status,message){return Object.assign(new Error(message),{status})}
 const quiet=()=>problem(422,'Não ouvi sua fala. Confira o microfone e grave novamente.');
 function config(){
+  if(process.platform==='win32')return require('../../windows/whisper.cjs')();
   const root=path.join(os.homedir(),'Library','Application Support','Orbita','Motion');
   const usable=(file,mode)=>{
     try{
@@ -69,7 +70,7 @@ function recognize({cli,model},dir,pcm,signal){
     const nCtx=Math.max(512,Math.ceil((pcm.length/640+128)/64)*64);
     const threads=small?Math.min(6,os.availableParallelism()):3;
     const args=['-m',model,'-l','pt','-t',String(threads),...(small?['-ac',String(nCtx)]:[]),'-np','-nt','-sns','-f','-','-otxt','-of','-'];
-    const child=childProcess.spawn(cli,args,{cwd:dir,stdio:['pipe','pipe','ignore'],shell:false,env:{TMPDIR:dir}});
+    const child=childProcess.spawn(cli,args,{cwd:dir,stdio:['pipe','pipe','ignore'],shell:false,windowsHide:true,env:{TMPDIR:dir,...(process.platform==='win32'?{SystemRoot:process.env.SystemRoot}:{})}});
     let error,size=0;
     const chunks=[];
     const stop=e=>{if(!error){error=e;child.kill('SIGKILL')}};

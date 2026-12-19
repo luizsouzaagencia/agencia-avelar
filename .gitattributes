@@ -1,0 +1,4 @@
+# Preserve the original bytes checked by Copy Squad and AIOX on Windows.
+/work/agencia-piloto/squad-copy/** text eol=lf
+/work/agencia-piloto/*LICENSE* text eol=lf
+/windows/hooks/* text eol=lf

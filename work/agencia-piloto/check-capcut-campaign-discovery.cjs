@@ -61,7 +61,8 @@ test('Descoberta • pesquisa, valida, deduplica e guarda somente a imagem do v�
   const [{file,...clip}]=list;
   assert.deepEqual(clip,{kind:'video',id:'tiktok1',label:'TikTok · @teste_arte',source,style:'cover',duration:2,start:0});
   assert.equal(path.dirname(file),await fs.realpath(dir));
-  assert.equal((await fs.stat(file)).mode&0o777,0o600);
+  if(process.platform==='win32')require('./windows-test-acl.cjs')(file);
+  else assert.equal((await fs.stat(file)).mode&0o777,0o600);
   const result=await probe({dir},path.basename(file));
   assert(!result.audio);assert.equal(result.video.codec_name,'h264');
   assert.equal((await fs.readdir(dir)).length,2);

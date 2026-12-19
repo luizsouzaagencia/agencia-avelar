@@ -53,8 +53,9 @@ function createStudio({directory,db,client=createClient}){
       const fd=fs.openSync(name,fs.constants.O_RDONLY|fs.constants.O_NOFOLLOW|fs.constants.O_NONBLOCK);
       try{
         const stat=fs.fstatSync(fd);
-        if(!stat.isFile()||stat.size>16384||stat.mode&0o077||stat.nlink!==1||stat.uid!==process.getuid())throw Error();
-        return fs.readFileSync(fd,'utf8');
+        if(!stat.isFile()||stat.size>16384||stat.nlink!==1||(process.platform==='win32'?fs.lstatSync(name).isSymbolicLink():(stat.mode&0o077)||stat.uid!==process.getuid()))throw Error();
+        const raw=fs.readFileSync(fd,'utf8');
+        return process.platform==='win32'&&name===file?require('./windows-local.cjs').protect(raw,true):raw;
       }finally{fs.closeSync(fd)}
     }catch(e){if(e.code==='ENOENT')return '';throw problem('Verifique as permissões da configuração de voz neste Mac.',500)}
   }
@@ -62,7 +63,7 @@ function createStudio({directory,db,client=createClient}){
     fs.mkdirSync(dir,{recursive:true,mode:0o700});
     const tmp=name+'.'+randomUUID();
     try{
-      fs.writeFileSync(tmp,data,{mode:0o600,flag:'wx'});
+      fs.writeFileSync(tmp,process.platform==='win32'&&name===file?require('./windows-local.cjs').protect(data):data,{mode:0o600,flag:'wx'});
       fs.renameSync(tmp,name);
     }catch{throw problem('Não foi possível salvar a configuração de voz neste Mac.',500)}
     finally{fs.rmSync(tmp,{force:true})}

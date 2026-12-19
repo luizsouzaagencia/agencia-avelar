@@ -16,6 +16,7 @@ function local(file,mode){
   }catch{return false}
 }
 function detection(){
+  if(process.platform==='win32')return require('../../windows/whisper.cjs')();
   const cli=[path.join(root,'bin','whisper-cli'),'/opt/homebrew/bin/whisper-cli','/usr/local/bin/whisper-cli']
     .find(f=>local(f,fs.constants.X_OK));
   const model=['small','base','medium','tiny','large-v3'].map(name=>path.join(root,'models','ggml-'+name+'.bin'))

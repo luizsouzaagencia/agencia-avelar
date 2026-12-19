@@ -93,7 +93,8 @@ test('Transferência • prévia web real, duas cenas, som e legenda editáveis,
   assert.equal(JSON.parse(manifest).owner,sha(owner));
   for(const [role,name] of Object.entries(row.files)){
     const destFile=path.join(dest,name),srcFile=path.join(source,name);
-    assert.equal(fs.statSync(destFile).mode&0o777,0o600);
+    if(process.platform==='win32')require('./windows-test-acl.cjs')(destFile);
+  else assert.equal(fs.statSync(destFile).mode&0o777,0o600);
     assert.notEqual(fs.statSync(destFile).ino,fs.statSync(srcFile).ino);
     assert.equal(await digest(destFile),row.digests[role]);
     assert.equal(await digest(srcFile),project.results[0].digests[role]);

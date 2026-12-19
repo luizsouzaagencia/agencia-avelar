@@ -83,8 +83,8 @@ async function run(dir,signal,tool,options){
   const probe=tool==='ffprobe';
   const args=probe?['-v','error']:['-nostdin','-hide_banner','-nostats','-xerror','-y','-filter_threads','1'];
   return new Promise((resolve,reject)=>{
-    const child=spawn(path.join(bin,tool),[...args,'-max_alloc','33554432',...options],
-      {cwd:dir,env:{TMPDIR:dir},shell:false,stdio:['ignore','pipe','pipe']});
+    const child=spawn(process.platform==='win32'?require('./capcut-media-io.cjs').executable(tool==='ffprobe'):path.join(bin,tool),[...args,'-max_alloc','33554432',...options],
+      {cwd:dir,windowsHide:true,env:{TMPDIR:dir,SystemRoot:process.env.SystemRoot},shell:false,stdio:['ignore','pipe','pipe']});
     let out='',log='',failure;
     const stop=reason=>{failure ||= reason;child.kill('SIGKILL')};
     const abort=()=>stop(signal.reason);
@@ -188,7 +188,7 @@ async function assemble(dir,signal,segments,duration){
   // Medir primeiro e usar um único ganho para todo o programa. A margem de
   // pico real protege a recodificação AAC sem achatar as variações da fala.
   const log=await run(dir,signal,'ffmpeg',[...pcmArgs,'-i','fala.pcm','-af','loudnorm=I=-16:TP=-2:LRA=11:print_format=json','-f','null','-']);
-  const stats=JSON.parse(log.slice(log.lastIndexOf('{')));
+  const stats=JSON.parse(log.slice(log.lastIndexOf('{'),log.lastIndexOf('}')+1));
   const loudness=Number(stats.input_i),peak=Number(stats.input_tp);
   if(!Number.isFinite(peak)||peak<-65)throw error('Não detectei voz no MP3 recebido. Confira a narração.');
   const gain=Math.min(-2.5-peak,Number.isFinite(loudness)?-16-loudness:-6-peak,30);

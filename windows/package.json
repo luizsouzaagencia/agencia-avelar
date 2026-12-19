@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "node-win-x64": "^24.24.0",
+    "playwright": "^1.66.1",
+    "pnpm": "^10.28.0",
+    "sharp": "^0.35.6"
+  }
+}

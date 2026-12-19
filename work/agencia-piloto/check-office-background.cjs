@@ -7,7 +7,7 @@ const {once}=require('node:events');
 const {setTimeout:wait}=require('node:timers/promises');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 let chromium;
-try{({chromium}=require('playwright'))}catch{
+try{({chromium}=(process.platform==='win32'?require('./check-windows-browser.cjs'):require('playwright')))}catch{
   ({chromium}=require(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')));
 }
 
@@ -69,10 +69,10 @@ function isolate(){
   }}};
 }
 
-test('Reunião continua no Chrome em segundo plano, no chat e na equipe até Encerrar',{timeout:25000},async t=>{
+test('Reunião continua no Chrome em segundo plano, no chat e na equipe até Encerrar',{timeout:process.platform==='win32'?180000:25000},async t=>{
   // Playwright normally forces every tab to remain visible. Attach without those overrides.
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'orbita-background-'));
-  const chrome=spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  const chrome=spawn(process.platform==='win32'?require('./check-windows-browser.cjs').chrome:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     ['--headless','--no-first-run','--disable-background-networking','--remote-debugging-port=0','--user-data-dir='+dir,'about:blank'],{stdio:'ignore'});
   let browser;
   t.after(async()=>{
@@ -93,14 +93,15 @@ test('Reunião continua no Chrome em segundo plano, no chat e na equipe até Enc
   page.on('pageerror',e=>errors.push(e.message));
   await ctx.route('**/*',r=>r.request().url()==='https://orbita.test/'?
     r.fulfill({contentType:'text/html; charset=utf-8',body:fixture}):r.abort());
-  page.setDefaultTimeout(4000);
+  page.setDefaultTimeout(process.platform==='win32'?25000:4000);
   await page.setViewportSize({width:1440,height:900});
   await page.goto('https://orbita.test/');
   await page.locator('nav [data-view=office]').click();
   assert.deepEqual(errors,[]);
   const cdp=await ctx.newCDPSession(page);
   await cdp.send('Emulation.setFocusEmulationEnabled',{enabled:false});
-  const [other]=await Promise.all([ctx.waitForEvent('page'),page.evaluate(()=>{window.open('about:blank','_blank')})]);
+  // Chromium on Windows may open window.open in a separate visible window.
+  const [other]=process.platform==='win32'?[await ctx.newPage()]:await Promise.all([ctx.waitForEvent('page'),page.evaluate(()=>{window.open('about:blank','_blank')})]);
   await page.bringToFront();
   await page.locator('[data-o=quickcall]').click();
   await page.waitForFunction(()=>document.querySelector('.ocall output').textContent.includes('Ouvindo'));
@@ -109,6 +110,16 @@ test('Reunião continua no Chrome em segundo plano, no chat e na equipe até Enc
   assert.equal(await speak('Copy, crie uma chamada para a cafeteria'),1);
   await page.waitForFunction(()=>probe.orders.length===1);
   await other.bringToFront();
+  // Distinct Chrome windows stay visible together. Minimize only the disposable test window.
+  let minimized;
+  if(process.platform==='win32'&&!await page.evaluate(()=>document.hidden)){
+    const {windowId}=await cdp.send('Browser.getWindowForTarget');
+    const otherSession=await ctx.newCDPSession(other);
+    if((await otherSession.send('Browser.getWindowForTarget')).windowId!==windowId){
+      await cdp.send('Browser.setWindowBounds',{windowId,bounds:{windowState:'minimized'}});
+      minimized=windowId;
+    }
+  }
   await page.waitForFunction(()=>document.hidden,null,{polling:70});
   await finish('Primeira chamada.');
   await page.waitForFunction(()=>probe.played.length===1,null,{polling:70});
@@ -116,6 +127,7 @@ test('Reunião continua no Chrome em segundo plano, no chat e na equipe até Enc
   await page.waitForFunction(()=>probe.orders.length===2,null,{polling:70});
   await finish('Segunda chamada.');
   await page.waitForFunction(()=>probe.played.length===2,null,{polling:70});
+  if(minimized!==undefined)await cdp.send('Browser.setWindowBounds',{windowId:minimized,bounds:{windowState:'normal'}});
   await page.bringToFront();
   await page.waitForFunction(()=>!document.hidden);
   const snapshot=await page.evaluate(()=>({played:probe.played,changes:probe.changes,orders:probe.orders}));

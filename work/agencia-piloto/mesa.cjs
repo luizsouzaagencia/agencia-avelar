@@ -216,7 +216,7 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
   const persist=r=>{if(closed)return;sql('UPDATE runs SET record=? WHERE id=?').run(JSON.stringify(r),r.id)};
   const mac=local.createMac({...macOptions,persist,asset,log});
   for(const row of sql("SELECT record FROM runs WHERE json_extract(record,'$.state') IN ('running','review')").all()){
-    const r=JSON.parse(row.record);r.state='failed';r.error=r.queued?'O Mac foi reiniciado antes de iniciar este pedido. Você pode enviá-lo novamente.':'O Mac foi reiniciado. Você pode repetir o pedido.';
+    const r=JSON.parse(row.record);r.state='failed';r.error=r.queued?'O serviço local foi reiniciado antes de iniciar este pedido. Você pode enviá-lo novamente.':'O serviço local foi reiniciado. Você pode repetir o pedido.';
     delete r.queued;
     if(r.mac){
       const executing=r.mac.state==='running';
@@ -1300,6 +1300,7 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
           return file;
         }
         if(approvedPage&&needsPage)for(const src of approvedPage.art)saveImage(src);
+        let pageChars=0,pageUpdate=0;
         const onEvent=event=>{
           if(closed||signal.aborted)return;
           if(event.type==='thread'){
@@ -1307,6 +1308,12 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
             if(session&&uuid(event.threadId))threadId=event.threadId;
           }
           if(event.type==='delta'&&typeof event.text==='string'){
+            if(process.platform==='win32'&&needsPage){
+              pageChars+=event.text.length;
+              if(!pageUpdate||Date.now()-pageUpdate>2000){
+                pageUpdate=Date.now();t.pageChars=pageChars;touched(job);
+              }
+            }
             start();if(!fullRemodel&&!needsPage&&!animate&&!spec&&!researchTarget&&!interactive&&!t.artOnly&&!mining&&(!requiresSearch||completed)){t.text+=event.text;touched(job)}
           }
           if(event.type==='search'){searched=true;start();log(job,name,'Pesquisando na web',event.query)}
@@ -1777,7 +1784,10 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
     // in this same room is superseded. Deliveries keep their order.
     const conversation=inputs.officeRound&&!usesMac&&!mining&&!writer&&!b.capcutId&&!b.retry;
     const ownerJobs=[...jobs.values()].filter(job=>job.owner===owner);
-    const previousJob=conversation?null:ownerJobs.findLast(job=>!job.conversation);
+    const shared=Boolean(usesMac||mining||b.capcutId||autoTimeline);
+    const previousJob=conversation?null:process.platform==='win32'
+      ?require('../../windows/fila.cjs').previous(ownerJobs,b.chat,shared)
+      :ownerJobs.findLast(job=>!job.conversation);
     if(conversation){
       for(const job of ownerJobs){
         if(job.conversation&&job.run.chat===b.chat&&job.conversationAgent===inputs.agent)
@@ -1801,7 +1811,7 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
       sql('INSERT INTO runs VALUES(?,?,?,?,?)').run(b.id,b.chat,at,JSON.stringify(run),JSON.stringify(inputs));
       db.exec('COMMIT')
     } catch(e){db.exec('ROLLBACK');throw e}
-    const job={owner,run,conversation,conversationAgent:conversation?inputs.agent:undefined,saved:at,controller:new AbortController(),session,verifyVoice,verifyVideo,withLibrary,
+    const job={owner,run,shared,conversation,conversationAgent:conversation?inputs.agent:undefined,saved:at,controller:new AbortController(),session,verifyVoice,verifyVideo,withLibrary,
       autoTimeline,macSession:usesMac?(session||access?.grant):undefined,verifyMac:usesMac?access?.verifyMac:undefined};
     jobs.set(run.id,job);
     const chat=chatOf(owner,b.chat);

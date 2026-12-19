@@ -74,6 +74,7 @@ async function launch(directory,args,signal){
   }finally{fs.rmSync(runDir,{recursive:true,force:true})}
 }
 async function probe(directory,{existingOnly=false}={}){
+  if(process.platform==='win32')return require('./windows-video.cjs').probe();
   if(!supported(directory))return {installed:process.platform==='darwin'&&fs.existsSync('/Applications/CapCut.app'),controller:false};
   if(existingOnly&&!fs.existsSync(appPath))return {installed:fs.existsSync('/Applications/CapCut.app'),
     controller:false,issue:'Abra Projetos CapCut uma vez no aplicativo local para preparar o Órbita CapCut.'};
@@ -85,6 +86,7 @@ async function probe(directory,{existingOnly=false}={}){
   }
 }
 async function open(folder){
+  if(process.platform==='win32')return require('./windows-video.cjs').open(folder);
   try{await run('/usr/bin/open',folder?[folder]:['-b',app],options)}
   catch{throw bad('Não foi possível abrir o destino neste Mac.')}
 }

@@ -9,6 +9,11 @@ const {prepare}=require('./capcut-tracks.cjs');
 const project='Orbita-5AA1BE01';
 const cue=(text,startUs,endUs)=>({text,startUs,endUs});
 
+async function privatePath(name,mode){
+  if(process.platform!=='win32')return assert.equal((await fs.stat(name)).mode&0o777,mode);
+  const script="$ErrorActionPreference='Stop'; $p=$env:AVELAR_CHECK_FILE; $acl=if([IO.Directory]::Exists($p)){[IO.Directory]::GetAccessControl($p)}else{[IO.File]::GetAccessControl($p)}; $me=[Security.Principal.WindowsIdentity]::GetCurrent().User.Value; if($acl.GetOwner([Security.Principal.SecurityIdentifier]).Value -ne $me){exit 1}; foreach($ace in $acl.GetAccessRules($true,$true,[Security.Principal.SecurityIdentifier])){if($ace.AccessControlType -eq 'Allow' -and $ace.IdentityReference.Value -in 'S-1-1-0','S-1-5-11','S-1-5-32-545'){exit 2}}";
+  require('node:child_process').execFileSync(path.join(process.env.SystemRoot,'System32/WindowsPowerShell/v1.0/powershell.exe'),['-NoProfile','-NonInteractive','-Command',script],{windowsHide:true,env:{...process.env,AVELAR_CHECK_FILE:name}});
+}
 async function fixture(t,{multi=false,sound=false,words=true}={}){
   const dir=await fs.mkdtemp(path.join(os.tmpdir(),'orbita-faixas-'));
   t.after(()=>fs.rm(dir,{recursive:true,force:true}));
@@ -56,11 +61,11 @@ test('CapCut nativo • ordena clipes e restaura faixas independentes com ganho 
   assert.deepEqual(tracks.map(x=>[x.kind,path.basename(x.file),x.frames]),[
     ['video','C01.mp4',30],['video','C02.mp4',30],['audio','Voz.wav',undefined],['audio','Musica.wav',undefined],
     ['audio','Efeito.wav',undefined],['subtitle','Fala.srt',undefined]]);
-  assert.equal((await fs.stat(directory)).mode&0o777,0o700);
+  await privatePath(directory,0o700);
   assert.equal((await fs.readdir(directory)).length,tracks.length);
   for(const item of tracks){
     assert(path.isAbsolute(item.file));assert.equal(path.dirname(item.file),directory);
-    assert.equal((await fs.stat(item.file)).mode&0o777,0o600);
+    await privatePath(item.file,0o600);
   }
   for(const [i,role] of ['clipe01','clipe02','voice',null,'sfx','srt'].entries())if(role)
     assert.equal(await digest(tracks[i].file),f.row.digests[role]);
@@ -70,6 +75,12 @@ test('CapCut nativo • ordena clipes e restaura faixas independentes com ganho 
   assert(peak>0&&peak<450,'A trilha deve ser reduzida sem ser silenciada.');
   const existing=await prepare({...f,ensureMusic:true});
   assert.deepEqual(existing.tracks.map(t=>t.digest),tracks.map(t=>t.digest));
+  if(process.platform==='win32'){
+    require('./windows-video.cjs').exchange({...existing,width:64,height:64,frames:60});
+    const xml=await fs.readFile(path.join(existing.directory,'timeline.mlt'),'utf8');
+    assert.equal(xml.match(/<entry /g).length,5);
+    assert.equal(xml.match(/<track /g).length,4);
+  }
   const voiceDigest=f.row.digests.voice;
   delete f.row.files.voice;delete f.row.digests.voice;
   await f.save();

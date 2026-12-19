@@ -1,4 +1,5 @@
 'use strict';
+const marcaWindows=process.platform==='win32'?require('../../windows/marca.cjs'):null;
 
 const pages=require('./paginas.cjs');
 const proMax=require('./pro-max.cjs');
@@ -91,9 +92,9 @@ function requestedPanel(s){
   let rest=head;
   const names=[];
   while(true){
-    const m=addressee.exec(rest);
+    const m=addressee.exec(rest)||/^(produto)\b/.exec(rest);
     if(!m)break;
-    names.push(canonical(m[1]));
+    names.push(m[1]==='produto'?'Produto e oferta':canonical(m[1]));
     rest=rest.slice(m[0].length).trim().replace(/^e /,'');
   }
   const unique=[...new Set(names)];
@@ -1036,3 +1037,8 @@ function voiceChat(message,agent){
   return /\b(?:cor|estilo)\b/.test(s)?'Design':/\b(?:frase|gancho|slogan)\b/.test(s)?'Copy':/\bnome\b/.test(s)?'Marca':'Mestre';
 }
 module.exports = {voiceChat,voiceRole,normalize,videoVoice,subtitlesOnly,noWeb,isMining,allowsVoice,improvementTarget,improvementPrompt,agents,plan,instructions,needsRouting,routingPrompt,validDecision,schedule,schedulePrompt,calendar};
+
+if(marcaWindows)for(const key of ['instructions','routingPrompt','improvementPrompt','schedulePrompt']){
+  const original=module.exports[key];
+  module.exports[key]=(...args)=>marcaWindows.apresentar(original(...args));
+}

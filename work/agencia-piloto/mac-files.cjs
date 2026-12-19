@@ -5,6 +5,7 @@ const fs=require('node:fs');
 const os=require('node:os');
 const path=require('node:path');
 const C=fs.constants;
+const windows=process.platform==='win32';
 const aliases=new Map([['orbita','Órbita'],['mesa','Mesa'],['desktop','Mesa'],['area de trabalho','Mesa'],
   ['downloads','Downloads'],['documentos','Documentos'],['documents','Documentos'],['pasta','Pasta']]);
 const textTypes=new Set(['.txt','.md','.csv','.json','.tsv']);
@@ -37,6 +38,7 @@ function safeName(name){
   const normalized=fold(name);
   return !!name && name===name.trim() && Buffer.byteLength(name)<=255 &&
     !/^[.~]|\.$|[\\/:\p{C}\p{Zl}\p{Zp}]/u.test(name.normalize('NFKC')) &&
+    (!windows||(!/[<>"|?*~]/.test(normalized)&&!/^(?:con|aux|prn|nul|com[0-9]|lpt[0-9]|conin\$|conout\$)(?:\.|$)/.test(normalized))) &&
     !secret.test(normalized) && !bundle.test(normalized) &&
     !['library','biblioteca','node_modules','applications','aplicativos','system','sistema','ssh','gnupg'].includes(normalized);
 }
@@ -47,7 +49,7 @@ const inspect=p=>fs.lstatSync(p,{throwIfNoEntry:false});
 const fresh='Esse nome já existe. Escolha outro para preservar o item atual.';
 const invalid='Informe o caminho a partir de Órbita, Mesa, Documentos, Downloads ou da Pasta escolhida.';
 function canonicalBase(base){
-  check(typeof base==='string'&&path.isAbsolute(base)&&path.resolve(base)!=='/',invalid);
+  check(typeof base==='string'&&path.isAbsolute(base)&&path.resolve(base)!==path.parse(path.resolve(base)).root&&(!windows||/^[A-Za-z]:[\\/]/.test(base)),invalid);
   // macOS gives processes a /var/folders/... temporary directory. Expand only
   // the platform aliases, never an arbitrary symlink supplied by the caller.
   const absolute=path.resolve(base);
@@ -59,10 +61,10 @@ function createFiles({home=os.homedir(),folder}={}){
     Documentos:path.join(base,'Documents'),Downloads:path.join(base,'Downloads')};
   if(folder){
     const selected=canonicalBase(folder);
-    const local=selected.startsWith(base+'/');
-    const temporary=selected.startsWith(canonicalBase(os.tmpdir())+'/');
+    const local=selected.startsWith(base+path.sep);
+    const temporary=selected.startsWith(canonicalBase(os.tmpdir())+path.sep);
     check((local||temporary||/^\/Volumes\/[^/]+\/.+/.test(selected))&&selected!==base&&
-      selected.split('/').slice(1).every(safeName),'Escolha uma pasta de trabalho sem itens de sistema.');
+      selected.slice(path.parse(selected).root.length).split(path.sep).every(safeName),'Escolha uma pasta de trabalho sem itens de sistema.');
     roots.Pasta=selected;
   }
   function parse(value){
@@ -110,14 +112,14 @@ function createFiles({home=os.homedir(),folder}={}){
   // Only mkdir may create missing subdirectories. The dedicated Órbita
   // folder itself is also created by the first approved save.
   function walk(item,{create=false,output=false}={}){
-    const steps=item.full.split('/').slice(1);
-    let p='/',created=false;
+    let p=path.parse(item.full).root,created=false;
+    const steps=item.full.slice(p.length).split(path.sep);
     for(const [i,part] of steps.entries()){
       p=path.join(p,part);
       const last=i===steps.length-1;
       let st=inspect(p);
       if(last&&output){check(!st,fresh);return}
-      if(!st&&((create&&p.startsWith(roots[item.key]+'/'))||
+      if(!st&&((create&&p.startsWith(roots[item.key]+path.sep))||
          ((create||output)&&item.key==='Órbita'&&(p===roots['Órbita']||p===roots.Documentos)))){
         fs.mkdirSync(p,{mode:0o700});
         st=inspect(p);created=true;
