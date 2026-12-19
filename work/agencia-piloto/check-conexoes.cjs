@@ -47,7 +47,10 @@ test('Salvar e reiniciar mantém os quatro serviços em um único arquivo privad
   }
   assert.deepEqual(list(),{shopify:connected,firebase:connected,instagram:connected,facebook:connected});
   assert.deepEqual(fs.readdirSync(directory),['conexoes.json']);
-  assert.equal(fs.statSync(file).mode&0o777,0o600);
+  if(process.platform==='win32'){
+    require('./windows-test-acl.cjs')(file);
+    assert.match(fs.readFileSync(file,'utf8'),/^DPAPI:/)
+  }else assert.equal(fs.statSync(file).mode&0o777,0o600);
   assert(!fs.readFileSync(file,'utf8').includes('PRIVATE KEY'));
   assert.deepEqual(createStore({env}).status(),{shopify:true,firebase:true});
   assert.deepEqual(createMeta({env}).status(),{instagram:true,facebook:true});
@@ -146,7 +149,13 @@ test('Arquivo privado malformado, com acesso amplo ou link simbólico não é ca
     assert.throws(()=>handle('configure',{service:'shopify',values:shopify}),safeError(500));
     assert.deepEqual(env,{});
   };
-  fs.chmodSync(file,0o644);run();
+  if(process.platform==='win32'){
+    // Somente a credencial sintética, protegida por DPAPI, na pasta temporária da suíte.
+    const acl=require('node:child_process').execFileSync;
+    const tool=path.join(process.env.SystemRoot,'System32/icacls.exe');
+    acl(tool,[file,'/grant','*S-1-5-32-545:R'],{windowsHide:true});
+    try{run()}finally{acl(tool,[file,'/remove:g','*S-1-5-32-545'],{windowsHide:true})}
+  }else{fs.chmodSync(file,0o644);run()}
   fs.chmodSync(file,0o600);fs.writeFileSync(file,'fixture-secret');run();
   fs.unlinkSync(file);fs.symlinkSync(account,file);run();
 });

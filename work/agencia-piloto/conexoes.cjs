@@ -32,7 +32,7 @@ function readFile(file,privateFile=false) {
         (privateFile && ((process.platform!=='win32'&&(info.mode&0o777)!==0o600) || info.nlink!==1 ||
           (process.getuid && info.uid!==process.getuid())))) throw Error('Arquivo indisponível.');
     const raw=fs.readFileSync(fd,'utf8');
-    return JSON.parse(privateFile&&process.platform==='win32'?require('./windows-local.cjs').protect(raw,true):raw);
+    return JSON.parse(privateFile&&process.platform==='win32'?require('./windows-local.cjs').protect(raw,true,file):raw);
   }finally{fs.closeSync(fd)}
 }
 

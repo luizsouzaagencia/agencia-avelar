@@ -128,7 +128,7 @@ async function assemble(ctx,clips,plan,preset,grid){
   graph.push(names.join('')+'concat=n='+names.length+':v=1:a=1[fullv][fulla]');
   const remove=cuts.map(c=>({inUs:c.inUs+plan.introUs,outUs:c.outUs+plan.introUs}));
   const filterVideo=remove.length?"select='not("+rangeFilter(remove,fps.num/fps.den)+")',":'';
-  graph.push('[fullv]fps='+rate+','+filterVideo+'setpts=N,tpad=stop_mode=clone:stop=-1,trim=end_frame='+frames+',format=yuv420p[v]');
+  graph.push('[fullv]fps='+rate+','+filterVideo+'setpts=N,tpad=stop_mode=clone:stop=-1,trim=end_frame='+frames+',setpts=N,format=yuv420p[v]');
   let af='';
   if(remove.length){
     af="asetnsamples=n=48:p=0,aselect='not("+rangeFilter(remove,1000)+")',asetpts=N/SR/TB,";
@@ -141,7 +141,7 @@ async function assemble(ctx,clips,plan,preset,grid){
   }
   graph.push('[fulla]'+af+'apad,atrim=duration='+sec(durationUs)+'[a]');
   const keys=grid.starts.length?['-force_key_frames','expr:'+grid.starts.slice(1).map(n=>'eq(n,'+n+')').join('+')]:[];
-  await run(ctx,[...args,'-filter_complex',graph.join(';'),'-map','[v]','-an','-vsync','0',...mp4,...keys,'limpo.mp4',
+  await run(ctx,[...args,'-filter_complex',graph.join(';'),'-map','[v]','-an',...(process.platform==='win32'?['-r',rate,'-fps_mode','cfr']:['-vsync','0']),...mp4,...keys,'limpo.mp4',
     '-map','[a]','-vn',...wav,'original.wav']);
   if((await fs.stat(path.join(ctx.dir,'limpo.mp4'))).size>=maxBytes)throw bad('Reduza a duração do vídeo para exportar.');
 }

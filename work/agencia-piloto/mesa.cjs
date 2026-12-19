@@ -137,7 +137,7 @@ async function polishCollection({run,bridge,asset,signal,observations=''}) {
   if(size>24*1024*1024)return;
   return {html,finish:{at:Date.now(),agent:pages.agent,model:response.model,effort:response.effort,layers:edit.camadas.length,summary:safeText(edit.resumo,350)}};
 }
-function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirectory,schedulerOptions={},macOptions={},searchStores=stores,library=null}){
+function createDesk({directory,parallelChats=false,createBridge,store,limitMs,voiceClient,voiceDirectory,schedulerOptions={},macOptions={},searchStores=stores,library=null}){
   const dir=path.join(directory,'conversas');
   fs.mkdirSync(dir,{recursive:true,mode:0o700});
   const db=new DatabaseSync(path.join(dir,'mesa.sqlite3'));
@@ -1785,7 +1785,7 @@ function createDesk({directory,createBridge,store,limitMs,voiceClient,voiceDirec
     const conversation=inputs.officeRound&&!usesMac&&!mining&&!writer&&!b.capcutId&&!b.retry;
     const ownerJobs=[...jobs.values()].filter(job=>job.owner===owner);
     const shared=Boolean(usesMac||mining||b.capcutId||autoTimeline);
-    const previousJob=conversation?null:process.platform==='win32'
+    const previousJob=conversation?null:parallelChats&&process.platform==='win32'
       ?require('../../windows/fila.cjs').previous(ownerJobs,b.chat,shared)
       :ownerJobs.findLast(job=>!job.conversation);
     if(conversation){

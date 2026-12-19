@@ -1,0 +1,30 @@
+# Agência Avelar | Testes realizados em 19/12/2026
+
+As evidências do painel usam contas temporárias separadas do atalho de uso diário. Os números nas pastas identificam execuções locais. Nenhum anúncio ou material foi publicado. Não houve compra, envio ao GitHub, reinicialização do computador ou uso de uma chave real do ElevenLabs.
+
+## Interface local, Chrome e Codex
+
+| Pedido | Resultado observado | Evidência local e limite |
+|---|---|---|
+| 01 Conversação | O primeiro ensaio misturou marcas. Depois da correção, o Mestre afirmou “Fazemos parte da Agência Avelar” e explicou a colaboração. Cerca de 37 s do envio à detecção da resposta completa, com leitura a cada 5 s. | .local/test-1797721278975/1.txt e 1.png |
+| 02 Oferta financeira | O primeiro encaminhamento acionou só Design. O nome curto Produto agora resolve para Produto e oferta. A repetição reuniu os três pareceres e o Mestre recomendou a planilha “Até o Próximo Salário”. | .local/test-1797721468788/2.txt e 2.png, windows/mestre.test.cjs |
+| 03 Página de ervas | Carregou o guia Minha Lúdica. No primeiro ensaio o limite de dez minutos do teste interrompeu o serviço de teste. Repeti com prazo maior. Exportei o HTML montado pelo agente e conferi preço de R$ 19,90, ilustrações e largura sem excesso em 390 e 1440 px. O checkout está desativado. | .local/test-1797722021948/revisao.html e ervas-390.png, ervas-1440.png. A revisão exigiu um preço anterior ausente do pedido. Ajustei a instrução do revisor para pedidos futuros. O arquivo exportado é a prévia da agência antes da conclusão dessa correção. |
+| 04 Quiz | O agente gerou sete perguntas e uma capa. O arquivo exportado foi aberto em navegador. As opções foram percorridas por perfil, respeitando a ordem variável das alternativas. Os resultados Carrinho dentro do orçamento, Embalagem que mais compensa e Compra na medida do consumo levaram à oferta. | .local/test-1797721375212/quiz.html, perfil0.png a perfil2.png, .local/perfis.log. Testados os três perfis, sem esgotar todas as combinações. |
+| 05 Pedagogia | O Minerador consultou a Biblioteca da Meta. O painel chegou a 156 IDs em conferência. O registro final no SQLite encerrou a varredura sem oferta confirmada. O painel ainda mostrava progresso na última captura da conversa. | .local/test-1797721492000/conversas/mesa.sqlite3 e .local/mineracao.log. IDs não equivalem a anúncios ativos de um mesmo produto. Nenhum conjunto de cinco foi validado. |
+| 06 Remodelação | A busca não confirmou candidatos. O servidor omitiu a revisão e a comparação. Não foi produzido um relatório sobre ofertas inexistentes. | Mesmo banco do teste 05. Quatro testes do módulo de vídeo do Remodelador passaram separadamente. |
+| 07 Criativo | Vídeo UGC pediu nome e mockup do produto ou acervo autorizado. Não gerou vídeo final para o pedido isolado. | .local/test-1797721524931/2.txt |
+| 08 CapCut | Sem o vídeo do teste 07, não foi possível comprovar a montagem pedida. CapCut 9.9.0.4252 localizado. Testes de mídia e intercâmbio usam projetos isolados. | check-capcut-media.cjs passou após corrigir 90 quadros em vez de 93. check-capcut-transfer.cjs passou 8/8. Dez casos de faixas aprovados entre execução e reteste. MLT e importação manual de clipes, sem garantia de camadas nativas. |
+| 09 Voz | Whisper local transcreveu corretamente “Bom dia, hoje vamos trabalhar na nossa agência.” gerado pelo Windows a 16 kHz após conversão. | .local/fala.wav. Sem teste com microfone real, síntese ElevenLabs, interrupção ao vivo ou medição de latência por etapa. |
+| 10 Concorrência | A primeira execução serializou os chats. A edição Windows passou a separar os pedidos por conversa no servidor local. Página e Quiz apareceram em execução simultânea. | .local/paginas.log. Fila preservada na mesma conversa e para ações compartilhadas. |
+| 11 Persistência | Reiniciei um servidor de teste e reabri o painel do mesmo proprietário. A conversa financeira reapareceu. | .local/test-1797721468788/reinicio.png. Não cobre todos os tipos de mídia e memória. |
+| 12 Inicialização | O atalho abriu a janela e o encerramento liberou a porta. O supervisor recuperou o serviço em cerca de 18 s após falha induzida. | .local/logs/desktop.log. Não houve nova sessão do Windows. Inicialização automática desativada. |
+
+## Verificações repetíveis
+
+- Instalador executado com Windows PowerShell. Diagnóstico, importações e criação do atalho concluídos. O reconhecimento de serviços opcionais não prova autenticação.
+- Web em Node 24, 77 aprovações, uma omissão e nenhuma falha. Não foi provisionado o PostgreSQL descartável.
+- Lote de 87 arquivos da suíte original sob Node 24, 1.072 aprovações e 19 falhas. O filtro isolou testes de código de cenários com dependências externas. Consulte .local/node24.log. Não se trata de toda a coleção de testes do repositório.
+- Após correções, os retestes de conexões e voz passaram 40/40, de filas 3/3, do vídeo do Remodelador 4/4, de mídia e transferência do CapCut passaram. Os números se sobrepõem. Não somar lotes. O teste de calistenia continua sem work/quiz-v2/conteudo.json. A verificação de segundo plano do escritório também está pendente.
+- A rotina de restauração foi executada sobre uma cópia isolada do banco da conta de teste. O conteúdo restaurado correspondeu ao arquivo de origem e os dados anteriores foram preservados.
+- O hook recusou upstream e o primeiro push sem autorização. O modo -Conferir buscou upstream/main e validou o merge sem modificar a árvore. Não houve envio nem teste de escrita no origin. A verificação de arquivos cobre nomes de risco e padrões de credenciais nos blobs e commits. Os quatro objetos originais revisados contêm duas amostras de teste e duas representações do globo. As exceções valem apenas para os respectivos identificadores Git.
+- No último lote de Mesa, Páginas e regressões Windows, 129/129 verificações passaram. Ele inclui o comportamento de filas da edição original, preservado quando a concorrência por conversa não é habilitada. A revisão que exige desconto sem evidência foi corrigida no código após o início da geração da página.

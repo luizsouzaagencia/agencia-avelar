@@ -63,7 +63,7 @@ test('Remodelador · mantém tempos da fala e limpa diretório privado ao termin
     dirs.push(opts.dir);
     assert.equal(opts.file,'anuncio.mp4');
     assert.equal(opts.language,'pt');
-    assert.equal((await fs.stat(opts.dir)).mode&0o077,0);
+    if(process.platform==='win32')require('./windows-test-acl.cjs')(opts.dir);else assert.equal((await fs.stat(opts.dir)).mode&0o077,0);
     assert.deepEqual(await fs.readFile(path.join(opts.dir,opts.file)),file.bytes);
     if(dirs.length===2)abort.abort(new Error('Interrompido'));
     return [{w:'Introdução',t:.1},{w:'Fim',t:5}];

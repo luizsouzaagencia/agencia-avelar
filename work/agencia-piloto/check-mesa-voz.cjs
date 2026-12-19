@@ -77,7 +77,7 @@ function fixture(t){
   }
   const send=(text,extra={})=>op('send',{message:text,agent:'Automático',chat,id:randomUUID(),model:model.id,effort:'ultra',...extra});
   async function finish({id}){
-    const end=Date.now()+4000;
+    const end=Date.now()+(process.platform==='win32'?90000:4000);
     do{
       const run=await op('run',{id});
       if(run.state!=='running')return run;
@@ -108,7 +108,10 @@ test('Voz · conexão restrita à sessão local e revisão da janela, chave priv
   assert(!JSON.stringify(saved).includes(key));
   await assert.rejects(op('voice',{mode:'disconnect',revision}),{status:409});
   const file=path.join(directory,'Voz','.env');
-  assert.equal(fs.statSync(file).mode&0o077,0);
+  if(process.platform==='win32'){
+    require('./windows-test-acl.cjs')(file);
+    assert.match(fs.readFileSync(file,'utf8'),/^DPAPI:/)
+  }else assert.equal(fs.statSync(file).mode&0o077,0);
   await restart();
   const next=await preferences();
   assert.equal(next.configured,true);

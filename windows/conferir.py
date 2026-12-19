@@ -12,7 +12,7 @@ out.mkdir(exist_ok=True)
 paths=set()
 for rev in git('rev-list',head).splitlines():
  paths.update(git('ls-tree','-rz','--name-only',rev.decode()).decode().strip('\0').split('\0'))
-bad=re.compile(r'(?i)(^|/)(?:\.env[^/]*|\.codex|\.local|\.runtime|\.venv|node_modules|logs?|backups?|sessions?|private|dados-privados|entregas|projetos|\.mac-[a-f0-9]+|auth\.json|[^/]*(?:credentials|secrets|token)[^/]*\.json)(?:/|$)|\.(?:log|db|sqlite3?|pem|key|pfx|bak|dump|zip|p12)(?:-wal|-shm)?$')
+bad=re.compile(r'(?i)(^|/)(?:\.env[^/]*|\.codex|\.local|\.runtime|\.venv|node_modules|logs?|backups?|sessions?|private|dados|tokens|credenciais|conexoes\.json|elevenlabs[^/]*\.json|\.ssh|\.aws|\.npmrc|dados-privados|entregas|projetos|\.mac-[a-f0-9]+|auth\.json|[^/]*(?:credentials|secrets|token)[^/]*\.json)(?:/|$)|\.(?:log|db|sqlite3?|pem|key|pfx|bak|dump|zip|p12)(?:-wal|-shm)?$')
 secrets=re.compile(rb'(?:-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-(?:proj-)?|sk_|shpat_|xoxb-)[a-zA-Z0-9_-]{25,}|AKIA[A-Z0-9]{16}|(?:postgres(?:ql)?://)[^/\s:]+:[^/\s@]{8,}@|(?i:(?:api[_-]?key|access[_-]?token|refresh[_-]?token|password|client_secret|xi-api-key)["\x27 ]{0,3}[:=]\s*["\x27][a-z0-9_.+-]{20,}))')
 alerts={p for p in paths if bad.search(p)}
 proc=sp.Popen(['git','cat-file','--batch'],stdin=sp.PIPE,stdout=sp.PIPE)

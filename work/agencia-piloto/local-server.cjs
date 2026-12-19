@@ -391,7 +391,7 @@ const accounts = openAccountStore(windows.win ? windows.data : process.env.ORBIT
 const device=require('./device.cjs');
 let desk;
 function workspace(){
-  return desk ||= require('./mesa.cjs').createDesk({directory:device.directory,library:process.env.ORBITA_META_BROWSER==='0'?null:require('./meta-browser.cjs').createLibrary(),createBridge:require('./codex-bridge.cjs').createBridge,store:require('./loja.cjs')});
+  return desk ||= require('./mesa.cjs').createDesk({parallelChats:windows.win,directory:device.directory,library:process.env.ORBITA_META_BROWSER==='0'?null:require('./meta-browser.cjs').createLibrary(),createBridge:require('./codex-bridge.cjs').createBridge,store:require('./loja.cjs')});
 }
 // A reviewed local export belongs to an existing completed job. Never load a
 // path supplied by a browser or execute the HTML from a chat response.
