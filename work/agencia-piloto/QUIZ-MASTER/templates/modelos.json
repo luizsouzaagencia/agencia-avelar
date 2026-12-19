@@ -1,0 +1,37 @@
+{
+  "curto": {
+    "name": "Curto",
+    "size": 7,
+    "accent": "#146455",
+    "font": "sans",
+    "goal": "Tráfego frio. Comece por uma escolha fácil e concreta. Uma dificuldade, um critério de decisão e uma pequena ação imediatamente útil."
+  },
+  "personalizado": {
+    "name": "Personalização",
+    "size": 15,
+    "accent": "#2e538d",
+    "font": "sans",
+    "goal": "Adapte a próxima pergunta à prioridade escolhida. Passe por contexto, rotina, tentativas, recursos, objeção e próximo passo. Cada bloco precisa mudar a recomendação."
+  },
+  "preferencias": {
+    "name": "Preferências",
+    "size": 20,
+    "accent": "#78402a",
+    "font": "serif",
+    "goal": "Explore preferências com cenários de uso e escolhas entre alternativas plausíveis. Diferencie prioridade, disponibilidade e restrição. Sem diagnóstico clínico."
+  },
+  "premium": {
+    "name": "Premium",
+    "size": 10,
+    "accent": "#4d477f",
+    "font": "serif",
+    "goal": "Use linguagem editorial concisa. Alterne situações concretas, escolhas de estilo e prioridades. Entregue uma recomendação que possa ser usada hoje."
+  },
+  "direto": {
+    "name": "Venda direta",
+    "size": 7,
+    "accent": "#14594c",
+    "font": "sans",
+    "goal": "Identifique objetivo, obstáculo, rotina e critério de compra. Entregue valor no resultado antes de oferecer o produto. Evite vídeo e etapas dispensáveis."
+  }
+}

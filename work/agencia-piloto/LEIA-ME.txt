@@ -1,0 +1,136 @@
+ÓRBITA PARA MAC
+
+Usar o site com o Codex
+
+1. Entre no Codex com sua conta do ChatGPT e abra “Ativar Orbita Web.command” uma vez. O conector inicia em segundo plano sempre que você entra no Mac. Pode fechar o Terminal.
+2. No Chrome ou Firefox, abra https://orbita-estudio.vercel.app e clique em “Conectar Codex”. Marque “Reconectar automaticamente neste navegador” e confirme em “Conectar neste Mac”. Permita o acesso à rede local se o navegador pedir. O Safari pode bloquear a comunicação com o serviço local.
+3. Para usar o seu perfil com e-mail, entre nele antes de conectar o Codex. A opção direta na tela inicial usa um perfil separado neste computador.
+4. Confira o modelo e o esforço no chat. O uso conta nos limites do Codex. Sem conexão com o Mac, os agentes ficam indisponíveis.
+5. A conexão automática renova as sessões de 12 horas enquanto você usa o painel neste perfil do navegador. Se não marcar a opção, somente a aba atual fica conectada por até 12 horas. A conta do site e o Codex precisam continuar autenticados.
+6. Para revogar o vínculo, use “Conexões” e “Desconectar este navegador” ou clique em “Sair”. Se limpar os dados do site ou mudar de navegador, confirme uma nova conexão.
+7. Para interromper o serviço e retirar o início automático, abra “Desativar Orbita Web.command”. Suas conversas ficam guardadas no Mac. Para atualizar ou reativar, abra “Ativar Orbita Web.command”.
+
+Os pedidos feitos no chat do site vão do navegador ao Codex no mesmo Mac. O histórico dos agentes da web fica no Mac, separado do histórico do painel local. Para acompanhar as vendas com o Mac desligado, abra https://orbita-estudio.vercel.app/#vendas e entre com a conta vinculada à loja. O servidor de produção consulta a Shopify com a credencial de leitura configurada na Vercel. A consulta funciona sem parear o celular com o Mac. Sair encerra o acesso nessa sessão. Em Integrações, configure as contas disponíveis. No chat, abra Conexões para permitir consultas à Biblioteca da Meta e ações de Meu Mac. As permissões são independentes.
+
+Usar o painel local
+
+1. Abra a pasta inteira e dê dois cliques em “Abrir Orbita.command”.
+2. Se não ativou o modo em segundo plano, mantenha o Terminal aberto enquanto usa o Órbita ou tem envios agendados. Para encerrar, pressione Control + C nessa janela.
+3. Entre no Codex neste Mac se ainda não tiver entrado. O iniciador abre a área privada “Neste Mac”. Use o iniciador também para voltar depois de sair.
+
+Explorar o painel
+Em Vendas, arraste o globo ou use as setas do teclado. Escolha um país para aproximar a região. A barra de espaço pausa e retoma a rotação. No painel local, conecte a Shopify para ver no globo os pedidos pagos e o valor bruto por país de entrega. Quando faltar a entrega, o Órbita usa o país de cobrança. Pedidos sem país ficam separados. Uma venda com vários pagamentos conta como um pedido e soma os pagamentos confirmados no período. O faturamento bruto soma os pagamentos. O ticket médio divide esse valor pelo número de pedidos pagos. O recebido líquido desconta os reembolsos, antes de taxas e despesas. Pagamentos de teste ficam de fora. Abra “Últimos pedidos criados” para conferir os 20 mais recentes e a situação de pagamento, inclusive os pendentes. Abra “Últimos pedidos pagos” para ver até 20 referências, datas e valores. A consulta usa o horário do Recife e a moeda da loja. Os dados se atualizam a cada 10 segundos com Vendas aberta e visível. Para trocar de período, escolha Hoje, Ontem, Últimos 7 dias ou Últimos 30 dias. Na Shopify, “Histórico disponível” consulta desde a criação da loja ou informa quando o acesso se limita aos últimos 60 dias. Um perfil local autorizado a consultar as vendas de uma loja não recebe acesso às configurações da integração nem ao controle do Mac.
+Em Agentes, arraste para girar a equipe ou toque em um especialista para ver suas tarefas. Durante um pedido, a linha que sai do Mestre aponta para quem está trabalhando. “Acompanhar execução” segue a troca de especialista e “Ver no chat” abre a conversa. Os dois mapas têm controle de pausa e respeitam a preferência de movimento reduzido do sistema.
+
+Conversar
+Em Automático ou Mestre, o Órbita escolhe o responsável pelo pedido. Um banner vai para Design. Uma legenda vai para Copy. Se pedir os dois, você acompanha cada entrega na mesma conversa. Clique no nome do agente acima da resposta para ver o envio, a hora de início, as consultas e a conclusão. Também é possível escolher um agente diretamente. Enter envia e Shift + Enter quebra a linha. O botão + anexa fotos ou arquivos de texto. O seletor mostra os modelos e os níveis disponíveis na sua conta. O Órbita prefere Astra 6.3 e Ultra quando disponíveis. Para trocar, use os dois seletores abaixo da mensagem. Sua escolha fica salva neste navegador e vale também para os especialistas acionados pelo Mestre.
+
+Páginas de infoprodutos
+Em Automático ou com Página de vendas, basta pedir uma página para o seu infoproduto. O agente usa o modelo Pequenos Semeadores do guia Minha Lúdica mesmo em uma conversa nova. Ele abre com o produto e um botão abaixo da imagem, mostra uma amostra, organiza o conteúdo e os bônus, apresenta avaliações autorizadas e destaca o preço na oferta. A página termina com dúvidas e a apresentação de quem criou o produto.
+
+Em kits e coleções, o agente também usa a referência visual Moeda Forte para mostrar o conjunto, as amostras por dentro, o resultado em uso e cada bônus com arte própria. Para pedir esse estilo diretamente, diga “Crie a página de vendas do meu produto no modelo Moeda Forte”. O agente monta as prévias na própria página. Para gerar arquivos de imagem junto com ela, peça “Crie a página de vendas com vários mockups do kit e dos bônus”.
+
+Informe o produto, o público e o nome de quem assina. Se quiser usar uma foto, anexe e indique “Esta é a foto da autora”. Envie os materiais, os bônus, as avaliações autorizadas, o preço e o link de compra quando estiverem disponíveis. O nome, a foto e as condições da demonstração ficam restritos ao exemplo. Você pode ajustar a página na mesma conversa. O rascunho continua privado.
+
+Pedidos com várias etapas
+Experimente “Defina o posicionamento da marca Brisa de Linho e escreva duas legendas de até oito palavras, sem emojis”. Marca entrega o posicionamento à Copy. Na mesma conversa, diga “Faz mais três” para receber novas opções ou “Melhore a segunda” para revisar uma delas. Cada especialista tem sua própria sessão na conversa e recebe o contexto das etapas anteriores.
+
+O Órbita verifica critérios explícitos em textos, como quantidade de legendas, repetições e limites de palavras. Se encontrar um problema, pede uma correção ao próprio especialista. A verificação é automática e pode deixar passar erros. Confira a versão final antes de publicar. Em caso de falha na etapa seguinte, “Tentar novamente” pode reaproveitar as entregas prontas do último pedido se você mantiver o modelo e o nível. O histórico da atividade mostra o que foi reaproveitado.
+
+No Minerador, “Mais três” conserva os filtros da pesquisa anterior e exclui lojas identificadas pelo mesmo domínio. Para trocar apenas o país, diga “Agora no Brasil”. A busca pode trazer menos lojas quando não houver evidência suficiente. Uma consulta explícita à web pelo Oráculo exige o registro de uma busca concluída.
+
+A versão para Mac usa o Codex conectado por meio de conversas próprias do Órbita. Os pedidos ao modelo usam os limites da sua conta do Codex. O Órbita não importa as outras conversas, as contas da Vercel ou as entregas da versão web. Os agentes podem pesquisar, criar imagens, produzir textos e propor código. Para manter a conversa, reabra o Órbita pelo mesmo usuário do Mac.
+
+Quiz, VSL e Funil
+
+Para escolher um método de escrita, selecione Copy no chat. O menu inclui o Copy Chief e os 22 especialistas do Copy Squad. São perfis de instruções que o Codex aplica ao pedido. Em Automático, o Órbita usa a categoria do texto para escolher o método quando identifica a especialidade.
+
+Peça “Crie uma VSL para cada resultado desse quiz com narração pelo ElevenLabs”. Na conversão de um quiz de perfil, os métodos de Jon Benson e Robert Collier geram duas propostas em sessões independentes. Stefan Georgi combina os roteiros e o Copy Chief revisa antes da voz. Se houver ajustes, a versão volta à edição e passa por uma nova revisão. Em “Comparar roteiros por perfil” veja as propostas e a versão final. A prévia do cliente inclui só a versão final. Uma VSL avulsa sem quiz existente usa o método de Stefan Georgi.
+
+No chat local, abra Conexões → ElevenLabs para escolher a voz e ativar ou desativar a narração automática. Com a opção ligada, o Mestre encaminha a VSL aprovada pelo validador para Voz. Cada perfil recebe um MP3 e legendas sincronizadas. Só as falas vão para o ElevenLabs. Para gerar sem som, inclua “sem áudio” no pedido. Para narrar uma entrega pronta, peça “Narre a VSL anterior” na mesma conversa. Para uma fala avulsa, escreva “Narre este texto” seguido de dois-pontos e do texto. Não inclua dados pessoais ou credenciais no roteiro.
+
+O ElevenLabs cobra conforme o plano da conta. O Órbita reutiliza o áudio da mesma fala, voz e modelo já salvo pelo mesmo usuário. O HTML exportado contém os áudios. A chave fica em Voz/.env na pasta privada de dados deste Mac. Desconectar remove a configuração local do Órbita. Revogue a chave junto ao ElevenLabs se quiser invalidá-la também em outras ferramentas.
+Experimente “Crie um quiz de estilo com 3 perguntas e 3 perfis”. É possível criar também um quiz de conhecimento com gabarito. Abra o resultado no chat ou baixe o HTML para usar sem internet. Cada quiz aceita de 1 a 35 perguntas.
+
+Para vender sem vídeo, peça “Monte um funil de quiz de venda direta para meu produto, com 7 perguntas e 3 perfis”. Informe nome, público, o que a pessoa recebe, moeda e preço. Você pode escolher um modelo curto, personalizado, de preferências, premium ou de venda direta. Em “Objetivo de cada etapa” confira os caminhos antes de entregar. Essa análise fica só no painel.
+
+O botão de compra exige um endereço de checkout HTTPS explícito no pedido. Sem endereço, a oferta fica em prévia. A simulação do funil não processa pagamentos. A retomada funciona na mesma aba por até seis horas, se o navegador permitir. Em temas sensíveis o progresso fica apenas na tela. O pedido “com eventos” prepara sinais locais em quizzes não sensíveis, sem instalar pixels de terceiros.
+
+Para manter os perfis, peça “Transforme esse quiz em uma VSL”. Anexe as fotos que quiser incluir. A VSL é uma apresentação interativa em HTML, com um percurso por perfil. O agente Voz usa o ElevenLabs quando configurado. O primeiro nome e as respostas do visitante ficam no navegador. Se quiser um botão de compra, inclua “checkout” seguido do endereço HTTPS público, sem credenciais. O link abre uma página externa. O arquivo não processa pagamentos nem gera vídeo MP4.
+
+Experimente “Monte um funil com anúncio, quiz, oferta e checkout”. Escolha as etapas para ler os textos, seguir as decisões e consultar as métricas propostas. Para simular ticket e margem antes da mídia, informe preços, custos e a porcentagem de todas as vendas de entrada que incluem cada adicional. A simulação editada fica no HTML baixado. O mapa é um plano interativo. Ele não publica páginas nem movimenta a loja.
+
+Minerador
+Abra Minerador e clique em “Nova pesquisa”, ou escreva no chat “Encontre três lojas de moda com sinais de escala”. O Mestre encaminha a busca ao Minerador. Os anúncios identificados ficam na grade ou na lista do Mac. Lojas reúne um exemplo por domínio ou anunciante. Clique na prévia para ampliar uma imagem e no marcador para guardar em Salvos. Em “Fonte e detalhes” você pode voltar ao chat, corrigir o nome, editar um link de referência ou restaurar os dados originais.
+
+Em “Todos os nichos”, escolha Casa, Vestuário, Nutracêuticos ou outra opção. Combine com Lojas, Sinais de escala, formato ou busca. O filtro também sugere o nicho na próxima pesquisa. A classificação considera as colunas nicho, niche, categoria ou category, o texto do anúncio, a página e o segmento da fonte. Itens sem pistas suficientes ficam em “Sem classificação”. Você pode mudar o nicho em “Fonte e detalhes” → “Editar oferta”.
+
+Ao pedir anúncios, deixe marcada a opção de abrir a Biblioteca da Meta. O Órbita abre uma guia visível do Chrome no Mac em uma janela separada das suas guias e com um perfil temporário. Precisa do Playwright instalado no runtime local do Codex e do Chrome ou Chromium. O chat informa os passos. Se preferir uma pesquisa sem janela, desmarque a opção ou escreva “sem abrir guia”. “Sem usar a web” desliga a consulta externa. A importação de arquivos continua local.
+
+O Minerador pesquisa o termo e o país e abre as páginas dos anunciantes para ler a contagem de anúncios ativos. O símbolo ≈ identifica um valor aproximado. O total da busca geral nunca é usado como volume da loja. As páginas podem mudar, exigir verificação ou limitar os resultados. Confira no link da Meta a situação atual. O botão “Ver lojas no Minerador” mostra as lojas daquela pesquisa. “Todas as pesquisas” volta ao acervo.
+
+Sinais de escala seleciona anúncios ativos na coleta com pelo menos 7 dias de veiculação e 3 variações. Também inclui páginas com 50 anúncios ou mais observados nos últimos 60 dias. Para o AdRadar, é preciso ainda um criativo com 7 dias de veiculação. As fontes históricas AdRadar e BLOOM10X têm data própria. Uma pesquisa ao vivo pode usar um diretório público de anunciantes para encontrar a página e conferir o número na Meta. Volume não comprova vendas ou lucro. A cobertura depende da fonte e do país.
+
+A Biblioteca da Meta abre o anúncio pelo ID. “Página do produto” usa o link informado nos dados do anúncio. “Produto relacionado” e “Linha relacionada” são referências no domínio da loja. Podem indicar outra variante ou a coleção. Quando não há correspondência, o cartão mostra o site da loja ou indica que o destino está indisponível. As prévias vêm de endereços externos quando você abre a seção e podem expirar. Para anúncios verificados pelo ID na Meta, use “Baixar criativo” para guardar a imagem ou o vídeo MP4 exibido. Se o endereço expirar, clique em “Atualizar criativo”. A Meta pode mostrar outra versão do mesmo anúncio. Uma capa de vídeo não substitui o arquivo MP4.
+
+Se houver poucos resultados, clique em “Importar arquivo” ou envie um CSV ou JSON exportado no chat. O relatório local elimina duplicatas e agrupa criativos. O índice soma os dias e o dobro das variações conhecidas. São aceitos até 4 arquivos de 4 MB cada, até 4.000 registros ao todo. O painel importa até mil grupos por vez. O CSV deve conter ad_id, ad_archive_id ou library_url. Para mostrar mídia e destino, inclua image_url, video_url e link_url quando disponíveis. O JSON pode ser uma lista ou um objeto com ads. O arquivo é processado no Mac. Se pedir uma análise adicional ao modelo, o resumo do relatório pode entrar no contexto da conversa.
+
+Referências
+https://github.com/mandarrari-del/minerador-ofertas (licença em LICENCA-MINERADOR.txt)
+https://github.com/mandarrari-del/vsl-dinamica
+https://github.com/mandarrari-del/funnel-sales (arquivos originais em squad-copy, licença em squad-copy/LICENSE, versão e hashes em squad-source.json)
+https://github.com/openai/openai-agents-python/tree/main/examples/agent_patterns
+
+Meu Mac
+Experimente em Automático. “Escreva uma legenda curta para uma loja de roupas e salve na pasta Órbita do meu Mac como legenda.txt. Abra o arquivo no TextEdit.” O Mestre encaminha a criação para Copy ou Design conforme a peça. Depois, Meu Mac prepara o arquivo e espera a confirmação. Confira os passos e o nome do arquivo antes de executar. A abertura de textos usa TextEdit, as imagens e os PDFs abrem na Pré-Visualização e os vídeos e áudios compatíveis abrem no QuickTime Player.
+
+Na web, use o Chrome deste Mac com sua conta do Órbita e a reconexão automática ativa. Em Chat da agência → Conexões, clique em “Permitir Meu Mac” e confirme na janela local. O acesso fica disponível ao reabrir o navegador ou reiniciar o Mac. Para revogar, escolha “Desativar Meu Mac”. Ao sair da conta ou desconectar o navegador, autorize de novo. Cada navegador tem acesso próprio. O serviço do Mac deve estar rodando.
+
+1. Abra “Meu Mac” na lateral do chat para ver exemplos ou escreva em Automático. Experimente “Crie uma pasta chamada Campanha na Mesa, crie briefing.txt dentro dela com o texto Coleção Nascente e mostre a pasta no Finder.” Para direcionar o pedido, escolha Meu Mac na lista de agentes ou comece com /mac.
+2. Confira os nomes, destinos e o conteúdo dos textos. Clique em “Executar no Mac” ou “Cancelar”. Uma confirmação vale apenas para os passos apresentados. São até oito etapas por pedido. A prévia expira em dez minutos, ao reiniciar o Órbita ou ao enviar outro pedido na conversa.
+3. Veja o resultado de cada passo. Se um deles falhar, os próximos param. As etapas concluídas são mantidas. O macOS pode pedir acesso à pasta. Em caso de interrupção, confira no Finder o que foi feito antes de repetir.
+
+Você pode criar pastas e textos, localizar, copiar, mover e renomear arquivos comuns, salvar a última imagem ou resposta do chat e abrir o Finder. A pasta padrão é Órbita dentro de Documentos. Também pode indicar Mesa, Downloads ou Documentos no pedido. Em “Meu Mac”, use “Escolher pasta” para definir uma pasta pessoal de trabalho nesta sessão. Trocar a pasta cancela as prévias em aberto.
+
+Peça para abrir um aplicativo compatível, abrir um endereço HTTPS público escrito por você, conferir bateria e espaço livre ou manter a tela ligada por até cinco horas. Para encerrar antes, peça “Cancele o temporizador de tela ligada”. Os atalhos /mac sw_vers, /mac pmset -g batt, /mac df -h /, /mac mkdir Campanha, /mac ls Downloads e /mac open -a Notas preparam ações locais sem consultar o modelo.
+
+O modo Meu Mac funciona também no chat do aplicativo local. O Codex recebe seu pedido em linguagem natural e referências às etapas anteriores. A prévia e os resultados ficam no histórico local. Não inclua senhas no pedido. Arquivos existentes são preservados. O Mestre não tem um Terminal livre nem controla o mouse em qualquer janela.
+
+Para outros aplicativos, crie uma pasta Órbita no app Atalhos do macOS e inclua apenas automações que você conhece. Peça “Liste os atalhos do Órbita no meu Mac” e depois “Execute o atalho Nome no meu Mac”, substituindo Nome pelo nome exato. Revise o atalho no app antes de confirmar. Ele usa suas próprias permissões e pode ter efeitos externos. Interromper o pedido pode não desfazer o que o atalho já iniciou.
+
+Cérebro
+Use o botão Cérebro ou Command + K no chat. Pesquise pedidos, respostas, arquivos, imagens, pautas e notas. Imagens são encontradas pelo pedido relacionado. Abra um resultado para voltar à conversa. O livro abaixo da resposta permite salvá-la como nota. As notas relevantes podem ser enviadas ao Codex junto com o pedido. Uma nota fixada tem prioridade se corresponder ao assunto. Para remover ou corrigir uma nota, abra a nota no Cérebro.
+
+Otimizador
+Avalie cada entrega e diga o que manter ou mudar. O Otimizador detecta preferências de estilo conhecidas por especialista. “Use sempre frases curtas” aplica a preferência no pedido seguinte. Ajustes pontuais viram sugestões e passam a valer se forem repetidos em dois pedidos. Em Otimizador, confira a origem, aprove, pause ou remova uma preferência. Cada agente recebe até seis preferências ativas recentes. Isso ajusta as instruções dos próximos pedidos. O modelo base permanece o mesmo.
+
+Em Buscar referências, selecione um agente, prepare e envie o pedido pelo chat. A pesquisa pública usa o nome da função e os temas de estilo reconhecidos, em uma sessão separada. Você pode autorizar a pesquisa automática após uma avaliação negativa. Essa opção começa desligada. Quando ativada, o Órbita usa o modelo escolhido e inicia até uma pesquisa por agente em 24 horas se a equipe estiver livre. Sugestões externas aguardam sua aprovação.
+
+Loja e redes
+Abra Integrações no menu principal ou https://orbita-estudio.vercel.app/#integracoes. Na web, use a conta titular da loja. Em Instagram ou Facebook, escolha Conectar e cole o token da Página no campo protegido. Clique em Verificar contas. Marque uma ou ambas as redes e confira os nomes antes de salvar. A conta profissional do Instagram precisa estar vinculada à Página. O botão Testar confere o acesso. Desconectar remove só o canal escolhido neste ambiente. O token da web fica criptografado no servidor.
+
+A agenda usa as conexões do aplicativo local. Para agendar, abra Integrações no Mac e conecte as redes nele. Os dados ficam separados entre o Mac e o site. A configuração de uma rede não ativa publicações.
+
+No Mac, para ver as opções avançadas, abra “Conexões” no menu lateral do chat. Configure somente os serviços que deseja usar. Use “Testar” em cada serviço ou “Testar todas as conexões” se houver mais de uma configurada. A Shopify também avisa se faltarem permissões para pedidos ou clientes. No Firebase, o teste lê no máximo um registro de cada coleção. Se não houver pedidos, o mapeamento ainda precisa ser validado com dados. A consulta não publica nada. A confirmação de leitura não garante a permissão para publicar. Os tokens ficam em um arquivo local restrito ao seu usuário do Mac. Nunca cole senhas ou tokens no chat e não compartilhe a pasta de dados.
+
+• Shopify — Em “Conexões”, abra Shopify e siga os cinco passos. Crie e instale o app na mesma organização da loja e use o domínio permanente minha-loja.myshopify.com, o Client ID e o Secret. O servidor verifica o acesso antes de salvar e renova o token automaticamente. Consulte estoque, variantes, pedidos pagos e totais de clientes. Se já usa um token Admin, a opção “Usar token Admin” continua disponível.
+• Com Client ID e Secret, “Loja e catálogo” mostra produtos e variantes da Shopify. O painel atualiza a lista a cada 15 minutos enquanto a seção está aberta. “Pular carrinho” afeta os links de compra gerados pelo Órbita. “Importar cupons” exige read_discounts e permite selecionar um código ativo para o link. A Shopify valida as condições no checkout. Os temas e as páginas criados no chat são propostas para revisão. Não há alteração automática do tema publicado.
+• Firebase usa o Firestore. Informe o caminho completo do arquivo JSON da conta de serviço no Mac e o nome da coleção de clientes ou de pedidos. O arquivo Google permanece no local de origem. Para consultar pedidos, confira o exemplo de campos no formulário e ajuste os nomes, a unidade monetária e os estados ao seu banco. O cálculo pressupõe uma data de pagamento e uma data de estorno por pedido.
+• Com as duas conexões, o painel Vendas usa a Shopify para todas as métricas. O chat prioriza as coleções configuradas no Firebase quando você omite a fonte. Para consultar o globo pelo chat, peça “Mostre o faturamento por país da Shopify nos últimos 7 dias”. O catálogo vem da Shopify. O chat recebe dados agregados de vendas e atributos de produtos. Métricas indisponíveis ficam sem valor.
+• Instagram usa o ID da conta profissional vinculada à Página e o token da Página. Facebook usa o ID da Página e o token com permissão de publicar. Conectar um canal não envia publicações.
+
+Agenda
+1. Abra “Agenda” e clique em “Criar rotina diária”, ou escreva no chat, em Automático ou Social Media, por exemplo
+   “Publique três postagens todos os dias da semana no Instagram e no Facebook, às 9h, 14h e 19h. Crie novas legendas a cada semana para minha coleção de linho.”
+2. O Social Media prepara sete dias. Três posts por dia nas duas redes são 21 pautas e 42 envios por semana. Abra o calendário na resposta, confira cada dia e edite o que quiser. Salve as alterações. O CSV é opcional.
+3. Clique em “Revisar agendamento”. Escolha o primeiro dia, confira as contas, os horários do Recife e a frequência. Com “Toda semana com novas legendas”, o Codex usa o modelo escolhido para a pauta original e renova os textos a cada semana sem exigir nova revisão. Você também pode repetir as mesmas legendas ou agendar só uma semana.
+4. Para o Instagram, informe uma foto JPEG com link HTTPS público por pauta. Cole a lista completa no primeiro campo, com um endereço por linha, ou clique em “Usar fotos da Shopify” se conectou a loja. Confira cada sugestão antes de autorizar. As duas redes usarão as mesmas fotos. Se agendar só para o Facebook, pode deixar os campos vazios para publicar somente texto. As próximas semanas mantêm os horários e as fotos iniciais. Não há geração automática de novas fotos.
+5. Marque a autorização e clique em “Ativar rotina”. A configuração inicial é feita uma vez. Na Agenda você pode pausar, retomar, encerrar a rotina ou cancelar um único envio. Alterar uma pauta da grade original exige aprovar a nova programação.
+6. Você pode fechar a aba. Mantenha o Mac ligado, acordado, com internet e com o serviço do Órbita ativo. O Codex precisa estar conectado e com capacidade disponível para criar novas legendas. O agendador não envia em lote publicações com mais de 90 segundos de atraso. Se a renovação falhar três vezes, o Órbita pula aquela semana e avisa na Agenda. Antes de repetir um envio com confirmação pendente, confira se ele já apareceu na rede.
+7. Para renovar um token, abra “Conexões”, use “Gerenciar”, informe o mesmo ID e o novo token e teste a conexão. Para publicar em outra conta, encerre as rotinas e cancele os envios pendentes do canal antes de mudar o destino.
+
+Segundo plano no Mac (opcional)
+Abra “Ativar em segundo plano.command” na pasta do Órbita e confirme com SIM para iniciar o serviço ao entrar no Mac. Se o servidor estiver aberto no Terminal, o modo em segundo plano começará no próximo início de sessão. Isso não impede o repouso do computador. Para remover o serviço, use “Desativar segundo plano.command”. Para atualizar uma instalação desse serviço, desative a versão anterior e ative a nova. As conversas e os agendamentos são preservados.
+
+Dados
+As conversas do painel, os anexos, suas notas e a agenda são armazenados em ~/Library/Application Support/Orbita. O perfil da marca e o catálogo importado são mantidos no navegador. A conexão ao Codex envia os pedidos e as referências utilizadas para processamento. O arquivo de conexões local usa permissões do macOS e não é criptografado pelo aplicativo. Não inclua essa pasta em arquivos de distribuição.

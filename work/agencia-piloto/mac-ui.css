@@ -1,0 +1,36 @@
+#mesa-codex .mac-card{margin:15px 0 5px;border:1px solid var(--line);border-radius:15px;font-size:14px;line-height:1.5;overflow:hidden;overflow-wrap:anywhere;background:var(--surface)}
+#mesa-codex .mac-card :is(header,footer){display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:13px 17px;background:var(--page);font-size:13px;color:var(--muted)}
+#mesa-codex .mac-card header{border-bottom:1px solid var(--line-quiet)}
+#mesa-codex .mac-card header :is(b,svg){color:var(--accent)}
+#mesa-codex .mac-card[data-mac-state=failed] :is(b,p[role=status]){color:var(--error)}
+#mesa-codex .mac-card header small{margin-left:auto}
+#mesa-codex .mac-card ol{list-style:none;padding:0 17px;margin:0}
+#mesa-codex .mac-card li{display:flex;gap:12px;align-items:flex-start;padding:13px 0}
+#mesa-codex .mac-card li+li{border-top:1px solid var(--line-quiet)}
+#mesa-codex .mac-card li>div{min-width:0}
+#mesa-codex .mac-index{border:1px solid var(--line);border-radius:50%;font:550 12px/1 var(--app-font);display:grid;place-items:center;width:23px;height:23px;flex:none;color:var(--muted)}
+#mesa-codex .mac-card [data-step=done] .mac-index{color:var(--accent);background:var(--accent-bg);border-color:transparent}
+#mesa-codex .mac-card [data-step=failed] .mac-index{color:var(--error)}
+#mesa-codex .mac-card :is(b,strong),#mesa-codex .mac-menu strong{font-weight:600}
+#mesa-codex .mac-card :is(small,p,summary),#mesa-codex .mac-menu small{font-size:13px;color:var(--muted);line-height:1.5}
+#mesa-codex .mac-card :is(li small,li p,summary){display:block;margin-top:4px;white-space:pre-wrap}
+#mesa-codex .mac-card summary{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#mesa-codex .mac-card .mac-preview pre{border-radius:7px;padding:12px;margin:8px 0;background:var(--page);white-space:pre-wrap;max-height:180px;overflow:auto;font:13px/1.65 var(--app-font)}
+#mesa-codex .mac-card figure img{max-width:170px;max-height:130px;object-fit:contain}
+#mesa-codex .mac-card>p{padding:10px 17px}
+#mesa-codex .mac-card footer{border-top:1px solid var(--line-quiet);justify-content:space-between}
+#mesa-codex .mac-card footer div,#mesa-codex .mac-folder div{display:flex;flex-wrap:wrap;gap:8px}
+#mesa-codex .mac-menu{color:var(--ink);font-size:14px;line-height:1.5}
+#mesa-codex .mac-menu p{color:var(--muted);overflow-wrap:anywhere}
+#mesa-codex .mac-folder{border:1px solid var(--line);border-radius:11px;background:var(--page);padding:16px;margin:18px 0 22px}
+#mesa-codex .mac-folder div{margin:10px 0}
+#mesa-codex .mac-menu h3{font-size:16px;margin:0 0 9px}
+#mesa-codex button.mac-sample{padding:11px 10px;display:flex;justify-content:space-between;text-align:left;width:100%;line-height:1.55}
+#mesa-codex .mac-sample small{display:block;font-weight:400}
+#mesa-codex .mac-limit{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:13px}
+@media(max-width:435px){
+ #mesa-codex .mac-card :is(header,footer,ol){padding-inline:10px}
+ #mesa-codex .mac-card footer div{width:100%}
+ #mesa-codex .mac-card footer button{flex:auto;font-size:12px;padding-inline:5px}
+ #mesa-codex .mac-card li{gap:8px}
+}

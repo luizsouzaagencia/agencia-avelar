@@ -1,0 +1,284 @@
+Órbita • CapCut • 15/12/2026
+A = novo, M = modificado. Projeto organizado em ~/Documents/Codex/Órbita.
+A fonte principal fica em 02 Projeto/work/agencia-piloto.
+Base c96f0bc → d57847e. Repositório privado de comparação em
+~/Documents/Codex/2026-12-06/por-essas/work/capcut-auditoria/versoes.git
+
+M	Ativar Orbita Web.command
+M	Ativar em segundo plano.command
+M	Desativar segundo plano.command
+M	Especialistas.txt
+A	GUIA_CAPCUT.md
+A	RELATORIO_CAPCUT.md
+M	agent-map.js
+M	app.js
+M	build.py
+A	capcut-assets.cjs
+A	capcut-controller.cjs
+A	capcut-desktop.swift
+A	capcut-direction.cjs
+A	capcut-media-io.cjs
+A	capcut-media-text.cjs
+A	capcut-media.cjs
+A	capcut-memory.cjs
+A	capcut-planner.cjs
+A	capcut-quality.cjs
+A	capcut-route.cjs
+A	capcut-timeline.cjs
+A	capcut-transcribe.cjs
+A	capcut-ui.css
+A	capcut-ui.js
+A	capcut.cjs
+A	check-capcut-fila.cjs
+A	check-capcut-media.cjs
+A	check-capcut-memory.cjs
+A	check-capcut-planner.cjs
+A	check-capcut-rotas.cjs
+A	check-capcut-transcribe.cjs
+A	check-capcut-ui.cjs
+M	check-mestre.cjs
+M	check-motion-sound.cjs
+M	check-studio-agent-map.cjs
+M	codex-web.cjs
+M	local-server.cjs
+M	mac-apps.cjs
+M	mesa.cjs
+M	mesa.js
+M	mestre.cjs
+M	motion-sound.cjs
+M	package.py
+M	page.html
+M	test-codex-web.cjs
+M	vortex.cjs
+
+Outros arquivos gerados e integrações
+A   02 Projeto/work/agencia-piloto/{ARQUIVOS.txt,VALIDACAO.md} (anexos pós-validação)
+M   02 Projeto/work/orbita-vercel/codex-web.js
+M   02 Projeto/work/orbita-vercel/public/index.html
+M   02 Projeto/outputs/Orbita-Estudio-da-loja.html
+M   01 Aplicativo/Orbita-Estudio-Mac.zip
+M   05 Documentação/Especialistas no Codex.txt
+A   05 Documentação/CapCut/{GUIA_CAPCUT.md,RELATORIO_CAPCUT.md,VALIDACAO.md,ARQUIVOS.txt}
+M   02 Projeto/work/upgrade-video/eleven (arquivos locais de regressão existentes, complementados sem mudar originais)
+A   work/capcut-auditoria do projeto datado (auditoria local, cópias antes*, servico-anterior, scripts de teste e cópia, logs e diretórios de evidência, fora da distribuição)
+M   ~/Library/Application Support/Orbita/ServicoWeb (ponte instalada a partir do pacote)
+A   ~/Library/Application Support/Orbita/Motion/bin/whisper-cli e Motion/models/ggml-small.bin
+A   ~/Library/Application Support/Orbita/CAPCUT/Controlador/OrbitaCapCut-2dd46589f499
+M   bancos de operação do Órbita no Mac, tabelas capcut_jobs, capcut_ops, capcut_notes, capcut_variants, capcut_results
+A   projetos e exportações de ensaio no serviço Web/CAPCUT/PROJETOS do Mac
+A   Downloads dos testes pelo Chrome (edicao.mp4, orbita-9aa50110-v1-16x9-edicao.mp4 e orbita-9aa50110-v1-16x9-quality-report.json)
+A   projeto de ensaio na interface do Desktop, Orbita Ensaio 1512 (biblioteca, sem timeline confirmada)
+
+Pacote conferido com ZIP íntegro. SHA-256 18325fd1e09b15c3978ae11699b31e3268c31c0c8f7228950cf04fd58d152a6b
+
+Arquivos atualizados no espelhamento
+ATUALIZAR 01 Aplicativo/Orbita-Mac/vortex.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/Especialistas.txt
+ATUALIZAR 01 Aplicativo/Orbita-Mac/index.html
+ATUALIZAR 01 Aplicativo/Orbita-Mac/local-server.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/motion-sound.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/codex-web.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/mac-apps.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/mesa.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/mestre.cjs
+ATUALIZAR 01 Aplicativo/Orbita-Mac/Ativar Orbita Web.command
+ATUALIZAR 01 Aplicativo/Orbita-Mac/Ativar em segundo plano.command
+ATUALIZAR 01 Aplicativo/Orbita-Mac/Desativar segundo plano.command
+ATUALIZAR 01 Aplicativo/Orbita-Estudio-Mac.zip
+
+02 Projeto/work/capcut-auditoria
+VALIDACAO.md
+extra.log
+lote-final.log
+lote-qgwDUk/relatorio.json
+lote.cjs
+midia.log
+painel-RygnUB/01-automatico.png
+painel-RygnUB/02-aprovacao.png
+painel-RygnUB/03-montagem.png
+painel-RygnUB/04-revisao.png
+painel-RygnUB/05-previa.png
+painel-RygnUB/06-arquivos.png
+painel-RygnUB/07-projetos.png
+painel-RygnUB/ceramica.mp4
+painel-RygnUB/legendas.srt
+painel-RygnUB/midia.json
+painel-RygnUB/qualidade.json
+painel-RygnUB/resumo.json
+painel-RygnUB/timeline.json
+painel-confirmacao.log
+painel-final.log
+painel-ltechU/01-automatico.png
+painel-ltechU/02-aprovacao.png
+painel-ltechU/03-montagem.png
+painel-ltechU/04-revisao.png
+painel-ltechU/05-previa.png
+painel-ltechU/06-arquivos.png
+painel-ltechU/07-projetos.png
+painel-ltechU/ceramica.mp4
+painel-ltechU/legendas.srt
+painel-ltechU/midia.json
+painel-ltechU/qualidade.json
+painel-ltechU/resumo.json
+painel-ltechU/timeline.json
+painel.cjs
+producao.json
+regressao.log
+web-unit.log
+
+04 Entregas/CAPCUT
+Campanha-1512/ceramica-1-16x9.jpg
+Campanha-1512/ceramica-1-16x9.mp4
+Campanha-1512/ceramica-1-16x9.srt
+Campanha-1512/ceramica-1-9x16.jpg
+Campanha-1512/ceramica-1-9x16.mp4
+Campanha-1512/ceramica-1-9x16.srt
+Campanha-1512/ceramica-2-16x9.jpg
+Campanha-1512/ceramica-2-16x9.mp4
+Campanha-1512/ceramica-2-16x9.srt
+Campanha-1512/ceramica-2-9x16.jpg
+Campanha-1512/ceramica-2-9x16.mp4
+Campanha-1512/ceramica-2-9x16.srt
+Campanha-1512/relatorio.json
+Ensaio-1512/Orbita-01.mp4
+Ensaio-1512/Orbita-02.mp4
+Ensaio-1512/Orbita-Malu.wav
+Ensaio-1512/Orbita-Musica.wav
+Ensaio-1512/Orbita-Texto.srt
+Malu-1512/capa.jpg
+Malu-1512/clipe01.mp4
+Malu-1512/clipe02.mp4
+Malu-1512/clipe03.mp4
+Malu-1512/clipe04.mp4
+Malu-1512/edicao.mp4
+Malu-1512/edit-plan.json
+Malu-1512/legendas.srt
+Malu-1512/limpo.mp4
+Malu-1512/original.wav
+Malu-1512/quality-report.json
+Malu-1512/texto.ass
+Malu-1512/voz.wav
+Painel-1512/01-automatico.png
+Painel-1512/02-aprovacao.png
+Painel-1512/03-montagem.png
+Painel-1512/04-revisao.png
+Painel-1512/05-previa.png
+Painel-1512/06-arquivos.png
+Painel-1512/07-projetos.png
+Painel-1512/ceramica.mp4
+Painel-1512/legendas.srt
+Painel-1512/midia.json
+Painel-1512/qualidade.json
+Painel-1512/resumo.json
+Painel-1512/timeline.json
+Produção-1512/Cinco-1/capa.jpg
+Produção-1512/Cinco-1/clipe01.mp4
+Produção-1512/Cinco-1/clipe02.mp4
+Produção-1512/Cinco-1/edicao.mp4
+Produção-1512/Cinco-1/edit-plan.json
+Produção-1512/Cinco-1/efeitos.wav
+Produção-1512/Cinco-1/legendas.srt
+Produção-1512/Cinco-1/limpo.mp4
+Produção-1512/Cinco-1/musica.wav
+Produção-1512/Cinco-1/original.wav
+Produção-1512/Cinco-1/quality-report.json
+Produção-1512/Cinco-1/texto.ass
+Produção-1512/Cinco-2/capa.jpg
+Produção-1512/Cinco-2/clipe01.mp4
+Produção-1512/Cinco-2/clipe02.mp4
+Produção-1512/Cinco-2/edicao.mp4
+Produção-1512/Cinco-2/edit-plan.json
+Produção-1512/Cinco-2/efeitos.wav
+Produção-1512/Cinco-2/legendas.srt
+Produção-1512/Cinco-2/limpo.mp4
+Produção-1512/Cinco-2/musica.wav
+Produção-1512/Cinco-2/original.wav
+Produção-1512/Cinco-2/quality-report.json
+Produção-1512/Cinco-2/texto.ass
+Produção-1512/Cinco-3/capa.jpg
+Produção-1512/Cinco-3/clipe01.mp4
+Produção-1512/Cinco-3/clipe02.mp4
+Produção-1512/Cinco-3/edicao.mp4
+Produção-1512/Cinco-3/edit-plan.json
+Produção-1512/Cinco-3/efeitos.wav
+Produção-1512/Cinco-3/legendas.srt
+Produção-1512/Cinco-3/limpo.mp4
+Produção-1512/Cinco-3/musica.wav
+Produção-1512/Cinco-3/original.wav
+Produção-1512/Cinco-3/quality-report.json
+Produção-1512/Cinco-3/texto.ass
+Produção-1512/Cinco-4/capa.jpg
+Produção-1512/Cinco-4/clipe01.mp4
+Produção-1512/Cinco-4/clipe02.mp4
+Produção-1512/Cinco-4/edicao.mp4
+Produção-1512/Cinco-4/edit-plan.json
+Produção-1512/Cinco-4/efeitos.wav
+Produção-1512/Cinco-4/legendas.srt
+Produção-1512/Cinco-4/limpo.mp4
+Produção-1512/Cinco-4/musica.wav
+Produção-1512/Cinco-4/original.wav
+Produção-1512/Cinco-4/quality-report.json
+Produção-1512/Cinco-4/texto.ass
+Produção-1512/Cinco-5/capa.jpg
+Produção-1512/Cinco-5/clipe01.mp4
+Produção-1512/Cinco-5/clipe02.mp4
+Produção-1512/Cinco-5/edicao.mp4
+Produção-1512/Cinco-5/edit-plan.json
+Produção-1512/Cinco-5/efeitos.wav
+Produção-1512/Cinco-5/legendas.srt
+Produção-1512/Cinco-5/limpo.mp4
+Produção-1512/Cinco-5/musica.wav
+Produção-1512/Cinco-5/original.wav
+Produção-1512/Cinco-5/quality-report.json
+Produção-1512/Cinco-5/texto.ass
+Produção-1512/Codex-Whisper/capa.jpg
+Produção-1512/Codex-Whisper/clipe01.mp4
+Produção-1512/Codex-Whisper/clipe02.mp4
+Produção-1512/Codex-Whisper/clipe03.mp4
+Produção-1512/Codex-Whisper/edicao.mp4
+Produção-1512/Codex-Whisper/edit-plan.json
+Produção-1512/Codex-Whisper/legendas.srt
+Produção-1512/Codex-Whisper/limpo.mp4
+Produção-1512/Codex-Whisper/original.wav
+Produção-1512/Codex-Whisper/quadros.jpg
+Produção-1512/Codex-Whisper/quality-report.json
+Produção-1512/Codex-Whisper/texto.ass
+Produção-1512/Horizontal/capa.jpg
+Produção-1512/Horizontal/clipe01.mp4
+Produção-1512/Horizontal/clipe02.mp4
+Produção-1512/Horizontal/clipe03.mp4
+Produção-1512/Horizontal/clipe04.mp4
+Produção-1512/Horizontal/edicao.mp4
+Produção-1512/Horizontal/edit-plan.json
+Produção-1512/Horizontal/legendas.srt
+Produção-1512/Horizontal/limpo.mp4
+Produção-1512/Horizontal/original.wav
+Produção-1512/Horizontal/quality-report.json
+Produção-1512/Horizontal/texto.ass
+Produção-1512/Vertical-1/capa.jpg
+Produção-1512/Vertical-1/clipe01.mp4
+Produção-1512/Vertical-1/clipe02.mp4
+Produção-1512/Vertical-1/clipe03.mp4
+Produção-1512/Vertical-1/clipe04.mp4
+Produção-1512/Vertical-1/edicao.mp4
+Produção-1512/Vertical-1/edit-plan.json
+Produção-1512/Vertical-1/legendas.srt
+Produção-1512/Vertical-1/limpo.mp4
+Produção-1512/Vertical-1/original.wav
+Produção-1512/Vertical-1/quality-report.json
+Produção-1512/Vertical-1/texto.ass
+Produção-1512/Vertical-2/capa.jpg
+Produção-1512/Vertical-2/clipe01.mp4
+Produção-1512/Vertical-2/clipe02.mp4
+Produção-1512/Vertical-2/clipe03.mp4
+Produção-1512/Vertical-2/clipe04.mp4
+Produção-1512/Vertical-2/edicao.mp4
+Produção-1512/Vertical-2/edit-plan.json
+Produção-1512/Vertical-2/legendas.srt
+Produção-1512/Vertical-2/limpo.mp4
+Produção-1512/Vertical-2/original.wav
+Produção-1512/Vertical-2/quality-report.json
+Produção-1512/Vertical-2/texto.ass
+Produção-1512/conferencia-ganchos.jpg
+Produção-1512/conferencia-v3.jpg
+Produção-1512/conferencia.json

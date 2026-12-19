@@ -1,0 +1,112 @@
+#funil-page {
+  color-scheme:light;--ink:#20362a;--muted:#526257;--accent:#13664c;--accent-strong:#10553d;--line:#d8e3db;
+  --page:#f5f8f5;--surface:white;--accent-bg:#eaf5ed;--on-accent:#fff;--error:#a03632;
+  margin:0;min-height:100svh;background:var(--page);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+#funil-page .orb-funil {width:min(1080px,95vw);margin:22px auto}
+@media (prefers-color-scheme:dark){
+  #funil-page {color-scheme:dark;--ink:#e9f1ea;--muted:#c2cfc4;--accent:#9fdfc0;--accent-strong:#baf1cf;
+    --line:#384c40;--page:#101915;--surface:#18241d;--accent-bg:#21392c;--on-accent:#13271c;--error:#ffb4a9}
+}
+:is(#mesa-codex,#funil-page) .orb-funil {
+  --pad:20px;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  background:var(--surface);color:var(--ink);font-size:14px;line-height:1.5;text-align:left;
+  overflow-wrap:anywhere;container-type:inline-size
+}
+.orb-funil * {box-sizing:border-box;min-width:0}
+:is(#mesa-codex,#funil-page) .orb-funil :is(h3,h4,p) {margin:0;padding:0}
+:is(#mesa-codex,#funil-page) .orb-funil button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:36px;border:1px solid var(--line);
+  padding:7px 12px;border-radius:8px;color:var(--ink);background:var(--surface);
+  font:inherit;font-size:13px;line-height:1.4;font-weight:540;cursor:pointer
+}
+:is(#mesa-codex,#funil-page) .orb-funil button:enabled:hover {border-color:var(--accent);background:var(--accent-bg)}
+:is(#mesa-codex,#funil-page) .orb-funil button:disabled {opacity:.5;cursor:default}
+:is(#mesa-codex,#funil-page) .orb-funil :is(button,input,summary,.fn-map):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-map:focus-visible {outline-offset:-2px}
+.orb-funil .fn-head {padding:var(--pad) var(--pad) 0}
+:is(#mesa-codex,#funil-page) .orb-funil h3 {font-size:clamp(19px,3.5cqw,24px);line-height:1.25;letter-spacing:-.035em;font-weight:600}
+:is(#mesa-codex,#funil-page) .orb-funil summary {
+  display:flex;gap:10px;align-items:center;cursor:pointer;font-size:13px;font-weight:550;
+  color:var(--accent);padding:9px 0;list-style:none;flex-wrap:nowrap
+}
+.orb-funil summary::-webkit-details-marker {display:none}
+.orb-funil summary::after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:-3px 3px 0 0;flex:none}
+.orb-funil details[open]>summary::after {transform:rotate(225deg);margin-top:3px}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-strategy p {white-space:pre-wrap;color:var(--muted);line-height:1.65;padding-bottom:14px}
+.orb-funil .fn-tools {display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0 var(--pad) 12px;font-size:13px}
+.orb-funil .fn-tools .fn-back {margin-left:auto}
+.orb-funil .fn-legend {display:inline-flex;align-items:center;gap:6px;font-size:12px}
+.orb-funil .fn-positive {color:var(--accent)}
+.orb-funil .fn-negative {color:var(--error)}
+.orb-funil .fn-legend::before {content:"";width:16px;border-top:2px solid currentColor}
+.orb-funil .fn-legend.fn-negative::before {border-top-style:dashed}
+.orb-funil .fn-map {
+  overflow:auto;max-height:min(380px,45svh);background:var(--page);scrollbar-width:thin;
+  border-block:1px solid var(--line);cursor:grab;overscroll-behavior-x:contain
+}
+.orb-funil .fn-map:active {cursor:grabbing}
+.orb-funil .fn-canvas {position:relative;margin:auto;user-select:none}
+.orb-funil .fn-canvas svg {display:block;pointer-events:none;max-width:none}
+.orb-funil .fn-link {opacity:.38}
+.orb-funil .fn-link.fn-lit {opacity:1}
+.orb-funil .fn-link.fn-negative path:first-child {stroke-dasharray:5 4}
+@media(prefers-reduced-motion:no-preference){
+  .orb-funil .fn-link.fn-lit.fn-negative path:first-child {animation:fn-flow .75s linear 2}
+  @keyframes fn-flow {to{stroke-dashoffset:-18}}
+}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-node {
+  position:absolute;display:grid;grid-template-columns:1fr;align-content:center;gap:2px;
+  justify-items:start;padding:7px 11px;font-weight:570;text-align:left;line-height:1.25
+}
+.orb-funil .fn-node-no {font-size:11px;color:var(--muted);font-weight:450}
+.orb-funil .fn-node-name {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-node[aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.orb-funil .fn-node[aria-pressed=true] .fn-node-no {color:inherit}
+.orb-funil .fn-panel {padding:var(--pad);display:grid;gap:15px}
+.orb-funil .fn-position,.orb-funil .fn-label {font-size:12px;font-weight:570;color:var(--muted)}
+.orb-funil .fn-position {color:var(--accent)}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-name {font-size:18px;line-height:1.3;font-weight:600;margin:3px 0 5px;letter-spacing:-.02em;outline:none}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-objective {color:var(--muted)}
+.orb-funil .fn-script {background:var(--page);padding:13px 16px;border-radius:8px}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-copy {white-space:pre-wrap;font-size:15px;line-height:1.6;margin-top:5px}
+.orb-funil .fn-watch {display:grid;gap:2px}
+.orb-funil .fn-paths {display:flex;align-items:stretch;gap:10px}
+:is(#mesa-codex,#funil-page) .orb-funil :is(.fn-yes,.fn-no) {display:grid;gap:3px;flex:1;justify-content:start;text-align:left;padding:10px 14px}
+.orb-funil .fn-paths button span:first-child {font-size:12px;font-weight:620}
+.orb-funil .fn-end {align-self:center;flex:1;color:var(--muted);font-size:13px}
+.orb-funil .fn-sim {border-top:1px solid var(--line)}
+:is(#mesa-codex,#funil-page) .orb-funil .fn-sim summary {justify-content:space-between;font-size:14px;padding:15px var(--pad)}
+.orb-funil .fn-finance {padding:0 var(--pad) var(--pad);display:grid;gap:14px;font-variant-numeric:tabular-nums}
+.orb-funil :is(.fn-hint,.fn-warning) {font-size:13px;color:var(--muted)}
+.orb-funil .fn-warning.fn-negative {color:var(--error)}
+.orb-funil :is(.fn-base,.fn-extra) {display:grid;align-items:end;gap:10px;grid-template-columns:1.4fr repeat(3,1fr)}
+.orb-funil .fn-product {font-weight:570;padding-bottom:9px}
+.orb-funil .fn-finance label {display:grid;gap:4px;font-size:12px;color:var(--muted)}
+:is(#mesa-codex,#funil-page) .orb-funil input {
+  min-height:39px;border:1px solid var(--line);padding:7px 10px;width:100%;font:inherit;
+  font-size:14px;border-radius:8px;color:var(--ink);background:var(--surface)
+}
+:is(#mesa-codex,#funil-page) .orb-funil input[aria-invalid=true] {border-color:var(--error)}
+.orb-funil .fn-outputs {display:grid;grid-template-columns:1fr 1fr;gap:12px;background:var(--page);border-radius:9px;padding:13px 16px}
+.orb-funil .fn-outputs span {font-size:12px;color:var(--muted)}
+.orb-funil .fn-outputs strong {display:block;font-size:clamp(18px,3.4cqw,24px);letter-spacing:-.03em;font-weight:600}
+.orb-funil .fn-restore {justify-self:start}
+@container (max-width:540px){
+  .orb-funil>* {--pad:14px}
+  .orb-funil :is(.fn-base,.fn-extra) {grid-template-columns:repeat(3,1fr);gap:6px}
+  .orb-funil .fn-product {grid-column:1/-1;padding-bottom:0}
+  .orb-funil .fn-tools {gap:7px}
+  .orb-funil .fn-paths {flex-direction:column}
+}
+@container (max-width:355px){
+  .orb-funil .fn-outputs {grid-template-columns:1fr}
+  .orb-funil .fn-product {grid-column:1/-1}
+  .orb-funil .fn-extra,.orb-funil .fn-base {grid-template-columns:repeat(2,1fr)}
+  .orb-funil .fn-legend::before {width:10px}
+  :is(#mesa-codex,#funil-page) .orb-funil .fn-tools button {padding-inline:9px}
+}
+#mesa-codex .m-funil {margin-top:14px}
+#mesa-codex .m-funil-foot {display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+#mesa-codex .m-funil-foot small {color:var(--muted);font-size:12px}
+#mesa-codex .m-funil-foot button {font-weight:560;font-size:13px;color:var(--accent);padding-inline:4px}

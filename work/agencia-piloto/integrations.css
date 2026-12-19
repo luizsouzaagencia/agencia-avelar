@@ -1,0 +1,85 @@
+#workspace-content > #view-integrations.view {max-width:calc(1030px + 2 * var(--gutter));padding-top:clamp(24px,3vw,46px)}
+#workspace-content #view-integrations .view-head {margin:0;padding-bottom:0}
+#view-integrations .ig-body {display:grid;gap:28px;margin-top:28px}
+#view-integrations h2 {font:610 17px/1.35 var(--app-font);letter-spacing:-.02em;color:var(--ink);margin:0 0 12px}
+#view-integrations .ig-group {border:1px solid var(--line);background:var(--surface);border-radius:12px}
+#view-integrations :is(.ig-group,.ig-section,.ig-title,.ig-choice span) {min-width:0}
+#view-integrations .ig-row {display:grid;align-items:center;gap:18px;grid-template-columns:42px minmax(0,1fr) 136px minmax(130px,auto);padding:19px 22px}
+#view-integrations .ig-group>*+* {border-top:1px solid var(--line-quiet)}
+#view-integrations h3 {font:610 15px/1.38 var(--app-font);margin:0;color:var(--ink);letter-spacing:-.018em}
+#view-integrations .ig-title p,#view-integrations .ig-help,#view-integrations .ig-more p {font:400 13.5px/1.5 var(--app-font);margin:3px 0 0;color:var(--muted);overflow-wrap:anywhere}
+#view-integrations .ig-help {margin:10px 2px 0;color:var(--dim);font-size:13px}
+#view-integrations .ig-mark {width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--surface-high);color:var(--ink)}
+#view-integrations .ig-mark svg {width:26px;height:26px}
+#view-integrations .ig-instagram {background:#fff0f3;color:#bc315a}
+#view-integrations .ig-facebook {background:#eef5ff;color:#1768de}
+#view-integrations .ig-shopify {background:#ebf6e5;color:#427628}
+#view-integrations .ig-firebase {background:#fff6d8;color:#a25b0a}
+[data-theme=dark] #view-integrations .ig-mark {filter:brightness(.86)}
+#view-integrations .ig-state {display:flex;gap:8px;align-items:center;color:var(--dim);font-size:13px;font-weight:500}
+#view-integrations .ig-state:before {content:"";border:1.5px solid currentColor;border-radius:50%;width:7px;height:7px;box-sizing:border-box}
+#view-integrations .ig-state.is-on {color:var(--accent)}
+#view-integrations .ig-state.is-on:before {background:currentColor}
+#view-integrations .ig-actions,#view-integrations dialog footer {display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+#view-integrations .btn {padding:8px 14px;min-height:38px;font:560 13px/1.4 var(--app-font);border-radius:8px;letter-spacing:0;white-space:normal}
+#view-integrations .btn.ghost {border-color:var(--line);background:var(--surface)}
+#view-integrations .btn.ghost:hover {background:var(--surface-high)}
+#view-integrations .btn.ig-remove,#view-integrations .btn.ig-back {border-color:transparent;background:none;color:var(--muted);padding-inline:6px}
+#view-integrations .ig-danger,#view-integrations .btn.ig-remove:hover {color:var(--error)}
+#view-integrations .btn.ig-back,#view-integrations a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#view-integrations .ig-feedback {margin-top:17px;color:var(--accent);font-size:14px;line-height:1.5}
+#view-integrations .ig-feedback.ig-danger {color:var(--error)}
+#view-integrations .ig-feedback:empty,#view-integrations [role=alert]:empty {display:none}
+#view-integrations .ig-more {padding:0 22px}
+#view-integrations summary {font:550 14px/1.45 var(--app-font);color:var(--accent);cursor:pointer;padding:14px 0}
+#view-integrations .ig-more[open] {padding-bottom:16px}
+#view-integrations dialog {width:min(466px,calc(100% - 28px));max-width:100%;max-height:90dvh;border-radius:16px;box-shadow:0 15px 55px #06140b24;padding:0;background:var(--surface);margin:auto;inset:0;border:1px solid var(--line);color:var(--ink);overscroll-behavior:contain}
+#view-integrations dialog::backdrop {background:#071c1566}
+#view-integrations dialog form {padding:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:15px;overflow-wrap:anywhere}
+#view-integrations dialog h2 {font-size:21px;margin:0}
+#view-integrations dialog p,#view-integrations dialog ol {font:400 14px/1.5 var(--app-font);margin:0;color:var(--muted)}
+#view-integrations dialog p.ig-fine {font-size:13px}
+#view-integrations dialog p.ig-danger {color:var(--error)}
+#view-integrations dialog ol {padding-left:19px}
+#view-integrations dialog li {margin-bottom:6px}
+#view-integrations dialog code {white-space:normal;font-size:12px;color:var(--ink)}
+#view-integrations .ig-field {display:grid;gap:7px;font-size:14px;font-weight:560}
+#view-integrations .ig-field input {width:100%;min-width:0;border:1px solid var(--field-edge);border-radius:8px;padding:11px;font-size:16px;color:var(--ink);background:var(--surface)}
+#view-integrations .ig-how {border-block:1px solid var(--line-quiet)}
+#view-integrations .ig-how[open] {padding-bottom:10px}
+#view-integrations .ig-choice {display:grid;grid-template-columns:42px 1fr 21px;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+#view-integrations .ig-choice:has(:checked) {border-color:var(--accent);background:var(--accent-bg)}
+#view-integrations .ig-choice small {display:block;color:var(--muted);font-size:13px;margin-top:4px}
+#view-integrations .ig-choice input {width:19px;height:19px;accent-color:var(--accent)}
+#view-integrations dialog footer {margin-top:4px}
+@media(min-width:901px) and (max-width:1300px){
+  #app-header:has([data-view=integrations]:not([hidden])) {padding-inline:18px;column-gap:10px}
+  #app-header:has([data-view=integrations]:not([hidden])) .nav-item {padding-inline:6px;font-size:13px}
+}
+@media(min-width:901px) and (max-width:1160px){
+  #app-header:has([data-view=integrations]:not([hidden])) #workspace-summary [data-shop-name],#app-header:has([data-view=integrations]:not([hidden])) #catalog-status {display:none}
+  #app-header:has([data-view=integrations]:not([hidden])) #account-menu {grid-column:1/-1}
+}
+@media(min-width:901px) and (max-width:1000px){
+  #app-header:has([data-view=integrations]:not([hidden])) #account-badge {display:none}
+  #app-header:has([data-view=integrations]:not([hidden])) .nav-item {padding-inline:4px;font-size:12.5px}
+}
+@media(max-width:900px){
+  #view-integrations .btn {min-height:44px}
+  #view-integrations .ig-row {grid-template-columns:42px minmax(0,1fr) auto;gap:10px 14px;padding:16px}
+  #view-integrations .ig-actions {grid-column:2/-1;justify-content:flex-start}
+  #view-integrations .ig-actions:empty {display:none}
+}
+@media(max-width:600px){
+  #view-integrations .ig-row {grid-template-columns:42px minmax(0,1fr);gap:7px 12px}
+  #view-integrations .ig-state {grid-column:2}
+  #view-integrations .ig-actions {grid-column:1/-1;margin-top:7px}
+  #view-integrations .ig-actions .btn {flex:1 1 auto}
+  #view-integrations dialog form {padding:18px}
+  #view-integrations .ig-more {padding-inline:16px}
+  #view-integrations .ig-body {margin-top:22px;gap:24px}
+  #workspace-content #view-integrations .view-head {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  #workspace-content #view-integrations .view-head>div {display:contents}
+  #workspace-content #view-integrations .view-head h1 {align-self:center}
+  #workspace-content #view-integrations .view-head p {grid-column:1/-1;grid-row:2;margin:0}
+}

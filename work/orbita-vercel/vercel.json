@@ -1,0 +1,31 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "regions": ["iad1"],
+  "functions": { "api/orbita.mjs": { "maxDuration": 240 } },
+  "rewrites": [
+    { "source": "/api/integrations", "destination": "/api/orbita?route=integrations" },
+    { "source": "/api/sales", "destination": "/api/orbita?route=sales" },
+    { "source": "/api/art-direction", "destination": "/api/orbita?route=art-direction" },
+    { "source": "/api/image-review", "destination": "/api/orbita?route=image-review" },
+    { "source": "/api/account", "destination": "/api/orbita?route=account" },
+    { "source": "/api/account/register", "destination": "/api/orbita?route=register" },
+    { "source": "/api/account/login", "destination": "/api/orbita?route=login" },
+    { "source": "/api/account/logout", "destination": "/api/orbita?route=logout" },
+    { "source": "/api/status", "destination": "/api/orbita?route=status" },
+    { "source": "/api/chat", "destination": "/api/orbita?route=chat" },
+    { "source": "/api/compose", "destination": "/api/orbita?route=compose" },
+    { "source": "/api/design", "destination": "/api/orbita?route=design" },
+    { "source": "/api/research", "destination": "/api/orbita?route=research" },
+    { "source": "/api/specialist", "destination": "/api/orbita?route=specialist" },
+    { "source": "/api/image", "destination": "/api/orbita?route=image" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(self), geolocation=()" }
+    ]}
+  ]
+}

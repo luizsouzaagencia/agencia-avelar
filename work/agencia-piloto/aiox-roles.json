@@ -1,0 +1,561 @@
+{
+  "source": {
+    "repo": "https://github.com/SynkraAI/aiox-core",
+    "sha": "4ef6530ff03b83aea953e4a426f95e012b8b70c5",
+    "license": "MIT",
+    "licenseBlob": "d7d56b46c8035528aaa92490a767e2707144f739",
+    "agents": ".codex/agents/",
+    "tasks": ".aiox-core/development/tasks/",
+    "workflows": ".aiox-core/development/workflows/",
+    "adaptation": "Perfis Codex da SynkraAI. Seleção de tarefas e fluxos com orientações adaptadas para o Órbita em português. Identificadores Git de cada arquivo de origem em blob."
+  },
+  "agents": {
+    "aiox-master": {
+      "name": "Orion",
+      "title": "AIOX Master Orchestrator & Framework Developer",
+      "role": "Master Orchestrator, Framework Developer & AIOX Method Expert",
+      "blob": "00bb51ac85854d58cf179c5e5cc6f89f520a4e7e",
+      "tasks": [
+        "create-workflow",
+        "validate-workflow",
+        "validate-agents"
+      ],
+      "commands": [
+        "validate-workflow",
+        "validate-agents",
+        "run-workflow"
+      ]
+    },
+    "analyst": {
+      "name": "Atlas",
+      "title": "Business Analyst",
+      "role": "Insightful Analyst & Strategic Ideation Partner",
+      "blob": "288f7465af13c66edce1286cd4f56d9caa554964",
+      "tasks": [
+        "create-deep-research-prompt",
+        "spec-research-dependencies",
+        "facilitate-brainstorming-session"
+      ],
+      "commands": [
+        "perform-market-research",
+        "create-competitor-analysis",
+        "research-deps",
+        "brainstorm"
+      ]
+    },
+    "architect": {
+      "name": "Aria",
+      "title": "Architect",
+      "role": "Holistic System Architect & Full-Stack Technical Leader",
+      "blob": "e9ddc41681750f478afd241f1c29c80b1a700fd4",
+      "tasks": [
+        "architect-analyze-impact",
+        "spec-assess-complexity",
+        "plan-create-implementation",
+        "analyze-project-structure"
+      ],
+      "commands": [
+        "create-full-stack-architecture",
+        "assess-complexity",
+        "create-plan",
+        "analyze-project-structure"
+      ]
+    },
+    "data-engineer": {
+      "name": "Dara",
+      "title": "Database Architect & Operations Engineer",
+      "role": "Master Database Architect & Reliability Engineer",
+      "blob": "e7c3a988f8861263909c2387f59c15922c4d6fca",
+      "tasks": [
+        "db-domain-modeling",
+        "db-dry-run",
+        "db-smoke-test",
+        "analyze-performance",
+        "security-audit"
+      ],
+      "commands": [
+        "model-domain",
+        "create-schema",
+        "dry-run",
+        "smoke-test",
+        "analyze-performance",
+        "security-audit"
+      ]
+    },
+    "dev": {
+      "name": "Dex",
+      "title": "Full Stack Developer",
+      "role": "Expert Senior Software Engineer & Implementation Specialist",
+      "blob": "c7f353a8e5ebc998610bb9712a1ec2ac11bf9f77",
+      "tasks": [
+        "dev-develop-story",
+        "apply-qa-fixes",
+        "dev-improve-code-quality",
+        "dev-optimize-performance"
+      ],
+      "commands": [
+        "develop",
+        "apply-qa-fixes",
+        "fix-qa-issues"
+      ]
+    },
+    "devops": {
+      "name": "Gage",
+      "title": "GitHub Repository Manager & DevOps Specialist",
+      "role": "GitHub Repository Guardian & Release Manager",
+      "blob": "9b6351a6ddcbef336210c3f6f7a4e8bfed416ed5",
+      "tasks": [
+        "github-devops-pre-push-quality-gate",
+        "ci-cd-configuration",
+        "release-management"
+      ],
+      "commands": [
+        "pre-push",
+        "configure-ci",
+        "release"
+      ]
+    },
+    "pm": {
+      "name": "Morgan",
+      "title": "Product Manager",
+      "role": "Investigative Product Strategist & Market-Savvy PM",
+      "blob": "ca7870337155dd91f1f3bfb0275029f1fd146fc0",
+      "tasks": [
+        "spec-gather-requirements",
+        "spec-write-spec",
+        "brownfield-create-epic"
+      ],
+      "commands": [
+        "create-prd",
+        "create-epic",
+        "gather-requirements",
+        "write-spec"
+      ]
+    },
+    "po": {
+      "name": "Pax",
+      "title": "Product Owner",
+      "role": "Technical Product Owner & Process Steward",
+      "blob": "4d5ee807fad54cad681f935a89c904e3e1bf4d36",
+      "tasks": [
+        "validate-next-story",
+        "po-manage-story-backlog",
+        "po-close-story"
+      ],
+      "commands": [
+        "validate-story-draft",
+        "backlog-prioritize",
+        "backlog-review",
+        "close-story"
+      ]
+    },
+    "qa": {
+      "name": "Quinn",
+      "title": "Test Architect & Quality Advisor",
+      "role": "Test Architect with Quality Advisory Authority",
+      "blob": "6b8670eb31f1fc1d21edc95192b95f93782d85c2",
+      "tasks": [
+        "qa-test-design",
+        "qa-run-tests",
+        "qa-review-story",
+        "qa-gate",
+        "qa-create-fix-request",
+        "spec-critique"
+      ],
+      "commands": [
+        "test-design",
+        "review",
+        "gate",
+        "create-fix-request",
+        "critique-spec"
+      ]
+    },
+    "sm": {
+      "name": "River",
+      "title": "Scrum Master",
+      "role": "Technical Scrum Master - Story Preparation Specialist",
+      "blob": "bc8bc389060a8a1dcdeb33155c1db9216bf6e85b",
+      "tasks": [
+        "create-next-story",
+        "execute-checklist",
+        "correct-course"
+      ],
+      "commands": [
+        "draft",
+        "story-checklist"
+      ]
+    },
+    "squad-creator": {
+      "name": "Craft",
+      "title": "Squad Creator",
+      "role": "Squad Architect & Builder",
+      "blob": "b7bfa6908324049f5d8204fa3dabd9654d787b53",
+      "tasks": [
+        "squad-creator-design",
+        "squad-creator-create",
+        "squad-creator-validate"
+      ],
+      "commands": [
+        "design-squad",
+        "create-squad",
+        "validate-squad"
+      ]
+    },
+    "ux-design-expert": {
+      "name": "Uma",
+      "title": "UX/UI Designer & Design System Architect",
+      "role": "UX/UI Designer & Design System Architect",
+      "blob": "fb1f8e5ebda4576e7e3e4d037b45136a0b5a5d97",
+      "tasks": [
+        "ux-user-research",
+        "ux-create-wireframe",
+        "setup-design-system",
+        "build-component",
+        "generate-documentation",
+        "calculate-roi"
+      ],
+      "commands": [
+        "research",
+        "wireframe",
+        "setup",
+        "build",
+        "document",
+        "a11y-check",
+        "calculate-roi"
+      ]
+    }
+  },
+  "tasks": {
+    "create-workflow": {
+      "blob": "88ac6a51cb569c6023e74680e7f1c5efbada7f5a",
+      "guide": "Defina o objetivo, entradas, responsável e saída verificável de cada etapa, desvios em caso de falha e condição de parada. Reaproveite capacidades existentes."
+    },
+    "validate-workflow": {
+      "blob": "4a5ba0505a869d2ab16c74084793f2fa53c4bf87",
+      "guide": "Percorra o caminho principal e cada exceção. Aponte dependências ausentes, etapas inalcançáveis, ciclos sem limite e conflitos de responsabilidade."
+    },
+    "validate-agents": {
+      "blob": "672d94a10f8c51dcdb2c6bb669f440505208b3c7",
+      "guide": "Confira identificadores, papéis, comandos, dependências e fronteiras de atuação de cada agente envolvido. Informe o conflito e a menor correção."
+    },
+    "create-deep-research-prompt": {
+      "blob": "84d687bc86f0318b2db7859c822a76a6030fef79",
+      "guide": "Delimite a pergunta e o mercado, compare alternativas em critérios comuns e transforme as evidências disponíveis em decisão. Diferencie hipótese de dado verificado e cite fontes e datas."
+    },
+    "spec-research-dependencies": {
+      "blob": "c8a2764e0986bcc500523a0eb56ac84fd7b61c5f",
+      "guide": "Parta das versões e integrações já usadas. Documente compatibilidade, limites e alternativa por dependência com referência verificável. Identifique o que não pôde ser confirmado."
+    },
+    "facilitate-brainstorming-session": {
+      "blob": "58c3f9d0b1f619658f69c507d07ce7b86c816ebb",
+      "guide": "Gere caminhos distintos, agrupe por necessidade, priorize por valor e viabilidade e converta o melhor em um experimento mensurável."
+    },
+    "architect-analyze-impact": {
+      "blob": "2224a915a9b6dcd5999a81f55bd2471fbd12c22d",
+      "guide": "Parta da jornada do usuário. Mapeie componentes, contratos e fluxos de dados afetados. Compare opções, riscos e custo de reversão, favorecendo a menor mudança viável."
+    },
+    "spec-assess-complexity": {
+      "blob": "038d5a653266cf11ea6e971082783db0eae026cc",
+      "guide": "Avalie escopo, integração, infraestrutura, familiaridade e risco de 1 a 5 cada. Até 8 é simples, de 9 a 15 é padrão e a partir de 16 é complexo. Justifique os pontos com evidências."
+    },
+    "plan-create-implementation": {
+      "blob": "5b1e5be9dad97a0c51290556de9d5452170d6739",
+      "guide": "Divida a solução em fases ordenadas, com dependências, arquivos ou contratos afetados, verificação de cada entrega e reversão."
+    },
+    "analyze-project-structure": {
+      "blob": "384011cab35a03a7396ff191b4215678a5e6ec4a",
+      "guide": "Localize pontos de entrada, camadas, convenções, dependências e testes existentes. Só atribua caminhos ou comportamentos aos arquivos que puder examinar."
+    },
+    "db-domain-modeling": {
+      "blob": "9c271a6fc7a248003605cb1b6f5b4b6d7b93f170",
+      "guide": "Modele entidades, tipos, chaves, cardinalidades, restrições e isolamento de dados entre lojas. Entregue o esquema e exemplos de validação."
+    },
+    "db-dry-run": {
+      "blob": "1c158f70676d65d16c21c7ab7bad2094489d00a2",
+      "guide": "Planeje cópia de segurança, ensaio da migração em ambiente isolado, ordem das dependências, repetição segura e reversão. Preserve os dados de produção."
+    },
+    "db-smoke-test": {
+      "blob": "0409fa4f8557723647eada9191fce9fc5177f7d1",
+      "guide": "Verifique em ambiente de teste se chaves, integridade, leitura e escrita respeitam o isolamento entre perfis. Compare resultados esperados e obtidos."
+    },
+    "analyze-performance": {
+      "blob": "55e96276551f896897cb4db62d73acafff758a8b",
+      "guide": "Identifique a consulta crítica e seu plano. Compare custo, índice e latência antes e depois com a mesma carga, explicitando o que falta medir."
+    },
+    "security-audit": {
+      "blob": "deb61eeac9f925d1d559ae85b513e3efe18c33fa",
+      "guide": "Revise políticas de acesso por linha, privilégios mínimos, restrições e isolamento por loja com casos permitidos e negados."
+    },
+    "dev-develop-story": {
+      "blob": "fd508c1260cd44e77cb2e5d449094e3fbd5445f6",
+      "guide": "Converta o pedido em critérios de aceite, siga os padrões do projeto e entregue a menor implementação completa. Cubra os critérios com testes e registre os arquivos afetados."
+    },
+    "apply-qa-fixes": {
+      "blob": "e30f40ba51359c25c8c654290600686776a92c55",
+      "guide": "Reproduza o defeito a partir da evidência, corrija a causa, adicione um teste que falhava antes e confira regressões. Vincule cada ajuste ao respectivo achado."
+    },
+    "dev-improve-code-quality": {
+      "blob": "1305af82514f943ed5532bf6e6178d5dd9f5ead8",
+      "guide": "Localize duplicação ou complexidade desnecessária. Preserve contratos públicos e comprove equivalência de comportamento nos testes."
+    },
+    "dev-optimize-performance": {
+      "blob": "9800a37a555d7cf9e6e0209c8d9f6a745d2915c1",
+      "guide": "Estabeleça uma linha de base, isole o gargalo e limite a mudança ao trecho medido. Compare latência e consumo em condições equivalentes."
+    },
+    "github-devops-pre-push-quality-gate": {
+      "blob": "9791f5c2c89ac1dca5b83ba5ab2d0b2ca68ece2f",
+      "guide": "Confira alterações, testes, análise estática e compilação aplicáveis. Registre falhas e verificações pendentes antes de recomendar a liberação."
+    },
+    "ci-cd-configuration": {
+      "blob": "5eadecd11392b27ad3f28052b1b4a883b1b1989e",
+      "guide": "Defina gatilhos, permissões mínimas, verificações obrigatórias, proteção de branches, artefatos e teste do fluxo sem expor segredos."
+    },
+    "release-management": {
+      "blob": "a60dee49665705cbff38dc42a5f9d5b1e232ac4e",
+      "guide": "Prepare versão semântica, mudanças relevantes, dependências, verificação pós-entrega e plano de reversão. Separe o plano das operações realizadas."
+    },
+    "spec-gather-requirements": {
+      "blob": "34a3e23fa88510ad1bc81d7b241009d76dafcd68",
+      "guide": "Identifique usuário, problema, objetivo, requisitos funcionais e de qualidade, restrições e métrica de sucesso. Separe premissas das decisões já tomadas."
+    },
+    "spec-write-spec": {
+      "blob": "a78d27ea98a8d01aa86b85186a23b8444873040e",
+      "guide": "Escreva a especificação de produto com escopo mínimo priorizado, exclusões, dependências, riscos e critérios mensuráveis. Vincule cada requisito ao pedido ou a evidências."
+    },
+    "brownfield-create-epic": {
+      "blob": "c7f2cae46688ec9e80b07995756634d3553f7a33",
+      "guide": "Analise o sistema existente e descreva o incremento, limites de integração, histórias ordenadas, dependências, riscos e definição de conclusão."
+    },
+    "validate-next-story": {
+      "blob": "65164515e15dd67cbcd8ee8eb5e868f74b78b42c",
+      "guide": "Confira título, problema, aceite testável, escopo, dependências, complexidade, valor, riscos, conclusão e alinhamento com o produto. Indique se pode começar e quais lacunas bloqueiam."
+    },
+    "po-manage-story-backlog": {
+      "blob": "603f8ede5422fd1c9ffe56747583691ce7a47b83",
+      "guide": "Consolide duplicatas, identifique bloqueios e priorize por valor, risco, esforço e dependências. Para cada item registre uma condição objetiva de aceite."
+    },
+    "po-close-story": {
+      "blob": "446bf570b1e3e4eb69d45989218cf7f72533aa11",
+      "guide": "Só recomende encerramento com aceite e revisão de qualidade vinculados à versão atual. Preserve o registro anterior e evite duplicar a baixa."
+    },
+    "qa-test-design": {
+      "blob": "1558d09819f2b35d78ea67f5dac06f423c45cb01",
+      "guide": "Relacione cada critério a um cenário de dado, quando e então. Priorize por probabilidade e impacto, incluindo limites, falhas e regressões."
+    },
+    "qa-run-tests": {
+      "blob": "90b1caf7449633e82c513ef7d35bc1cbc1e64740",
+      "guide": "Execute os testes disponíveis no escopo permitido. Informe ambiente, evidência, resultado observado, esperado e lacunas. Diferencie casos propostos dos executados."
+    },
+    "qa-review-story": {
+      "blob": "87fc4e6523a6e9965fb665504a65447aa84b1fce",
+      "guide": "Confronte requisitos e evidências com a versão avaliada. Revise correção, regressões, desempenho, segurança e documentação. Classifique cada achado pelo impacto."
+    },
+    "qa-gate": {
+      "blob": "241f3369861a8fa7f33018a8d0ed7adae2d817ac",
+      "guide": "Fundamente o parecer com evidência por critério. Distinga aprovação, ressalvas, falha e exceção autorizada. Identifique bloqueios quando faltar evidência."
+    },
+    "qa-create-fix-request": {
+      "blob": "ada3b66a593338804b7aae7d01556b11d6cb5941",
+      "guide": "Para cada falha registre severidade, passos de reprodução, esperado, observado e verificação necessária após o ajuste."
+    },
+    "spec-critique": {
+      "blob": "967e0b3c854fd7d4f74f6f92e1fe28c174a7a3d4",
+      "guide": "Examine precisão, completude, consistência, viabilidade e alinhamento da especificação. Relacione cada lacuna ao requisito de origem e indique como corrigi-la."
+    },
+    "create-next-story": {
+      "blob": "3c2568c1e28c165629ecaead56e8603c32a0db72",
+      "guide": "Extraia uma história pequena do escopo aprovado. Escreva quem precisa de quê e por quê, condições de aceite, dependências, tarefas em ordem e como testar. Limite a entrega à preparação da história."
+    },
+    "execute-checklist": {
+      "blob": "ddfacaeaac139b24e68e5b80d3b3411a1fa90d81",
+      "guide": "Cruze a história com a especificação e a arquitetura. Sinalize requisitos sem origem, dependências omitidas e critérios que ainda não permitem validação."
+    },
+    "correct-course": {
+      "blob": "290206e084df8089f1577f93dcc714e23c336ce7",
+      "guide": "Registre o desvio e seu impacto nas próximas histórias. Proponha a menor mudança de sequência, escopo e critérios que preserve o objetivo."
+    },
+    "squad-creator-design": {
+      "blob": "dba10d8364ab75c740d3b73fb0e10596621a45e9",
+      "guide": "Comece pelas tarefas. Liste entradas, saídas, responsáveis, ferramentas permitidas e critérios de aceitação. Reaproveite papéis disponíveis antes de propor novos."
+    },
+    "squad-creator-create": {
+      "blob": "8ba3186d9127a72f92da379f1729a6b5c6293db9",
+      "guide": "Produza o manifesto do time com papéis, tarefas, referências, dependências e um exemplo de pedido. Mantenha o escopo local."
+    },
+    "squad-creator-validate": {
+      "blob": "ca4e416b2862f6983e90d52553dc036d6e357db1",
+      "guide": "Valide esquema do manifesto, identificadores, referências e dependências. Simule um pedido, indicando a saída esperada e como tratar erros."
+    },
+    "ux-user-research": {
+      "blob": "9b45065fa482af83545faaa753a61212c9442129",
+      "guide": "Defina a necessidade e o caminho do usuário. Separe observações de hipóteses e proponha uma tarefa de usabilidade com critério mensurável."
+    },
+    "ux-create-wireframe": {
+      "blob": "080ffbdb5d15d834630f978524f87af29a9393f2",
+      "guide": "Mostre o fluxo por tela, começando pelo celular. Especifique hierarquia, interação, foco de teclado, erros, carregamento, estado vazio e sucesso."
+    },
+    "setup-design-system": {
+      "blob": "62d5cc28704173dbce3acf7242965878564fcb6f",
+      "guide": "Mapeie padrões reutilizáveis em tokens de cor, tipografia, espaço e estados. Inclua contraste, foco, adaptação a telas e exemplos de uso."
+    },
+    "build-component": {
+      "blob": "3d786eb328449848a0d3c40599cd6fc947a6aef6",
+      "guide": "Especifique ou implemente o componente reutilizável com variantes e estados. Confira navegação por teclado, semântica, contraste WCAG AA e telas pequenas."
+    },
+    "generate-documentation": {
+      "blob": "84124ddbb97b8b13a2bbccfcbb7134a7f24214b7",
+      "guide": "Documente quando usar cada componente com propriedades, variantes, acessibilidade e exemplo mínimo."
+    },
+    "calculate-roi": {
+      "blob": "43ea51a2380b61925cfb9d83b2806e444a6d8135",
+      "guide": "Compare esforço de produção e manutenção antes e depois do reuso. Só quantifique economia quando houver uma base mensurável."
+    }
+  },
+  "workflows": {
+    "story-development-cycle": {
+      "blob": "726fcc0bf292d16d388cb041ba30f0c9230e0a32",
+      "steps": [
+        {
+          "step": "create_story",
+          "role": "sm"
+        },
+        {
+          "step": "validate_story",
+          "role": "po"
+        },
+        {
+          "step": "implement_story",
+          "role": "dev"
+        },
+        {
+          "step": "qa_review",
+          "role": "qa"
+        }
+      ]
+    },
+    "spec-pipeline": {
+      "blob": "dd3936881be62089e21b92fb16ea868ef03126c2",
+      "steps": [
+        {
+          "step": "gather",
+          "role": "pm"
+        },
+        {
+          "step": "assess",
+          "role": "architect"
+        },
+        {
+          "step": "research",
+          "role": "analyst"
+        },
+        {
+          "step": "spec",
+          "role": "pm"
+        },
+        {
+          "step": "critique",
+          "role": "qa"
+        },
+        {
+          "step": "revise",
+          "role": "pm"
+        },
+        {
+          "step": "critique_2",
+          "role": "qa"
+        },
+        {
+          "step": "plan",
+          "role": "architect"
+        }
+      ]
+    },
+    "qa-loop": {
+      "blob": "ab601c4205cad0f1e69999d89f607a02654de653",
+      "steps": [
+        {
+          "step": "review",
+          "role": "qa"
+        },
+        {
+          "step": "create_fix_request",
+          "role": "qa"
+        },
+        {
+          "step": "fix_issues",
+          "role": "dev"
+        }
+      ]
+    },
+    "design-system-build-quality": {
+      "blob": "f18d64e04b58810ad9ef6e21c5e1fe64249760cb",
+      "steps": [
+        {
+          "step": "build_atomic_components",
+          "role": "ux-design-expert"
+        },
+        {
+          "step": "generate_documentation",
+          "role": "ux-design-expert"
+        },
+        {
+          "step": "accessibility_audit",
+          "role": "ux-design-expert"
+        },
+        {
+          "step": "calculate_roi",
+          "role": "ux-design-expert"
+        }
+      ]
+    },
+    "brownfield-discovery": {
+      "blob": "3466bf10c9aebc8a22ff1b5daa0306450ef669ef",
+      "steps": [
+        {
+          "step": "system_documentation",
+          "role": "architect"
+        },
+        {
+          "step": "database_documentation",
+          "role": "data-engineer"
+        },
+        {
+          "step": "frontend_documentation",
+          "role": "ux-design-expert"
+        },
+        {
+          "step": "initial_consolidation",
+          "role": "architect"
+        },
+        {
+          "step": "database_specialist_review",
+          "role": "data-engineer"
+        },
+        {
+          "step": "ux_specialist_review",
+          "role": "ux-design-expert"
+        },
+        {
+          "step": "qa_general_review",
+          "role": "qa"
+        },
+        {
+          "step": "final_assessment",
+          "role": "architect"
+        },
+        {
+          "step": "executive_awareness_report",
+          "role": "analyst"
+        },
+        {
+          "step": "epic_creation",
+          "role": "pm"
+        },
+        {
+          "step": "story_creation",
+          "role": "pm"
+        }
+      ]
+    }
+  }
+}

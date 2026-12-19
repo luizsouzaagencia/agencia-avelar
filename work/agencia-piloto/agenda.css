@@ -1,0 +1,109 @@
+/* Agenda lives in the same dialog as the rest of the Codex desk. */
+#mesa-codex .ag-main {
+  color:var(--ink);font:400 14px/1.5 var(--app-font);overflow-wrap:anywhere;
+}
+#mesa-codex .ag-main[aria-busy=true] {opacity:.66}
+#mesa-codex .ag-main p {font-size:13px;line-height:1.55;color:var(--muted);margin:0}
+#mesa-codex .ag-main small {color:var(--dim);font-size:12px}
+#mesa-codex .ag-main strong {color:var(--ink);display:block;font-size:14px;line-height:1.45;font-weight:560}
+#mesa-codex .ag-main h3 {font:600 15px/1.4 var(--app-font);letter-spacing:-.015em;margin:25px 0 6px}
+#mesa-codex .ag-main h3 span {color:var(--dim);font-size:13px;font-weight:450;margin-inline-start:4px}
+#mesa-codex .ag-main .ag-light {
+  font-size:13px;min-height:36px;padding:6px 10px;color:var(--accent);background:transparent;
+  border-radius:8px;font-weight:540;border:none;
+}
+#mesa-codex .ag-main .ag-light:enabled:hover {background:var(--surface-high)}
+#mesa-codex .ag-main button:disabled {opacity:.5;cursor:default}
+#mesa-codex .ag-main .ag-note {
+  background:var(--surface-high);color:var(--muted);font-size:13px;line-height:1.55;
+  padding:12px 14px;border-radius:10px;margin:18px 0;
+}
+#mesa-codex .ag-main .ag-note[role=status],#mesa-codex .ag-main .ag-state[data-state=published] {color:var(--accent)}
+#mesa-codex .ag-main :is(.ag-warn,.ag-state[data-state="failed"],.ag-state[data-state="missed"],.ag-state[data-state="review"]) {color:var(--error)}
+#mesa-codex .ag-tools,#mesa-codex .ag-confirm {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mesa-codex .ag-row {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:8px 14px;padding:14px 0;border-top:1px solid var(--line-quiet);
+}
+#mesa-codex .ag-row strong {margin-top:2px}
+#mesa-codex .ag-side {display:grid;justify-items:end;gap:3px}
+#mesa-codex .ag-side .ag-light {min-height:32px;margin-right:-8px}
+#mesa-codex .ag-confirm {grid-column:1/-1;justify-content:flex-end}
+#mesa-codex .ag-main :is(input,textarea,select) {
+  font:400 14px/1.5 var(--app-font);background:var(--surface);color:var(--ink);border:1px solid var(--field-edge);
+  border-radius:8px;min-width:0;max-width:100%;padding:8px 11px;
+}
+#mesa-codex .ag-main :is(input,textarea,select):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#mesa-codex .ag-main input[type=date],#mesa-codex .ag-main input[type=time] {width:max-content;min-height:39px}
+#mesa-codex .ag-main input[type=url],#mesa-codex .ag-main textarea {width:100%}
+#mesa-codex .ag-main textarea {min-height:86px;resize:vertical;overflow:auto}
+#mesa-codex .ag-main form,#mesa-codex .ag-main label {display:grid;gap:8px;min-width:0;align-items:start}
+#mesa-codex .ag-main form {grid-template-columns:minmax(0,1fr);gap:16px}
+#mesa-codex .ag-main label,#mesa-codex .ag-main legend {
+  color:var(--ink);font-size:13px;font-weight:540;line-height:1.45;
+}
+#mesa-codex .ag-main .ag-check {
+  display:flex;align-items:flex-start;gap:9px;font-weight:430;
+  font-size:13px;line-height:1.5;cursor:pointer;
+}
+#mesa-codex .ag-main .ag-check:has(:disabled) {cursor:default;color:var(--dim)}
+#mesa-codex .ag-main .ag-check input[type=checkbox] {
+  appearance:auto;width:17px;height:17px;min-height:17px;margin:1px 0 0;padding:0;flex:none;accent-color:var(--accent);
+}
+#mesa-codex .ag-pager {padding:17px 0 10px}
+#mesa-codex .ag-pager label {display:flex;align-items:center;white-space:nowrap}
+#mesa-codex .ag-pager select {font-size:13px;padding:6px 8px;width:auto}
+#mesa-codex .ag-post {border-top:1px solid var(--line-quiet);background:none;border-radius:0}
+#mesa-codex .ag-post:last-child {border-bottom:1px solid var(--line-quiet)}
+#mesa-codex .ag-post summary {
+  display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:center;
+  cursor:pointer;list-style:none;min-height:54px;padding:14px 5px 14px 0;
+}
+#mesa-codex .ag-post summary::-webkit-details-marker {display:none}
+#mesa-codex .ag-post summary::after {
+  content:'';width:7px;height:7px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);
+  transform:translateY(-2px) rotate(45deg);
+}
+#mesa-codex .ag-post[open] summary::after {transform:translateY(2px) rotate(225deg)}
+#mesa-codex .ag-post summary:hover strong,#mesa-codex .ag-post[open] summary strong {color:var(--accent)}
+#mesa-codex .ag-main time {font-size:13px;color:var(--dim);font-weight:450;font-variant-numeric:tabular-nums}
+#mesa-codex .ag-post form {padding:4px 2px 18px}
+#mesa-codex .ag-post [role=status] {font-size:13px;color:var(--muted)}
+#mesa-codex .ag-setup fieldset {display:flex;gap:8px 20px;flex-wrap:wrap;border:0;min-width:0;padding:0;margin:0}
+#mesa-codex .ag-setup fieldset legend {padding:0;margin:0 0 14px}
+#mesa-codex .ag-config {display:grid;grid-template-columns:auto 1fr;gap:16px 38px}
+#mesa-codex .ag-setup h3 {margin:2px 0 -8px;border-top:1px solid var(--line-quiet);padding-top:17px}
+#mesa-codex .ag-setup .ag-hint {margin-bottom:-6px}
+#mesa-codex .ag-photo>span {display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+#mesa-codex .ag-photo time {flex:none}
+#mesa-codex .ag-review {padding:14px 16px;background:var(--surface-high);border-radius:11px}
+#mesa-codex .ag-review .ag-check {margin-top:10px}
+#mesa-codex .ag-review p:not(:empty) {margin-top:5px}
+@media(max-width:640px) {
+  #mesa-codex .ag-config {grid-template-columns:minmax(0,1fr)}
+  #mesa-codex .ag-setup fieldset legend {margin-bottom:7px}
+  #mesa-codex .ag-main :is(input,textarea,select) {font-size:16px}
+  #mesa-codex .ag-main button {min-height:42px}
+  #mesa-codex .ag-main .ag-tools {gap:6px}
+  #mesa-codex .ag-main .ag-light {padding-inline:5px}
+  #mesa-codex .ag-row {gap:8px}
+}
+
+#mesa-codex .ag-routine {display:grid;gap:5px;background:var(--surface-high);border:1px solid var(--line-quiet);border-radius:12px;padding:16px;margin:18px 0}
+#mesa-codex .ag-routine .ag-tools:last-of-type {margin-top:9px}
+#mesa-codex .ag-routine [data-status] {font-size:13px;font-weight:580;color:var(--accent)}
+#mesa-codex .ag-routine [data-status=paused] {color:var(--muted)}
+#mesa-codex .ag-caption summary {font:560 14px/1.45 var(--app-font);cursor:pointer;margin-top:3px;color:var(--ink)}
+#mesa-codex .ag-caption p {white-space:pre-wrap;padding:9px 0}
+#mesa-codex .ag-main .ag-tools h3 {border:0;padding:0;margin:0}
+#mesa-codex .ag-dest {display:block}
+#mesa-codex .ag-frequency select {width:100%}
+#mesa-codex .ag-frequency p {padding-top:6px}
+#mesa-codex .ag-photos {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#mesa-codex .ag-photo a {color:var(--accent)}
+#mesa-codex .ag-progress:empty {display:none}
+#mesa-codex .ag-main .ag-progress {color:var(--accent)}
+#mesa-codex .ag-row {min-width:0}
+#mesa-codex .ag-row .ag-side {max-width:130px}
+#mesa-codex .ag-main .ag-check small {font-variant-numeric:tabular-nums}
+#mesa-codex .ag-main [hidden] {display:none!important}

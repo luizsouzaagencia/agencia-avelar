@@ -1,0 +1,284 @@
+/* Órbita · shared workspace. The chat and its dialogs have their own styles. */
+:root {
+  --orbita-header:64px;
+  --app-font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --page:#f7f9f8;--surface:#fff;--surface-high:#f0f4f1;
+  --ink:#192820;--muted:#4d6056;--dim:#617068;
+  --line-quiet:#e6ebe7;--line:#dbe3dd;--field-edge:#acbcb2;
+  --accent:#105f47;--accent-strong:#0c503b;--accent-bg:#e6f3ec;--on-accent:#fff;
+  --signature:var(--accent);--orbit-line:#bdd1c6;
+  --shadow:0 1px 2px #18281f05;
+  --round:14px;
+  --gutter:clamp(22px,4vw,64px);
+  font-family:var(--app-font);
+}
+:root[data-theme="dark"] {
+  --page:#121614;--surface:#1b211e;--surface-high:#252e29;
+  --ink:#f2f6f3;--muted:#c1ccc5;--dim:#a4b2aa;
+  --line-quiet:#2b342f;--line:#354139;--field-edge:#56675d;
+  --accent:#a6dec0;--accent-strong:#c6eed8;--accent-bg:#223e30;--on-accent:#132d20;
+  --signature:var(--accent);--orbit-line:#466052;--shadow:none;
+}
+#view-chat:has(#mesa-codex:not([hidden])) {width:100%;max-width:none;padding:0;margin:0}
+#app-header {
+  min-height:var(--orbita-header);background:var(--surface);border-color:var(--line);
+  padding-inline:max(var(--gutter),calc((100% - 1440px)/2));gap:0 clamp(8px,1.6vw,26px);
+}
+#app-header .wordmark,.account-wordmark {font:680 22px/1 var(--app-font);letter-spacing:-1.2px}
+#app-header .wordmark {gap:11px;padding-left:4px}
+.wordmark::before,.wordmark::after,.account-emblem,.account-emblem::before {border-width:1.55px}
+#app-header nav {gap:3px;align-items:center;justify-content:flex-start}
+#app-header .nav-item {
+  position:relative;justify-content:center;white-space:nowrap;min-height:38px;
+  border-radius:8px;padding-inline:clamp(8px,.94vw,15px);color:var(--muted);
+  font-size:14px;line-height:1.35;font-weight:500;letter-spacing:-.015em;
+}
+#app-header .nav-item:hover {background:var(--surface-high);color:var(--ink)}
+#app-header .nav-item[aria-current=page] {font-weight:600;color:var(--accent);background:var(--accent-bg)}
+#app-header .nav-item[aria-current=page]::after {display:none}
+#app-header #workspace-summary {column-gap:14px;max-width:min(25vw,274px)}
+#workspace-summary [data-shop-name] {font-size:13px;font-weight:610}
+#workspace-summary #catalog-status,#account-badge {font-size:12px}
+#account-menu {min-height:28px;align-self:center;padding-left:12px;gap:8px}
+#account-menu #account-logout {min-height:36px;font-size:13px;font-weight:520;letter-spacing:0}
+.appearance-toggle:has(.theme-icon) {
+  width:38px;height:38px;min-height:38px;padding:0;gap:0;border-radius:50%;color:var(--muted);
+}
+.appearance-toggle:has(.theme-icon):hover {background:var(--surface-high);color:var(--ink)}
+.appearance-toggle .theme-icon {width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.65}
+.appearance-toggle[aria-pressed=false] .when-dark,.appearance-toggle[aria-pressed=true] .when-light {display:none}
+.appearance-toggle:has(.theme-icon) .appearance-track {display:none}
+#app-header button:focus-visible {outline-offset:1px}
+@media (max-width:1190px) and (min-width:901px) {
+  #app-header {padding-inline:18px;column-gap:10px}
+  #app-header nav {gap:1px}
+  #app-header .nav-item {font-size:13px;padding-inline:7px}
+  #app-header #workspace-summary {max-width:258px;column-gap:9px}
+  #account-menu {padding-left:7px;gap:6px}
+}
+@media (min-width:901px) and (max-width:1020px) {
+  #app-header #workspace-summary {max-width:209px}
+  #app-header .nav-item {padding-inline:6px}
+}
+@media (max-width:900px) {
+  :root {--orbita-header:56px;--gutter:clamp(16px,4vw,32px)}
+  #app-header {padding-inline:var(--gutter);column-gap:9px}
+  #app-header .wordmark {font-size:20px;gap:9px}
+  #mobile-nav-toggle {background:var(--surface-high);min-height:38px;border-radius:9px;padding:7px 12px;gap:11px}
+  #mobile-nav-label {font-size:13px;font-weight:560;letter-spacing:-.01em}
+  #app-header[data-menu-open=true] #main-nav {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #app-header #main-nav .nav-item {min-height:44px;justify-content:start;padding:8px 13px}
+  #app-header[data-menu-open=true] #workspace-summary {max-width:none;padding-inline:8px}
+  #account-menu {padding:0}
+  #app-header .appearance-toggle:has(.theme-icon),#account-screen .appearance-toggle:has(.theme-icon) {width:44px;min-height:44px;flex-direction:row;gap:0;padding:0}
+}
+@media(max-width:359px) {
+  #app-header {padding-inline:10px;column-gap:4px}
+  #app-header .wordmark {gap:7px;font-size:19px}
+  #mobile-nav-toggle {padding-inline:9px;gap:8px}
+}
+
+/* A quieter sign-in screen. */
+#account-screen {font-family:var(--app-font)}
+#account-screen:not(.account-pending) {background:var(--surface)}
+#account-screen .account-wordmark {font-size:25px}
+.account-emblem {width:23px;height:23px}
+.account-emblem::before {width:34px;height:11px}
+.account-emblem::after {display:none}
+.account-inner {max-width:366px}
+.account-inner h1 {font-size:clamp(29px,2.65vw,39px);font-weight:610;letter-spacing:-.042em;line-height:1.18}
+.account-intro {margin-top:8px}
+#account-screen input {height:48px;border:1px solid var(--field-edge);background:var(--surface);border-radius:9px}
+#account-screen input::placeholder {font-size:15px}
+#account-screen #account-password-toggle {top:2px;border-radius:7px}
+#account-screen #account-submit,#account-screen #account-retry {border-radius:9px;min-height:48px}
+#account-submit::after {display:none}
+.account-alternate {margin-top:13px;font-size:14px;padding-top:0;border-top:none}
+#account-screen #account-switch {color:var(--accent);text-decoration:none}
+#account-screen #account-switch:hover {text-decoration:underline}
+.account-atlas {margin:16px 16px 16px 0;border-radius:18px;background:#17362b}
+.account-atlas::after {background:linear-gradient(0deg,#091c16db,transparent 35%)}
+.account-caption {bottom:clamp(24px,6vh,60px)}
+.account-product {font:500 clamp(32px,3vw,52px)/1.11 var(--app-font);letter-spacing:-.045em}
+.account-product em {display:inline;font-weight:inherit;color:inherit;font-style:normal}
+.account-projection {display:none}
+@media(max-width:720px) {
+  #account-screen:not(.account-pending) {grid-template-areas:"mast" "form";grid-template-rows:auto 1fr}
+  .account-atlas {display:none}
+  .account-access {align-self:start;padding-top:clamp(26px,9vh,84px)}
+  .account-masthead {padding-block:15px}
+  .account-emblem {margin-inline:3px}
+}
+
+/* Brand, store and social workspace. */
+#workspace-content > .view:not(#view-sales,#view-chat) {
+  max-width:calc(1220px + 2 * var(--gutter));padding-top:clamp(28px,4vw,56px);
+}
+#workspace-content .view-head {border-bottom:none;gap:16px 24px;padding:0 0 24px}
+#workspace-content .view-head h1 {font:620 clamp(26px,2.35vw,34px)/1.18 var(--app-font);letter-spacing:-.043em}
+#workspace-content .view-head p {font-size:15px;line-height:1.5;margin-top:7px}
+#workspace-content .view-sub,#brand-form legend,.agent-details h3 {font:590 18px/1.35 var(--app-font);letter-spacing:-.025em}
+#workspace-content .view-sub {margin:30px 0 14px;border-bottom:none;padding:0}
+:is(#view-accounts,#view-catalog,#view-instagram,#view-brand,#view-agents,.preview-dialog) .btn {
+  border-radius:8px;min-height:40px;font-size:14px;line-height:1.4;letter-spacing:-.01em;
+  padding-block:9px;font-weight:550;
+}
+:is(#view-catalog,#view-instagram,#view-brand,#view-agents,.preview-dialog) .btn.ghost {
+  border-color:var(--line);background:var(--surface);
+}
+:is(#view-catalog,#view-instagram,#view-brand,#view-agents,.preview-dialog) .btn.ghost:hover {
+  background:var(--surface-high);color:var(--ink);border-color:var(--field-edge)
+}
+:is(#view-catalog,#view-instagram,#view-brand,#view-agents) .btn.primary:hover {background:var(--accent-strong)}
+#brand-form {max-width:none;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch;padding:0}
+#brand-form fieldset {
+  border:1px solid var(--line);border-radius:var(--round);background:var(--surface);
+  box-shadow:var(--shadow);padding:clamp(20px,2vw,30px);gap:18px;align-content:start;
+}
+#brand-form .field:has(#brand-name),#brand-form .field:has(#brand-url) {grid-column:1/-1}
+#brand-form legend {float:left;margin:0 0 1px;width:100%}
+#brand-form label {font-size:13px;line-height:1.5}
+#brand-form input {min-width:0;border-radius:8px;padding:10px 12px;line-height:1.4;font-size:15px}
+#brand-form input::placeholder {color:var(--dim)}
+#brand-form #brand-color {padding:4px 6px}
+#brand-form .brand-save {grid-column:1/-1;padding:0;border-top:none}
+#brand-form .brand-color-field output {font-size:13px}
+#brand-form .studio-preview {
+  display:flex;align-items:center;gap:13px;grid-column:1/-1;padding-top:14px;
+  border-top:1px solid var(--line-quiet);
+}
+.studio-preview span {
+  width:44px;height:44px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);
+}
+.studio-preview div {min-width:0;overflow-wrap:anywhere}
+.studio-preview strong {display:block;font-size:15px;line-height:1.4}
+.studio-preview small,.studio-preview p {display:block;font-size:12px;color:var(--dim);line-height:1.5}
+#brand-feedback,#catalog-feedback {line-height:1.5}
+#catalog-feedback:not(:empty) {margin-top:0}
+#products,#store-sections,#instagram-drafts,#instagram-profile {
+  background:var(--surface);border-radius:var(--round);border:1px solid var(--line);
+  box-shadow:var(--shadow);padding:0 clamp(18px,2vw,28px);
+}
+#products .product-card:last-child,.store-grid .delivery-card:last-child {border-bottom:none}
+#products .product-card > .product-photo {border-radius:9px;background:var(--surface-high)}
+#products .product-card h2 {font-size:16px;line-height:22px}
+#products .product-info p {font-size:14px}
+#products .empty-state.catalog-empty {padding-block:clamp(24px,3vw,44px)}
+#products .empty-state.catalog-empty h2 {font-size:19px;font-weight:570}
+#products .empty-state.catalog-empty .empty,#instagram-profile > .empty {max-width:62ch}
+#products .catalog-empty button {margin:4px 0 0}
+.store-grid .delivery-card {min-height:78px;padding:14px 0}
+.store-grid .delivery-card:hover {background:var(--surface-high)}
+.store-grid .delivery-card .draft-state {background:var(--surface-high);padding:4px 10px;border-radius:14px}
+.store-grid .delivery-card .draft-state.approved {background:var(--accent-bg)}
+#instagram-profile {padding-block:24px}
+#instagram-profile > .empty {padding:4px 0}
+#instagram-profile .profile-card {padding:0}
+#instagram-profile:has(.highlight-block) {display:grid;grid-template-columns:1fr 1fr;gap:32px}
+#instagram-profile .highlight-block {padding:0}
+#instagram-profile .profile-avatar {border-radius:50%}
+#workspace-content .store-grid > .empty-state {
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-block:24px;
+}
+#workspace-content :is(.catalog-grid,.store-grid,#instagram-profile) .empty {
+  font:400 14.5px/1.55 var(--app-font);color:var(--muted);text-align:start;
+  margin:0;border:0;padding:0;background:none;
+}
+#preview-dialog {border-radius:var(--round);background:var(--surface);border-color:var(--line)}
+#preview-dialog .dialog-head h2 {font:620 21px/1.28 var(--app-font);letter-spacing:-.03em}
+@media(max-width:940px) {
+  #brand-form,#instagram-profile:has(.highlight-block) {grid-template-columns:minmax(0,1fr)}
+  #brand-form input {font-size:16px}
+  #workspace-content .view-head {flex-wrap:wrap}
+}
+@media(max-width:680px) {
+  #workspace-content .view-head {display:flex;flex-direction:column;align-items:flex-start}
+  #brand-form fieldset {gap:15px;padding:18px}
+  #products .product-info button {padding-inline:12px}
+  .store-grid .delivery-card {grid-template-columns:minmax(0,1fr)}
+  .store-grid .delivery-card .draft-state {justify-self:start}
+  #workspace-content .view-head .workspace-tools {width:100%;gap:8px}
+  #workspace-content .workspace-tools .btn {flex:1 0 auto}
+}
+@media(pointer:coarse) {
+  :is(#account-menu,#view-catalog,#view-instagram,#view-brand,#view-agents,.preview-dialog) .btn,
+  #app-header .nav-item {min-height:44px}
+}
+
+/* A common surface for map and controls. Status is separate from the selection. */
+#view-agents .agent-workspace {
+  grid-template-columns:minmax(0,2.3fr) minmax(262px,1fr);padding-top:0;gap:20px;
+}
+.agent-map,#agent-details {
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--round);
+  box-shadow:var(--shadow);
+}
+.agent-map {overflow:hidden}
+#agent-live-info {margin:0;padding-inline:16px}
+#constellation {border:0;border-radius:0;height:clamp(394px,35vw,520px)}
+#constellation:has(.expanded-team) {height:clamp(504px,39vw,570px)}
+.orbit-plane::before,.orbit-plane::after {border-style:dashed;border-color:var(--orbit-line)}
+.orbit-plane.expanded-team::before {inset:13% 11%}
+.orbit-plane.expanded-team::after {inset:31%}
+#constellation .agent-row .agent-icon {
+  color:var(--accent);border-color:var(--field-edge);background:var(--surface-high);
+  transition:border-color .16s ease,box-shadow .16s ease;
+}
+#constellation .agent-row:first-child .agent-icon {
+  border-color:var(--accent);background:var(--accent);color:var(--on-accent)
+}
+#constellation .agent-row.selected .agent-icon,#constellation .agent-row:is(:focus-visible,:hover) .agent-icon {
+  border-color:var(--accent);box-shadow:0 0 0 6px var(--accent-bg);
+}
+#constellation .agent-status.failed {color:var(--error)}
+#constellation .agent-row:has(.agent-status.running) .agent-icon {
+  background:var(--accent);border-color:var(--accent);color:var(--on-accent)
+}
+#constellation .agent-row:has(.agent-status.failed) .agent-icon {border-color:var(--error)}
+#constellation .agent-row .agent-label {border-radius:6px}
+#constellation .agent-row strong {font-weight:550;letter-spacing:-.015em}
+@media(min-width:681px) {
+  #constellation .agent-row {padding-top:29px}
+  #constellation .agent-row .agent-label {padding:3px 7px}
+  #constellation .expanded-team .agent-row .agent-label {max-width:116px}
+  #constellation .expanded-team .agent-row strong {font-size:12.5px;text-wrap:balance;line-height:16px}
+  #constellation .expanded-team .agent-status:not(.running,.failed,.done,.queued,.skipped) {
+    position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+  }
+}
+#agent-map-controls {margin:0;padding:10px 14px 6px;border-top:1px solid var(--line-quiet);gap:4px}
+#agent-map-controls .btn {min-height:36px;min-width:36px;padding:4px 10px;border-radius:8px;background:var(--surface-high)}
+#agent-map-controls [data-orbit-zoom],#agent-map-controls [data-orbit-turn] {font-size:19px;font-weight:450}
+#agent-map-controls [data-orbit-turn="1"] svg {transform:scaleX(-1)}
+#agent-map-controls [data-orbit-reset] {font-size:13px}
+#agent-map-controls .btn:enabled:hover {background:var(--accent-bg);color:var(--accent)}
+#agent-map-help {padding:2px 16px 15px;font-size:12px}
+#agent-details {padding:clamp(19px,1.65vw,26px)}
+#agent-details h2 {font:610 23px/1.2 var(--app-font);letter-spacing:-.032em}
+#agent-details p:not(.agent-detail-label,.agent-detail-status,.empty) {font-size:14.5px;line-height:1.52}
+#agent-details p.agent-detail-label {letter-spacing:.07em;font-size:11px}
+#agent-details p.agent-detail-status {margin-bottom:15px}
+#agent-details .empty {margin-top:4px;padding:16px 0 0;border-top:1px solid var(--line-quiet);font-size:13px;line-height:20px}
+#agent-details .btn.agent-command {min-height:40px;border:0;color:var(--on-accent);background:var(--accent);width:100%}
+#agent-details .btn.agent-command:enabled:hover {background:var(--accent-strong)}
+@media(max-width:980px) {
+  #view-agents .agent-workspace {grid-template-columns:1fr}
+  #agent-details .btn.agent-command {width:auto}
+}
+@media(max-width:680px) {
+  #constellation {height:clamp(226px,66vw,326px)}
+  #constellation:has(.expanded-team) {height:clamp(286px,75vw,373px)}
+  #agent-mobile-list {margin:0;padding:0 12px 8px}
+  #agent-mobile-list .agent-row {min-height:48px;padding:6px;border-radius:6px;gap:6px}
+  #agent-mobile-list .agent-row .agent-index {font-size:12px}
+  #agent-mobile-list .agent-row .agent-label {font-size:14px;line-height:19px;text-align:start}
+  #agent-mobile-list .agent-row .agent-status {font-size:12px}
+  #agent-map-controls {padding-inline:8px;justify-content:space-between;gap:2px}
+  #agent-map-controls .btn {min-height:44px;min-width:41px}
+  #agent-map-controls [data-orbit-reset] {padding-inline:6px;font-size:12px}
+}
+@media(max-width:359px) {
+  #agent-map-controls .btn {min-width:37px;padding-inline:5px}
+  #agent-map-controls [data-orbit-scale] {min-width:33px;font-size:12px}
+}
+

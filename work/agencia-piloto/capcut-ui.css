@@ -1,0 +1,56 @@
+#constellation .agent-row[data-agent="CapCut"]{--mineral:#a75b3e}
+#mesa-codex .cc,#mesa-codex .cc-card,#mesa-codex .cc-hint{overflow-wrap:anywhere;font:400 14px/1.5 var(--app-font)}
+#mesa-codex .cc :is(button,input,select,textarea){box-sizing:border-box}
+#mesa-codex .cc :is(h3,strong,b),#mesa-codex .cc-card strong{font-weight:600;color:var(--ink);letter-spacing:-.016em}
+#mesa-codex .cc h3{font-size:17px}
+#mesa-codex .cc .cc-head h3{font-size:21px;line-height:1.3;margin:3px 0 4px}
+#mesa-codex .cc .cc-head [role=status]{color:var(--accent);display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-top:8px}
+#mesa-codex .cc .cc-head [role=status] b{color:inherit}
+#mesa-codex .cc progress{accent-color:var(--accent);width:min(120px,70%)}
+#mesa-codex :is(.cc,.cc-body,.cc-section,.cc form,.cc-script){display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#mesa-codex :is(.cc-note:empty,.cc-muted:empty){display:none}
+#mesa-codex :is(.cc-file,.cc-row,.cc-card,.cc-hint,.cc-media,.cc-script>div,.cc-tools){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#mesa-codex .cc .cc-tools,#mesa-codex .cc .cc-media,#mesa-codex .cc .cc-script>div{justify-content:flex-start;flex-wrap:wrap}
+#mesa-codex .cc-media img{width:100px;height:100px;object-fit:contain;background:var(--page);border-radius:8px}
+#mesa-codex .cc video{width:100%;max-height:48dvh;border-radius:10px;background:#111;margin-top:10px}
+#mesa-codex .cc-card{border:1px solid var(--line);padding:14px 16px;border-radius:12px;flex-wrap:wrap;margin-top:12px}
+#mesa-codex .m-answer .cc-card button{margin:0}
+#mesa-codex .cc-card .cc-tools,#mesa-codex .cc-card [data-cc-ready]:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+#mesa-codex .cc-card [data-cc-ready][hidden]{display:none}
+#mesa-codex :is(.cc small,.cc-card small,.cc-muted,.cc-note,.cc-hint,.cc-file>span:first-child,.cc-script time,.cc-file time){display:block;color:var(--muted);font-size:13px;font-weight:400}
+#mesa-codex .cc-hint{margin:2px 5px 7px}
+#mesa-codex .cc-hint button{font-size:13px;color:var(--accent);padding:4px;min-height:auto}
+#mesa-codex .cc-card [data-cc-state]{color:var(--accent)}
+#mesa-codex .cc .cc-row{width:100%;text-align:left;border-bottom:1px solid var(--line-quiet);padding:13px 6px;border-radius:0}
+#mesa-codex .cc-row>span:last-child{display:flex;gap:6px;font-size:13px;align-items:center;color:var(--accent);flex:none;max-width:40%}
+#mesa-codex .cc :is(.cc-section,.cc-result+.cc-result,.cc-script,details){border-top:1px solid var(--line-quiet);padding-top:14px}
+#mesa-codex .cc summary{cursor:pointer;font-weight:550;color:var(--ink);font-size:14px}
+#mesa-codex .cc details[open]>*+*,#mesa-codex .cc .cc-result>*+*{margin-top:12px}
+#mesa-codex .cc .cc-script{gap:6px}
+#mesa-codex .cc h3 small{display:inline-block;margin-inline-start:5px}
+#mesa-codex .cc .cc-head h3{overflow-wrap:anywhere;text-wrap:balance}
+#mesa-codex .cc .cc-script>div{align-items:flex-start;flex-wrap:nowrap}
+#mesa-codex .cc .cc-script time{flex:none;min-width:84px;font-variant-numeric:tabular-nums}
+#mesa-codex .cc label{display:grid;gap:5px;min-width:0;color:var(--muted);font-size:13px}
+#mesa-codex .cc :is(select,input,textarea){font-size:14px;color:var(--ink);padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--surface);width:100%;min-width:0;min-height:40px;text-overflow:ellipsis}
+#mesa-codex .cc textarea{resize:vertical;line-height:1.5}
+#mesa-codex .cc :is(input,select,textarea):focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#mesa-codex .cc input::file-selector-button{color:var(--accent);background:var(--accent-bg);border:0;padding:3px 6px;margin-right:6px;border-radius:5px;font:inherit;cursor:pointer}
+#mesa-codex .cc-fields,#mesa-codex .cc form.cc-attach{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#mesa-codex .cc form.cc-attach{grid-template-columns:minmax(135px,1fr) minmax(0,1.6fr) auto;align-items:end}
+#mesa-codex .cc .cc-attach small{grid-column:1/-1}
+#mesa-codex .cc form button{justify-self:start;min-height:40px}
+#mesa-codex .cc .cc-danger{color:var(--error)}
+#mesa-codex .cc-share{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+#mesa-codex .cc-share a{color:var(--accent);text-underline-offset:3px;padding:6px 4px}
+#mesa-codex .cc-share p{font-size:13px;color:var(--muted);margin:0}
+#mesa-codex .cc-share p:empty{display:none}
+@media(max-width:620px){
+  #mesa-codex .cc-fields,#mesa-codex .cc form.cc-attach{grid-template-columns:minmax(0,1fr)}
+  #mesa-codex .cc :is(select,input,textarea){font-size:16px}
+  #mesa-codex .cc .cc-row{display:grid}
+  #mesa-codex .cc-row>span:last-child{max-width:none}
+}
+#mesa-codex .cc-color{font-size:12px;display:flex;gap:5px;align-items:center}
+#mesa-codex .cc-color i{width:19px;height:19px;border-radius:50%;border:1px solid var(--line)}
+#mesa-codex .cc-file{flex-wrap:wrap}

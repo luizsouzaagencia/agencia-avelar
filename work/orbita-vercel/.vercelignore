@@ -1,0 +1,18 @@
+# Publish only the web build and its authenticated services.
+*
+!api/
+!api/orbita.mjs
+!lib/
+lib/*
+!lib/cloud-accounts.mjs
+!lib/cloud-sales.mjs
+!lib/cloud-integrations.mjs
+!lib/meta-discovery.cjs
+!lib/loja.cjs
+!lib/shopify-auth.cjs
+!public/
+!public/index.html
+!package.json
+!pnpm-lock.yaml
+!vercel.json
+.env*

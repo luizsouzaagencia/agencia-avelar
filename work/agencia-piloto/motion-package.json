@@ -1,0 +1,1 @@
+{"name":"orbita-motion","private":true,"version":"1.0.0","dependencies":{"@ffmpeg-installer/darwin-arm64":"4.1.5","@ffprobe-installer/darwin-arm64":"5.0.1","gsap":"3.15.1","hyperframes":"0.10.42"}}

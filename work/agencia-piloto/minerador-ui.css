@@ -1,0 +1,91 @@
+#mesa-codex .orb-miner {
+  --mn-inset:18px;
+  container-type:inline-size;margin:12px 0 6px;min-width:0;
+  border:1px solid var(--line);border-radius:15px;background:var(--surface);
+  font:400 13px/1.5 var(--app-font);color:var(--ink);overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums
+}
+#mesa-codex .orb-miner * {box-sizing:border-box;min-width:0}
+#mesa-codex .orb-miner :is(.mn-heading,.mn-line,.mn-pages) {
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap
+}
+#mesa-codex .orb-miner .mn-heading {padding:15px var(--mn-inset) 12px}
+#mesa-codex .orb-miner h3 {font-size:17px;font-weight:620;letter-spacing:-.025em;line-height:1.3}
+#mesa-codex .orb-miner .mn-stats {
+  margin:0 var(--mn-inset) 8px;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:11px 0;background:var(--page);border-radius:9px
+}
+#mesa-codex .orb-miner .mn-stats div {display:grid;padding-inline:14px;color:var(--muted);font-size:12px}
+#mesa-codex .orb-miner .mn-stats div+div {border-left:1px solid var(--line)}
+#mesa-codex .orb-miner .mn-stats strong {font-size:18px;line-height:1.35;color:var(--ink);letter-spacing:-.02em}
+#mesa-codex .orb-miner :is(.mn-advertisers,.mn-about) {margin:0 var(--mn-inset)}
+#mesa-codex .orb-miner :is(.mn-advertisers,.mn-about) p {color:var(--muted);padding:0 0 7px}
+#mesa-codex .orb-miner .mn-cut {color:var(--warn);padding:0 var(--mn-inset) 5px}
+#mesa-codex .orb-miner details summary {
+  display:flex;align-items:center;gap:9px;width:100%;padding-block:7px;
+  cursor:pointer;list-style:none;flex-wrap:nowrap;font-weight:550
+}
+#mesa-codex .orb-miner details summary::after {
+  content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  margin:0 4px 3px auto;transform:rotate(45deg);color:var(--dim)
+}
+#mesa-codex .orb-miner details[open]>summary::after {transform:rotate(225deg);margin-block:3px 0}
+#mesa-codex .orb-miner .mn-advertiser {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,30%) 52px;
+  width:100%;text-align:left;justify-items:stretch;font-weight:450;padding:7px 9px
+}
+#mesa-codex .orb-miner .mn-number {text-align:right}
+#mesa-codex .orb-miner .mn-meter {display:block;background:var(--line-quiet);border-radius:4px}
+#mesa-codex .orb-miner .mn-meter i {display:block;height:4px;border-radius:4px;background:var(--accent)}
+#mesa-codex .orb-miner :is(.mn-advertiser[aria-pressed=true],.mn-picked) {background:var(--accent-bg);color:var(--accent)}
+#mesa-codex .orb-miner .mn-picked {margin:0 var(--mn-inset) 10px;max-width:calc(100% - 2 * var(--mn-inset))}
+#mesa-codex .orb-miner .mn-controls {
+  display:grid;gap:6px;margin:10px var(--mn-inset) 0;grid-template-columns:1.6fr 1fr 1fr 1.1fr
+}
+#mesa-codex .orb-miner :is(input,select) {
+  width:100%;border:1px solid var(--line);height:38px;padding:6px 9px;
+  text-overflow:ellipsis;border-radius:8px;background:var(--surface);color:var(--ink)
+}
+#mesa-codex .orb-miner select {cursor:pointer}
+#mesa-codex .orb-miner :is(input,select):focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+#mesa-codex .orb-miner .mn-line {margin:3px var(--mn-inset);color:var(--muted)}
+#mesa-codex .orb-miner .mn-reset {font-size:12px;color:var(--accent);padding:4px 7px;margin-right:-7px}
+#mesa-codex .orb-miner .mn-results {border-top:1px solid var(--line)}
+#mesa-codex .orb-miner .mn-row+.mn-row {border-top:1px solid var(--line-quiet)}
+#mesa-codex .orb-miner .mn-row summary {padding:10px var(--mn-inset);color:var(--ink);font-weight:400;gap:13px}
+#mesa-codex .orb-miner .mn-row summary:is(:hover,:focus-visible),#mesa-codex .orb-miner .mn-row[open]>summary {background:var(--page)}
+#mesa-codex .orb-miner .mn-pos {color:var(--dim);font-size:12px;flex:none}
+#mesa-codex .orb-miner :is(.mn-name,.mn-main strong,.mn-sub) {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#mesa-codex .orb-miner .mn-main {flex:1;display:grid;text-align:left}
+#mesa-codex .orb-miner strong {font-size:14px;font-weight:580}
+#mesa-codex .orb-miner .mn-sub {font-size:12px;color:var(--muted)}
+#mesa-codex .orb-miner .mn-factors {display:grid;text-align:right;font-size:12px;color:var(--muted);max-width:25%;margin-right:12px}
+#mesa-codex .orb-miner .mn-score {text-align:right;display:grid;color:var(--muted);font-size:11px;line-height:1.35;max-width:20%}
+#mesa-codex .orb-miner .mn-score strong {font-size:16px;color:var(--accent)}
+#mesa-codex .orb-miner .mn-info {padding:13px var(--mn-inset) 16px}
+#mesa-codex .orb-miner dl {margin:0 0 12px;padding-bottom:11px;border-bottom:1px solid var(--line-quiet);display:grid;grid-template-columns:repeat(5,1fr);gap:11px}
+#mesa-codex .orb-miner dt {font-size:12px;color:var(--dim)}
+#mesa-codex .orb-miner dd {margin:2px 0 0}
+#mesa-codex .orb-miner .mn-copy {white-space:pre-wrap;line-height:1.6;color:var(--muted);margin-top:6px}
+#mesa-codex .orb-miner .mn-info a {display:inline-block;color:var(--accent);font-weight:560;margin-top:14px;text-decoration:underline;text-underline-offset:3px}
+#mesa-codex .orb-miner .mn-pages {border-top:1px solid var(--line-quiet);padding:8px var(--mn-inset);color:var(--muted)}
+#mesa-codex .orb-miner .mn-pages button {margin:0}
+#mesa-codex .orb-miner .mn-notice {font-size:12px;color:var(--muted);border-top:1px solid var(--line-quiet);padding:10px var(--mn-inset)}
+#mesa-codex .orb-miner .mn-empty {padding:24px var(--mn-inset);color:var(--dim);text-align:center}
+@container (max-width:650px) {
+  #mesa-codex .orb-miner .mn-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mesa-codex .orb-miner dl {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:445px) {
+  #mesa-codex .orb-miner .mn-factors {display:none}
+  #mesa-codex .orb-miner>* {--mn-inset:12px}
+  #mesa-codex .orb-miner .mn-stats {grid-template-columns:1fr 1fr;row-gap:10px}
+  #mesa-codex .orb-miner .mn-stats div:nth-child(3) {border:0}
+  #mesa-codex .orb-miner .mn-row summary {gap:8px}
+  #mesa-codex .orb-miner dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #mesa-codex .orb-miner .mn-pages button {padding-inline:8px}
+  #mesa-codex .orb-miner .mn-advertiser {grid-template-columns:minmax(0,1fr) minmax(0,20%) 46px}
+  #mesa-codex .orb-miner .mn-controls {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #mesa-codex .orb-miner .mn-controls .mn-search {grid-column:1/-1}
+  #mesa-codex .orb-miner .mn-controls .mn-format {grid-column:1/-1}
+}

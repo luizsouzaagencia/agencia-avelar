@@ -1,0 +1,90 @@
+#mesa-codex .ot-shell {color:var(--ink);font:400 14px/1.5 var(--app-font);min-width:0;overflow-wrap:anywhere}
+#mesa-codex .ot-shell h3 {font:600 16px/1.35 var(--app-font);letter-spacing:-.024em;color:var(--ink)}
+#mesa-codex .ot-shell p {color:var(--muted);font-size:14px;line-height:1.52}
+#mesa-codex .ot-shell button {font-size:13.5px;min-height:36px}
+#mesa-codex .ot-shell svg {width:16px;height:16px}
+#mesa-codex .ot-filters {margin:16px 0 6px}
+#mesa-codex .ot-shell :is(.ot-row,.ot-tools,.ot-links,.ot-actions,.ot-hint,.ot-bottom,.ot-confirming,.ot-byline,.ot-lookup,.ot-ask,.ot-choice) {
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0
+}
+#mesa-codex .ot-row {gap:4px}
+#mesa-codex .ot-extras {margin-top:4px}
+#mesa-codex .ot-shell :is(.ot-filter,.ot-more) {padding:7px 11px;font-size:13px;color:var(--muted);border-radius:8px;gap:4px}
+#mesa-codex .ot-filter[aria-pressed="true"],#mesa-codex .ot-choice button[aria-pressed="true"] {
+  color:var(--accent);font-weight:600;background:var(--accent-bg)
+}
+#mesa-codex .ot-more[aria-expanded="true"] svg {transform:rotate(180deg)}
+#mesa-codex .ot-shell .ot-status {min-height:0;font-size:13px;color:var(--accent)}
+#mesa-codex .ot-status:not(:empty) {padding:6px 1px 0}
+#mesa-codex .ot-list {margin-top:16px}
+#mesa-codex .ot-rule {display:block;border:0;border-top:1px solid var(--line-quiet);padding:16px 0 13px;background:transparent;margin:0}
+#mesa-codex .ot-shell :is(.ot-byline,.ot-bottom,.ot-hint,.ot-lookup,.ot-confirming) {justify-content:space-between}
+#mesa-codex .ot-byline {color:var(--muted);font-size:13px}
+#mesa-codex .ot-byline strong {color:var(--ink);font-weight:600}
+#mesa-codex .ot-state {display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:510}
+#mesa-codex .ot-state::before {content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.76}
+#mesa-codex .ot-rule[data-state=active] .ot-state {color:var(--accent)}
+#mesa-codex .ot-rule[data-state=suggested] .ot-state::before {background:transparent;border:1px solid currentColor}
+#mesa-codex .ot-rule .ot-copy {margin:6px 0 10px;color:var(--ink);font-size:15px;white-space:pre-line}
+#mesa-codex .ot-tools {margin-left:auto;gap:3px}
+#mesa-codex .ot-links {gap:12px}
+#mesa-codex .ot-links :is(a,button) {
+  display:inline-flex;align-items:center;gap:4px;color:var(--accent);padding:0;background:transparent;
+  min-height:34px;font-size:13px;text-decoration:none;text-align:left;min-width:0;font-weight:500
+}
+#mesa-codex .ot-links svg {width:13px;height:13px}
+#mesa-codex .ot-links :is(a,button):hover {text-decoration:underline;text-underline-offset:3px;background:transparent}
+#mesa-codex .ot-shell :is(.ot-dismiss,.ot-clear) {color:var(--muted)}
+#mesa-codex .ot-shell :is(.ot-dismiss:hover,.ot-clear:hover,.ot-confirm) {color:var(--error)}
+#mesa-codex .ot-confirming {font-size:13px;color:var(--muted);padding:6px 4px 6px 12px;border-radius:8px;background:var(--page)}
+#mesa-codex .ot-empty {padding:26px 0;border-top:1px solid var(--line-quiet)}
+#mesa-codex .ot-empty p,#mesa-codex .ot-lookup p {margin:5px 0 0;font-size:13.5px}
+#mesa-codex .ot-lookup {padding-top:18px;gap:16px;border-top:1px solid var(--line-quiet)}
+#mesa-codex .ot-lookup>div:first-child {flex:1 1 230px}
+#mesa-codex .ot-lookup .ot-ask {gap:8px}
+#mesa-codex .ot-ask:has(select) {display:grid;grid-template-columns:1fr;flex:0 1 212px}
+#mesa-codex .ot-shell :is(.ot-text,.ot-agent) {
+  display:block;font:400 14px/1.5 var(--app-font);width:100%;min-width:0;min-height:38px;
+  background-color:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 11px
+}
+#mesa-codex .ot-shell :is(.ot-text,.ot-agent):focus {border-color:var(--accent);outline:2px solid var(--accent-bg);outline-offset:0}
+#mesa-codex .ot-shell .ot-text {box-sizing:border-box;padding:12px;resize:vertical;min-height:96px}
+#mesa-codex .ot-text::placeholder {color:var(--dim)}
+#mesa-codex .ot-shell .ot-kicker {font-size:13px;color:var(--accent);font-weight:560;margin-bottom:4px}
+#mesa-codex .ot-form h3 {font-size:19px}
+#mesa-codex .ot-choice {margin:13px 0 21px}
+#mesa-codex .ot-choice button {border-color:var(--line);min-width:106px;min-height:40px}
+#mesa-codex .ot-choice button[aria-pressed=true] {border-color:var(--accent)}
+#mesa-codex .ot-shell .ot-comment {display:flex;align-items:baseline;gap:8px;font-size:14px;font-weight:550;color:var(--ink);margin:0 0 7px}
+#mesa-codex .ot-comment span,#mesa-codex .ot-hint p,#mesa-codex .ot-hint {color:var(--dim);font-size:12.5px;font-weight:400}
+#mesa-codex .ot-hint {margin-top:5px}
+#mesa-codex .ot-count {margin-left:auto;font-variant-numeric:tabular-nums}
+#mesa-codex .ot-actions {justify-content:flex-end;margin-top:20px}
+#mesa-codex .ot-actions .ot-clear {margin-right:auto}
+@media(max-width:540px) {
+  #mesa-codex .ot-shell :is(.ot-text,.ot-agent) {font-size:16px}
+  #mesa-codex .ot-shell .ot-ask {flex:1 1 100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr)}
+  #mesa-codex .ot-shell .ot-tools {margin-left:0}
+  #mesa-codex .ot-shell .ot-bottom {gap:2px 10px}
+  #mesa-codex .ot-shell .ot-choice button {flex:1}
+  #mesa-codex .ot-shell :is(.ot-dismiss,.ot-pause,.ot-activate,.ot-research,.ot-actions button) {min-height:42px}
+  #mesa-codex .ot-links {gap:2px 10px}
+  #mesa-codex .ot-shell .ot-row {gap:2px}
+  #mesa-codex .ot-shell :is(.ot-filter,.ot-more) {padding-inline:8px}
+  #mesa-codex .ot-actions button {flex:1 1 auto}
+}
+
+#mesa-codex .ot-shell .ot-auto {display:flex;align-items:flex-start;gap:10px;cursor:pointer;min-width:0;
+  border-top:1px solid var(--line-quiet);padding-top:16px;margin:16px 0 0;font:400 13px/1.5 var(--app-font);color:var(--muted)}
+#mesa-codex .ot-auto .ot-auto-toggle {appearance:auto;display:block;flex:none;width:16px;height:16px;min-height:0;
+  padding:0;margin:2px 0 0;border:0;accent-color:var(--accent);cursor:pointer}
+#mesa-codex .ot-auto strong {display:block;font-size:14px;color:var(--ink);font-weight:560;margin-bottom:2px}
+#mesa-codex .ot-mode:not(:empty) {margin:6px 0 0 26px;font-size:13px;color:var(--accent)}
+#mesa-codex .ot-shell .ot-auto-hint,#mesa-codex .ot-shell .ot-limit {background:var(--page);padding:10px 12px;border-radius:9px;font-size:13px;margin:10px 0}
+#mesa-codex .ot-shell .ot-started {margin-top:6px}
+#mesa-codex .ot-ask:has(select) button {width:100%}
+#mesa-codex .ot-shell button {transition:none}
+@media(max-width:420px) {
+  #mesa-codex .ot-shell :is(.ot-filter,.ot-more) {padding-inline:5px;font-size:12.5px}
+  #mesa-codex .ot-shell .ot-more {gap:2px}
+}

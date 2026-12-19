@@ -1,0 +1,15 @@
+.env*
+.vercel/
+node_modules/
+outputs/
+*.log
+*.sqlite*
+*.db
+*.pem
+*.key
+.DS_Store
+.venv/
+__pycache__/
+work/agencia-piloto/voz-pt
+work/agencia-piloto/voz-dialogo
+work/orbita-vercel/public/

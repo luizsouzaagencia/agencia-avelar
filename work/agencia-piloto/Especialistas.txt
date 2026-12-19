@@ -1,0 +1,51 @@
+Órbita | Especialistas no Codex
+
+No Chat da agência, deixe Automático ou escolha o agente no seletor. Clique no nome do agente na resposta para acompanhar as etapas. Os agentes usam a conexão do Órbita com o Codex e mantêm as permissões existentes. O painel local do Mac inclui os controles de vídeo.
+
+Remodelador de Ofertas
+No Automático, cada remodelação completa gera também dois criativos privados com aberturas diferentes, usando o produto novo. A locução segue a preferência do ElevenLabs. Com Meu Mac autorizado, a edição abre no CapCut. Peça “um criativo” para uma versão, “só a proposta” ou “sem vídeos” para pular a montagem. Para retomar, peça “Crie os criativos dessa oferta” na conversa da proposta.
+Na ficha do Minerador, escolha “Remodelar oferta”. Revise o rascunho e envie pelo Automático. Também funciona pelo nome, por exemplo “Remodele a oferta minerada ‘Nome da oferta’ para o Brasil”. Em caso de empate, use o ID do anúncio. Para vídeos do Minerador, o agente verifica o MP4 do anúncio, examina cenas de toda a duração e tenta transcrever a fala no Mac. Lê o texto da página pública e compara a oferta com o anúncio. Se faltar o vídeo ou a página, informa a pendência antes de criar a nova proposta. Uma planilha sem mídia serve como referência de texto. O agente identifica o problema do público e cria uma proposta original com demonstração, materiais, bônus, preço a validar, chamada e teste. Para ver a página na mesma conversa, acrescente “e crie a página de vendas completa com mockups do kit e dos bônus”. O teste fica privado. A ficha original não muda.
+
+UI/UX Pro Max
+Experimente “Revise a usabilidade do meu checkout no celular” com uma captura. Consulta os dados de estilos, cores, tipografia, gráficos e acessibilidade do catálogo. Páginas e Temas Shopify também consultam o catálogo, com prioridade para a identidade e o modelo aprovados.
+
+AIOX
+Selecione AIOX no chat para escolher o perfil ou deixe o Mestre decidir. Experimente “Planeje a arquitetura do meu painel de vendas” ou “@dev e @qa, crie uma função de cálculo de frete e seus testes”. Há 12 perfis na mesma execução do Codex. Cada perfil orienta a resposta. A seleção dos perfis aparece na conversa. Não há mudanças automáticas no seu repositório, implantação ou execução de código solicitado pelo modelo.
+
+Vórtex
+Experimente “Edite meu vídeo e identifique pausas de fala” com um JSON de palavras temporizadas de Scribe, Whisper ou Vórtex, até 20 mil caracteres. Exemplo Vórtex
+[{"w":"Hoje","t":0,"f":0.5},{"w":"começamos","t":1.2,"f":1.8}]
+Em Revisar cortes, escolha a gravação original e o ritmo Natural ou Mais ágil. Ouça como cada emenda vai ficar e escolha quais pausas remover. Em Revisar legendas, ajuste o texto e baixe o SRT com os novos tempos. Para manter os tempos originais, peça “Gere só as legendas em SRT, sem cortes”. Nesse caso basta o JSON.
+
+A transcrição entra no pedido ao Codex. O vídeo é processado no próprio Mac e o original é preservado. No painel local, a exportação em MP4 com áudio usa o FFmpeg instalado por Preparar vídeo.command. Aceita MP4, MOV ou WebM compatíveis em SDR com uma faixa de áudio mono ou estéreo, até 10 minutos, 200 MB, 60 quadros por segundo e 120 cortes. A alternativa de gravação em tempo real depende do navegador. A transcrição automática de áudio não está incluída.
+
+Para trocar a voz, peça no painel local “Edite e duble meu vídeo com o ElevenLabs” e anexe a transcrição com os tempos de cada palavra. O Vórtex só dubla a pedido. Ouça o MP3, clique em “Revisar e dublar” e selecione a gravação original. A prévia mantém o áudio original. No MP4 exportado a narração substitui toda a faixa de áudio, inclusive música e efeitos. Na web, a dublagem fica disponível em MP3. Para gerar o MP4 dublado, comece pelo painel local.
+
+HyperFrames
+Experimente “Crie uma animação vertical de 9 segundos para meu ateliê de cerâmica. Use a foto anexa em todas as cenas e aproxime o vaso na segunda”. Aceita até quatro fotos. Com vários anexos, você pode pedir uma foto diferente por cena na ordem dos anexos. Sem foto, o agente trabalha com ilustrações, formas, texturas e tipografia. Há quatro estilos disponíveis (editorial, botânico, cinético e estúdio).
+
+Clique em cada cena na prévia para ir direto a ela. Para mudar uma frase, peça na mesma conversa “Troque o título da segunda cena para ‘Feito à mão’”. O agente mantém a composição e as fotos da versão anterior.
+
+O MP4 tem de 1 a 8 cenas de 1 a 12 segundos cada, duração total de 2 a 30 segundos e 30 quadros por segundo. Escolha o formato vertical 9:16, horizontal 16:9 ou quadrado 1:1. O Mac confere formato, duração e quantidade de quadros antes da entrega.
+
+Em Conexões → ElevenLabs no Mac, escolha uma voz e marque “Narrar novos vídeos animados do HyperFrames”. Você pode ativar a narração de VSLs separadamente. Cada nova fala usa os créditos do ElevenLabs. Na web, o navegador precisa ter autorização para usar a voz deste Mac.
+
+Com a narração ativa, o agente sincroniza as cenas com a fala e entrega o MP4 narrado e o MP3 separado. A duração pode aumentar para acomodar a fala. Inclua “sem áudio” para criar um clipe silencioso ou “narre apenas os títulos” para ler os títulos das cenas. Para adicionar voz a uma animação pronta, peça “Narre o vídeo anterior” na mesma conversa.
+
+Requer o Mac ligado, Chrome e os componentes locais. Em outro Mac Apple Silicon com pnpm, execute Preparar vídeo.command uma vez na pasta do aplicativo. Instala as versões fixadas no pacote dentro de Application Support/Orbita/Motion. Nenhum código produzido pelo modelo é executado pelo renderizador.
+
+Origem e adaptações
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill — catálogo local adaptado, MIT.
+https://github.com/SynkraAI/aiox-core — perfis Codex, tarefas e fluxos selecionados, MIT.
+https://github.com/matheustillimt-tech/vortex-edicao — edição, legendas e cortes adaptados para o navegador e o Mac, MIT.
+https://github.com/heygen-com/hyperframes — contrato de composição adaptado e CLI 0.10.42, Apache 2.0.
+As licenças acompanham o pacote. Os componentes de vídeo são instalados separadamente pelo gerenciador de pacotes e mantêm suas próprias licenças.
+
+Criativos de venda
+A abertura deve relacionar a cena com uma dificuldade específica do comprador. A Copy mostra como o produto resolve essa dificuldade com uma escolha e um exemplo. Nas novas peças narradas com espaço para pelo menos 24 palavras de roteiro, a Revisão confere esses pontos antes da voz. Pedidos de ajustes literais e gravações existentes preservam o material solicitado.
+
+Para gravar uma preferência, escreva, por exemplo, “Sempre comece os criativos com uma dúvida do comprador”. O Otimizador guarda a orientação no perfil da Copy. Sem “sempre”, são necessários dois pedidos diferentes para ativar a preferência automaticamente. Uma correção indicada como “só desta vez” vale apenas naquele pedido. A orientação de cada versão tem prioridade.
+Se a fonte já estiver no acervo privado, informe o link correspondente e “Pode usar o acervo. Sem baixar.” para trabalhar só com a cópia local. A revisão de marcas e cenas continua valendo.
+
+CapCut · edição e exportação no Mac
+No Automático, experimente “Edite este vídeo no CapCut em 9:16 com legendas dinâmicas, mantendo minha voz”. Abra o projeto, adicione materiais e confira o plano antes de montar. A prévia vem do motor de edição do Órbita. Para finalizar no CapCut Desktop, importe as faixas em separado. Consulte GUIA_CAPCUT.md para os passos e as limitações da automação.
