@@ -917,6 +917,7 @@ function instructions({task,context,history,previousResults}) {
     'Você atua como '+agent+' no Órbita. '+roles[agent],
     checks[agent],
     require('./quality18.cjs').guidance(agent),
+    require('./quality18.cjs').practice(agent),
     ...(swap?['Troca de personagem do Kit UGC IA, módulo 07. Responda com uma instrução de edição curta, específica para o vídeo e a imagem, no lugar de um roteiro. Mantenha o enquadramento, gestos, luz, duração, áudio original e fundo do vídeo. Use apenas a aparência solicitada da referência. Não invente elementos dos arquivos. Indique o botão Preparar troca. O painel prepara os materiais localmente. A renderização depende do envio autorizado ao Muse. Não alegue que o vídeo foi alterado.']:[]),
     ...(weightCopy?[
       'Trate emagrecimento como objetivo do público. Mostre um obstáculo concreto e como a oferta ajuda na rotina. Não garanta perda de peso nem invente depoimentos. Só cite resultados quantificados documentados, com contexto, sem generalizar. Na revisão, devolva para ajuste qualquer promessa de quilos em prazo fixo.',

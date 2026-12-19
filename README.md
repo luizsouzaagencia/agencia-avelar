@@ -44,3 +44,13 @@ As especialidades são definidas por instruções, catálogos e fluxos de execu�
 - [Quizzes, referências e modelos](work/agencia-piloto/QUIZ-MASTER/) e [instruções de execução](work/agencia-piloto/quiz-master.cjs)
 - [Guia de páginas](referencias/guia-paginas.txt), [galeria](work/agencia-piloto/galeria-editorial.cjs), [revisão visual](work/agencia-piloto/revisao-visual.cjs) e [catálogo de design](work/agencia-piloto/pro-max-catalogo.json)
 - [Direção de vídeo](work/agencia-piloto/capcut-direction.cjs) e [pesquisa de integrações](referencias/pesquisa-agentes.md)
+
+## Práticas da equipe · v1.1.0
+
+Os 25 perfis do Mestre recebem orientações de trabalho em [quality18.cjs](work/agencia-piloto/quality18.cjs), aplicadas por [mestre.cjs](work/agencia-piloto/mestre.cjs) na montagem de pedidos de execução. A deliberação breve usa instruções próprias. A migração para Windows deve preservar esse caminho. Para verificar a inclusão no prompt, execute na raiz:
+
+```sh
+node --test work/agencia-piloto/check-praticas.cjs work/agencia-piloto/check-mestre*.cjs
+```
+
+Essas práticas reúnem preferências editoriais e regras aprovadas de Copy e Design. Não importam o banco de usuários. O teste verifica a composição das instruções e o roteamento. Para validar o resultado, teste também pelo painel com suas próprias integrações.
